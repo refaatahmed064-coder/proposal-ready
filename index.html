@@ -1164,5 +1164,76 @@ body{overflow-x:clip}
   });
 })();
 </script>
+  <style>
+#pricing .plans{grid-template-columns:repeat(3,1fr);max-width:1040px}
+@media(max-width:900px){#pricing .plans{grid-template-columns:1fr;max-width:450px}}
+.seats{margin:12px 0 0;padding:8px 10px;border-radius:10px;background:#fff6cf;font-size:11px;font-weight:700;text-align:center}
+.deadline{margin:6px 0 0;color:var(--muted);font-size:10px;text-align:center}
+.plan .btn+.btn{margin-top:8px}
+.plan.gold{border-color:#e8c24a}
+.plan.gold .plan-tag{color:#6b4e07;background:#fdf0c4}
+</style>
+<script>
+(function(){
+  var SEATS_LEFT = 20;
+  var DEAD_AR = "ينتهي 31 يناير 2027";
+  var DEAD_EN = "Ends 31 January 2027";
+  var WA = "201095180415";
+  function wa(m){ return "https://wa.me/" + WA + "?text=" + encodeURIComponent(m); }
+  function li(ar, en){ return '<li data-ar="' + ar + '" data-en="' + en + '"></li>'; }
+  function btn(cls, href, ar, en){
+    return '<a href="' + href + '" target="_blank" rel="noopener" class="btn ' + cls + ' btn-full" data-ar="' + ar + '" data-en="' + en + '"></a>';
+  }
+  var box = document.querySelector("#pricing .plans");
+  if(!box) return;
+  box.innerHTML =
+  '<div class="plan">' +
+    '<span class="plan-tag" data-ar="للتجربة" data-en="Trial"></span>' +
+    '<h3 data-ar="مجانية" data-en="Free"></h3>' +
+    '<div class="price">$0 <small data-ar="/ للبداية" data-en="/ to start"></small></div>' +
+    '<div class="billing" data-ar="بدون بطاقة دفع" data-en="No card required"></div>' +
+    '<ul class="benefits">' +
+      li("عرض واحد كامل للتجربة","One full proposal to try") +
+      li("ثلاث باقات وتوقيع إلكتروني","Three packages & e-signature") +
+      li("تصدير PDF ورسالة متابعة","PDF export & follow-up message") +
+      li("حساب سحابي من أي جهاز","Cloud account on any device") +
+    '</ul>' +
+    '<a href="#builder" class="btn btn-white btn-full" data-ar="ابدأ التجربة" data-en="Start trial"></a>' +
+  '</div>' +
+  '<div class="plan best">' +
+    '<span class="plan-tag" data-ar="الأكثر مناسبة" data-en="Most popular"></span>' +
+    '<h3 data-ar="الاحترافية" data-en="Professional"></h3>' +
+    '<div class="price">$19 <small data-ar="/ شهريًا" data-en="/ month"></small></div>' +
+    '<div class="billing" data-ar="أو 144$ سنويًا · توفّر 84$ في السنة" data-en="Or $144 a year · save $84"></div>' +
+    '<ul class="benefits">' +
+      li("عروض غير محدودة","Unlimited proposals") +
+      li("دفتر عملاء كامل","Full client book") +
+      li("توقيع العميل من الرابط","Client signing link") +
+      li("تتبع تلقائي لفتح العرض","Automatic open tracking") +
+      li("عربي وإنجليزي وعملات متعددة","Arabic, English & multi-currency") +
+      li("دعم مباشر على واتساب","Direct WhatsApp support") +
+    '</ul>' +
+    btn("", wa("أريد الاشتراك الشهري 19$ في عرضك جاهز"), "اشتراك شهري 19$", "Monthly $19") +
+    btn("btn-white", wa("أريد الاشتراك السنوي 144$ في عرضك جاهز"), "اشتراك سنوي 144$", "Yearly $144") +
+  '</div>' +
+  '<div class="plan gold">' +
+    '<span class="plan-tag" data-ar="عرض التأسيس" data-en="Founding offer"></span>' +
+    '<h3 data-ar="مدى الحياة" data-en="Lifetime"></h3>' +
+    '<div class="price">$49 <small data-ar="/ مرة واحدة" data-en="/ one time"></small></div>' +
+    '<div class="billing" data-ar="ادفع مرة واحدة واستخدمها للأبد" data-en="Pay once, use it forever"></div>' +
+    '<ul class="benefits">' +
+      li("كل مميزات الباقة الاحترافية","Everything in Professional") +
+      li("بدون أي تجديد أو اشتراك شهري","No renewals, ever") +
+      li("كل التحديثات القادمة مجانًا","All future updates included") +
+      li("أولوية في طلبات التطوير","Priority on feature requests") +
+    '</ul>' +
+    btn("", wa("أريد عرض التأسيس 49$ مدى الحياة في عرضك جاهز"), "احجز مقعدك 49$", "Claim your seat $49") +
+    '<div class="seats" data-ar="باقي ' + SEATS_LEFT + ' مقعد فقط من أصل 20" data-en="Only ' + SEATS_LEFT + ' of 20 seats left"></div>' +
+    '<div class="deadline" data-ar="' + DEAD_AR + '" data-en="' + DEAD_EN + '"></div>' +
+  '</div>';
+  var l = document.documentElement.lang === "en" ? "en" : "ar";
+  box.querySelectorAll("[data-ar]").forEach(function(el){ el.textContent = el.dataset[l]; });
+})();
+         </script>
 </body>
 </html>
