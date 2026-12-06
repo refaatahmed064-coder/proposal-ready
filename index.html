@@ -1235,5 +1235,46 @@ body{overflow-x:clip}
   box.querySelectorAll("[data-ar]").forEach(function(el){ el.textContent = el.dataset[l]; });
 })();
          </script>
+  <style>
+#pricing .plans.two{grid-template-columns:repeat(2,1fr);max-width:760px}
+@media(max-width:900px){#pricing .plans.two{grid-template-columns:1fr;max-width:450px}}
+</style>
+<script>
+(function(){
+  var TOTAL = 20;
+  var API = "https://gxuirrdfwxkiazpwwwkm.supabase.co/rest/v1/rpc/seats_left";
+  var KEY = "sb_publishable_AAOMKBG9sX-YULlVaujn-A_iyToT3_Z";
+  var card = document.querySelector("#pricing .plan.gold");
+  if(!card) return;
+  var box = card.querySelector(".seats");
+  var line = card.querySelector(".deadline");
+  if(box) box.style.display = "none";
+  fetch(API, {
+    method: "POST",
+    headers: { "apikey": KEY, "Authorization": "Bearer " + KEY, "Content-Type": "application/json" },
+    body: "{}"
+  })
+  .then(function(r){ return r.json(); })
+  .then(function(n){
+    n = Number(n);
+    if(isNaN(n)) return;
+    if(n <= 0){
+      card.style.display = "none";
+      var plans = document.querySelector("#pricing .plans");
+      if(plans) plans.classList.add("two");
+      return;
+    }
+    if(!box) return;
+    var ar = n === 1 ? "باقي مقعد واحد فقط من أصل " + TOTAL : "باقي " + n + " مقعد فقط من أصل " + TOTAL;
+    var en = n === 1 ? "Only 1 of " + TOTAL + " seats left" : "Only " + n + " of " + TOTAL + " seats left";
+    box.dataset.ar = ar;
+    box.dataset.en = en;
+    box.textContent = document.documentElement.lang === "en" ? en : ar;
+    box.style.display = "";
+    if(line) line.style.display = "";
+  })
+  .catch(function(){ if(line) line.style.display = ""; });
+})();
+</script>
 </body>
 </html>
