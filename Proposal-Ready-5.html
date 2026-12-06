@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عرضك جاهز | عروض أسعار احترافية</title>
+<meta name="description" content="أنشئ عرض سعر احترافيًا بثلاث باقات، احفظ عملاءك، وابعت رابطًا لعميلك ليوقّع إلكترونيًا من موبايله.">
+<meta name="theme-color" content="#176b4d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--ink:#17231d;--muted:#637069;--green:#176b4d;--dark:#0d4f38;--lime:#dff568;--paper:#fbfaf5;--soft:#eff5f0;--line:#dfe5df;--wa:#25d366;--warn:#fff8dd;--red:#b4452f;--sh:0 18px 50px rgba(20,52,38,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--paper);font-family:"Alexandria","Inter",sans-serif;line-height:1.7}
+html[lang="en"] body{font-family:"Inter","Alexandria",sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inherit}
+.container{width:min(1120px,calc(100% - 28px));margin:auto}
+.hidden{display:none!important}
+.announcement{padding:8px 14px;color:#fff;background:var(--ink);text-align:center;font-size:12px}
+.announcement b{color:var(--lime)}
+nav{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line);background:rgba(251,250,245,.94);backdrop-filter:blur(12px)}
+.nav-inner{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;white-space:nowrap}
+.logo-mark{width:39px;height:39px;display:grid;place-items:center;color:#fff;background:var(--green);border-radius:12px}
+.nav-links{display:flex;align-items:center;gap:22px;font-size:13px}
+.nav-links a:hover{color:var(--green)}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border:1px solid transparent;border-radius:13px;color:#fff;background:var(--green);font-weight:700;transition:.2s}
+.btn:hover{background:var(--dark)}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.btn-lime{color:var(--ink);background:var(--lime)}.btn-lime:hover{background:#d3ea56}
+.btn-white{color:var(--ink);background:#fff;border-color:var(--line)}.btn-white:hover{background:var(--soft)}
+.btn-wa{background:var(--wa)}.btn-wa:hover{background:#1faf52}
+.btn-sm{min-height:39px;padding:7px 12px;font-size:12px}
+.btn-full{width:100%}
+.lang-btn{min-width:84px;min-height:40px;padding:7px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-weight:700}
+.chip{display:flex;align-items:center;gap:7px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:12px;font-weight:700}
+.chip i{width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:var(--green);color:#fff;font-style:normal;font-size:11px}
+.chip .plan-tagline{color:var(--green);font-size:10px}
+.menu-btn{display:none;width:43px;height:43px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.hero{padding:58px 0 46px;background:radial-gradient(circle at 85% 12%,rgba(223,245,104,.35),transparent 28%),radial-gradient(circle at 5% 90%,rgba(23,107,77,.1),transparent 28%)}
+.hero-grid{display:grid;grid-template-columns:1.03fr .97fr;align-items:center;gap:46px}
+.eyebrow{display:inline-block;margin-bottom:15px;padding:6px 12px;border:1px solid #cfe0d5;border-radius:999px;color:var(--green);background:#fff;font-size:12px;font-weight:700}
+h1,h2,h3,h4{margin-top:0;line-height:1.35}
+h1{margin-bottom:16px;font-size:clamp(33px,5vw,58px);letter-spacing:-2px}
+h1 span.hl{color:var(--green)}
+.hero-copy>p{max-width:600px;margin:0 0 22px;color:var(--muted);font-size:17px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.proof{margin-top:16px;color:var(--muted);font-size:12px}
+.sample{position:relative;width:min(100%,450px);margin:auto;padding:24px;border:1px solid var(--line);border-radius:24px;background:#fff;box-shadow:var(--sh);transform:rotate(-1deg)}
+.sample-label{position:absolute;top:13px;inset-inline-end:13px;padding:3px 9px;border-radius:999px;background:#fff6cf;font-size:10px;font-weight:700}
+.sample-head{display:flex;justify-content:space-between;gap:14px;margin-bottom:20px}
+.sample-head h3{margin-bottom:3px;font-size:17px}.sample-head small{color:var(--muted)}
+.sample-logo{width:44px;height:44px;border-radius:13px;background:var(--green);flex:none}
+.fake{height:8px;margin:9px 0;border-radius:99px;background:#e9edea}.fake.short{width:58%}
+.sample-pk{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:18px}
+.spk{padding:11px;border:1px solid var(--line);border-radius:12px;font-size:10px}
+.spk.on{border:2px solid var(--green);background:#f2f8f4}
+.spk b,.spk strong{display:block}.spk strong{margin:5px 0;color:var(--green);font-size:16px}
+.stamp{margin-top:14px;padding:8px;border-radius:10px;text-align:center;background:#eaf7ef;border:1px dashed var(--green);color:var(--green);font-size:10px;font-weight:700}
+.trust{padding:16px 0;border-block:1px solid var(--line);background:#fff}
+.trust-row{display:flex;justify-content:center;flex-wrap:wrap;gap:14px 34px}
+.trust-row span{color:var(--muted);font-size:12px}
+.trust-row span::before{content:"✓";margin-inline-end:7px;color:var(--green);font-weight:800}
+section{padding:74px 0}
+.sec-head{max-width:720px;margin:0 auto 34px;text-align:center}
+.sec-head h2{margin-bottom:10px;font-size:clamp(25px,4vw,38px)}
+.sec-head p{margin:0;color:var(--muted)}
+.builder{background:#edf3ee}
+.app{display:grid;grid-template-columns:.92fr 1.08fr;overflow:hidden;border:1px solid #d7e0d9;border-radius:24px;background:#fff;box-shadow:var(--sh)}
+.fpanel{padding:24px;border-inline-end:1px solid var(--line)}
+.ppanel{padding:24px;background:#f8f9f6}
+.ptitle{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.ptitle h3{margin:0;font-size:18px}
+.badge{padding:4px 9px;border-radius:999px;color:var(--green);background:var(--soft);font-size:10px;font-weight:700}
+.field{margin-bottom:12px}
+label{display:block;margin-bottom:5px;font-size:12px;font-weight:700}
+input,textarea,select{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:11px;outline:none;background:#fff;color:var(--ink)}
+input:focus,textarea:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(23,107,77,.1)}
+textarea{min-height:80px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.helper{margin-top:5px;color:var(--muted);font-size:10px}
+.pick{display:flex;gap:8px;align-items:flex-end;margin-bottom:12px}
+.pick .field{flex:1;margin:0}
+.notice{margin-bottom:12px;padding:11px 13px;border-radius:11px;background:var(--warn);font-size:11px;font-weight:700}
+.notice.locked{background:#fdeae5;color:var(--red)}
+.empty{min-height:520px;display:grid;place-items:center;padding:24px;border:2px dashed #d7ded8;border-radius:17px;color:var(--muted);text-align:center}
+.empty-icon{width:64px;height:64px;display:grid;place-items:center;margin:0 auto 12px;border-radius:20px;color:var(--green);background:var(--soft);font-size:27px}
+.result{display:none}.result.show{display:block}
+.toolbar{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.doc{padding:28px;border:1px solid var(--line);border-radius:17px;background:#fff;box-shadow:0 8px 24px rgba(24,45,34,.07)}
+.doc-head{display:flex;justify-content:space-between;gap:18px;margin-bottom:20px;padding-bottom:15px;border-bottom:2px solid var(--ink)}
+.doc-brand{color:var(--green);font-weight:800}
+.doc-meta{color:var(--muted);font-size:10px;text-align:end}
+.doc h2{margin-bottom:3px;font-size:21px}
+.doc h4{margin:18px 0 6px;color:var(--green)}
+.doc p{font-size:12px}
+.doc-pk{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0}
+.dpk{padding:12px;border:1px solid var(--line);border-radius:12px;font-size:10px}
+.dpk.rec{border:2px solid var(--green);background:#f3f8f4}
+.dpk b,.dpk strong{display:block}.dpk strong{margin:5px 0;color:var(--green);font-size:16px}
+.followup{margin-top:16px;padding:13px;border-radius:12px;background:var(--warn);font-size:11px}
+.waitbox{margin-top:16px;padding:14px;border:1px dashed var(--green);border-radius:12px;background:#f6faf7;font-size:11px}
+.waitbox b{color:var(--green)}
+.sign{margin-top:16px;padding:16px;border:1px dashed var(--green);border-radius:13px;background:#f6faf7}
+.sign p{margin-top:0;color:var(--muted);font-size:12px}
+.pad-wrap{position:relative;overflow:hidden;margin:10px 0;border:1px solid var(--line);border-radius:11px;background:#fff}
+#pad{display:block;width:100%;height:160px;touch-action:none;cursor:crosshair}
+.pad-hint{position:absolute;inset:0;display:grid;place-items:center;color:#a5afa9;font-size:12px;pointer-events:none}
+.signed{display:none;margin-top:14px;padding:14px;border:1px solid var(--green);border-radius:12px;background:#eaf7ef}
+.signed.show{display:block}
+.signed b{color:var(--green)}
+.signed img{max-width:210px;margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:9px}
+.signed .m{margin-top:7px;color:var(--muted);font-size:10px}
+.dash{background:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.stat{padding:17px;border:1px solid var(--line);border-radius:15px;background:var(--paper);text-align:center}
+.stat b{display:block;font-size:25px;color:var(--green)}
+.stat span{color:var(--muted);font-size:11px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:15px}
+table{width:100%;border-collapse:collapse;min-width:660px;font-size:12px}
+th,td{padding:12px 13px;text-align:start;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-size:11px;font-weight:700}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:10px;font-weight:700}
+.pill.draft{background:#eef0ee;color:#5c665f}
+.pill.sent{background:#e7eefb;color:#2b4f93}
+.pill.opened{background:#fdf2dc;color:#8a6516}
+.pill.signed{background:#e6f6ec;color:#1a7a44}
+.mini{padding:5px 9px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:10px;font-weight:700}
+.mini:hover{background:var(--soft)}
+.row-actions{display:flex;gap:5px;flex-wrap:wrap}
+.no-data{padding:34px 18px;text-align:center;color:var(--muted)}
+.features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.feature{padding:21px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.feature-ic{width:40px;height:40px;display:grid;place-items:center;margin-bottom:12px;border-radius:12px;color:var(--green);background:var(--soft);font-weight:800}
+.feature h3{margin-bottom:6px;font-size:15px}.feature p{margin:0;color:var(--muted);font-size:12px}
+.pricing{color:#fff;background:var(--ink)}
+.pricing .sec-head p{color:#aab7b0}
+.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:760px;margin:auto;align-items:start}
+.plan{padding:25px;border:2px solid transparent;border-radius:22px;color:var(--ink);background:#fff}
+.plan.best{border-color:var(--lime)}
+.plan-tag{display:inline-block;padding:4px 10px;border-radius:999px;color:var(--green);background:var(--soft);font-size:10px;font-weight:700}
+.plan.best .plan-tag{color:var(--ink);background:var(--lime)}
+.plan h3{margin:10px 0 3px}
+.price{margin:12px 0 2px;color:var(--green);font-size:34px;font-weight:800;direction:ltr;text-align:start}
+.price small{color:var(--muted);font-size:12px;font-weight:400}
+.billing{min-height:32px;color:var(--muted);font-size:11px}
+.benefits{list-style:none;padding:0;margin:14px 0}
+.benefits li{position:relative;margin:8px 0;padding-inline-start:20px;font-size:12px}
+.benefits li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--green);font-weight:800}
+.howpay{max-width:760px;margin:22px auto 0;padding:18px 22px;border:1px dashed #44564d;border-radius:18px;color:#cdd8d2;font-size:12px}
+.howpay b{color:#fff}
+.howpay ol{margin:8px 0 0;padding-inline-start:18px}
+.founder{max-width:780px;display:grid;grid-template-columns:185px 1fr;align-items:center;gap:25px;margin:auto;padding:25px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:var(--sh)}
+.founder img{width:100%;aspect-ratio:1;object-fit:cover;border:4px solid var(--soft);border-radius:19px}
+.founder h3{margin-bottom:3px;font-size:20px}
+.founder-role{margin-bottom:10px;color:var(--green);font-size:12px;font-weight:700}
+.founder p{margin:0;color:var(--muted);font-size:13px}
+.faq{max-width:800px;margin:auto}
+details{margin-bottom:10px;padding:15px 18px;border:1px solid var(--line);border-radius:13px;background:#fff}
+summary{cursor:pointer;font-weight:700}
+details p{margin:9px 0 0;color:var(--muted);font-size:12px}
+.contact-box{max-width:700px;margin:auto;padding:28px;border:1px solid var(--line);border-radius:22px;background:var(--soft);text-align:center}
+.contact-box h2{margin-bottom:6px}.contact-box p{margin:0 0 15px;color:var(--muted)}
+footer{padding:28px 0;border-top:1px solid var(--line);background:#fff}
+.footer-row{display:flex;justify-content:space-between;align-items:center;gap:18px;color:var(--muted);font-size:11px}
+.toast{position:fixed;inset-inline-start:20px;bottom:20px;z-index:130;max-width:300px;padding:11px 16px;border-radius:11px;color:#fff;background:var(--ink);opacity:0;transform:translateY(15px);transition:.25s;pointer-events:none;font-size:12px}
+.toast.show{opacity:1;transform:translateY(0)}
+.modal{position:fixed;inset:0;z-index:120;display:none;place-items:center;padding:18px;background:rgba(14,28,21,.55);backdrop-filter:blur(3px)}
+.modal.show{display:grid}
+.modal-box{width:min(430px,100%);max-height:90vh;overflow:auto;padding:25px;border-radius:21px;background:#fff;box-shadow:var(--sh)}
+.modal-box h3{font-size:21px;margin-bottom:4px}
+.modal-box .lead{margin:0 0 16px;color:var(--muted);font-size:12px}
+.switch{margin-top:12px;text-align:center;font-size:12px;color:var(--muted)}
+.switch button{border:0;background:none;color:var(--green);font-weight:700;padding:0}
+.close-x{float:inline-end;width:33px;height:33px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.cv-wrap{padding:26px 0 56px}
+.cv-banner{margin-bottom:18px;padding:15px 18px;border-radius:15px;background:var(--soft);border:1px solid #cfe0d5;font-size:12px}
+.cv-banner b{color:var(--green)}
+body.client-mode .site-only{display:none!important}
+@media(max-width:900px){
+.nav-links{display:none;position:absolute;top:70px;inset-inline:16px;flex-direction:column;align-items:stretch;padding:14px;background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--sh)}
+.nav-links.open{display:flex}
+.menu-btn{display:grid;place-items:center}
+.hero-grid,.app{grid-template-columns:1fr}
+.hero-copy{text-align:center}.hero-copy>p{margin-inline:auto}
+.hero-actions{justify-content:center}
+.fpanel{border-inline-end:0;border-bottom:1px solid var(--line)}
+.features-grid{grid-template-columns:1fr 1fr}
+.stats{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+.announcement{font-size:10px}.nav-inner{min-height:62px}.logo{font-size:15px}
+.lang-btn{min-width:70px;font-size:11px}
+.hero{padding:32px 0}.hero-grid{gap:26px}
+h1{font-size:31px;letter-spacing:-1px}.hero-copy>p{font-size:14px}
+.sample{padding:16px;transform:none}.spk{padding:8px}
+section{padding:52px 0}.fpanel,.ppanel{padding:15px}
+.grid2,.doc-pk,.features-grid,.plans{grid-template-columns:1fr}
+.doc{padding:18px}.doc-head{flex-direction:column}.doc-meta{text-align:start}
+.stats{grid-template-columns:1fr 1fr;gap:10px}.stat{padding:13px}.stat b{font-size:21px}
+.founder{grid-template-columns:1fr;text-align:center;padding:20px}.founder img{width:165px;margin:auto}
+.footer-row{flex-direction:column;text-align:center}
+}
+@media print{body *{visibility:hidden}.doc,.doc *{visibility:visible}.doc{position:absolute;inset:0;width:100%;border:0;box-shadow:none}.sign,.followup,.waitbox{display:none}.doc-pk{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+
+<div class="announcement site-only">
+<span data-ar="أول عرض مجاني بالكامل · بعده فعّل اشتراكك · " data-en="First proposal completely free · then activate · "></span>
+<b data-ar="عرض التأسيس 49$ مدى الحياة" data-en="Founding offer $49 lifetime"></b>
+</div>
+
+<nav class="site-only">
+<div class="container nav-inner">
+<a href="#" class="logo"><span class="logo-mark">✓</span><span id="brandName">عرضك جاهز</span></a>
+<div class="nav-links" id="navLinks">
+<a href="#builder" data-ar="أنشئ عرضًا" data-en="Create"></a>
+<a href="#dashboard" data-ar="عملائي وعروضي" data-en="My clients"></a>
+<a href="#features" data-ar="المميزات" data-en="Features"></a>
+<a href="#pricing" data-ar="الأسعار" data-en="Pricing"></a>
+<a href="#about" data-ar="عن المؤسس" data-en="Founder"></a>
+</div>
+<div class="nav-actions">
+<button class="lang-btn" id="langBtn">English</button>
+<button class="btn btn-white btn-sm" id="authBtn" data-ar="دخول" data-en="Sign in"></button>
+<div class="chip hidden" id="userChip"><i id="userInitial">م</i><span><span id="userName"></span><span class="plan-tagline" id="planTag"></span></span><button class="mini" id="logoutBtn" data-ar="خروج" data-en="Out"></button></div>
+<button class="menu-btn" id="menuBtn" aria-label="menu"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+</div>
+</div>
+</nav>
+
+<main>
+
+<div id="clientView" class="container cv-wrap hidden">
+<div class="cv-banner" id="cvBanner"></div>
+<article class="doc" id="cvDoc">
+<div class="doc-head">
+<div><div class="doc-brand" id="cProvider"></div><h2 id="cTitle"></h2><small><span id="cForLabel"></span> <span id="cClient"></span></small></div>
+<div class="doc-meta"><div id="cDate"></div><div id="cValidity"></div><div id="cRef"></div></div>
+</div>
+<h4 id="cHNeeds"></h4><p id="cProblem"></p>
+<h4 id="cHSolution"></h4><p id="cSolution"></p>
+<h4 id="cHPackages"></h4>
+<div class="doc-pk">
+<div class="dpk"><b id="cNBasic"></b><strong id="cPBasic"></strong><span id="cSBasic"></span></div>
+<div class="dpk rec"><b id="cNGrowth"></b><strong id="cPGrowth"></strong><span id="cSGrowth"></span></div>
+<div class="dpk"><b id="cNPremium"></b><strong id="cPPremium"></strong><span id="cSPremium"></span></div>
+</div>
+<h4 id="cHDuration"></h4><p id="cDuration"></p>
+<h4 id="cHTerms"></h4><p id="cTerms"></p>
+<div class="sign" id="cSignArea">
+<h4 id="cHSign"></h4><p id="cSignHelp"></p>
+<div class="pad-wrap"><canvas id="pad"></canvas><div class="pad-hint" id="padHint"></div></div>
+<div class="toolbar"><button class="btn btn-sm" type="button" id="signBtn"></button><button class="btn btn-white btn-sm" type="button" id="clearPadBtn"></button></div>
+</div>
+<div class="signed" id="cSignedBox"><b id="cSignedLabel"></b><div><img id="cSignImg" alt="signature"></div><div class="m" id="cSignMeta"></div><div class="toolbar" style="margin-top:9px"><button class="btn btn-wa btn-sm" type="button" id="cConfirmWa"></button></div></div>
+</article>
+</div>
+
+<header class="hero site-only">
+<div class="container hero-grid">
+<div class="hero-copy">
+<span class="eyebrow" data-ar="للفريلانسرز وأصحاب الأعمال الصغيرة" data-en="For freelancers and small businesses"></span>
+<h1><span data-ar="حوّل طلب العميل إلى " data-en="Turn a client request into a "></span><span class="hl" data-ar="عرض موقّع" data-en="signed proposal"></span></h1>
+<p data-ar="أنشئ عرضًا بثلاث باقات، احفظ عملاءك، وابعت رابطًا لعميلك ليوقّع عليه بإصبعه من موبايله، ويوصلك التوقيع فورًا." data-en="Create a three-package proposal, save your clients, and send a link your client signs with their finger. The signature reaches you instantly."></p>
+<div class="hero-actions">
+<a href="#builder" class="btn btn-lime" data-ar="أنشئ عرضك الأول مجانًا" data-en="Create your first proposal free"></a>
+<a href="#features" class="btn btn-white" data-ar="شاهد المميزات" data-en="View features"></a>
+</div>
+<div class="proof" data-ar="لا تحتاج بطاقة دفع · حسابك محفوظ على السحابة وتفتحه من أي جهاز" data-en="No card required · Your account is stored in the cloud and opens on any device"></div>
+</div>
+<div class="sample">
+<span class="sample-label" data-ar="مثال توضيحي" data-en="Example"></span>
+<div class="sample-head"><div><h3 data-ar="عرض تصميم هوية بصرية" data-en="Brand Identity Proposal"></h3><small data-ar="مقدم إلى شركة النمو الحديثة" data-en="Prepared for Modern Growth Co."></small></div><div class="sample-logo"></div></div>
+<div class="fake"></div><div class="fake"></div><div class="fake short"></div>
+<div class="sample-pk">
+<div class="spk"><b data-ar="الأساسية" data-en="Starter"></b><strong>$400</strong><span data-ar="شعار وألوان" data-en="Logo & colours"></span></div>
+<div class="spk on"><b data-ar="النمو" data-en="Growth"></b><strong>$650</strong><span data-ar="هوية ودليل" data-en="Identity & guide"></span></div>
+<div class="spk"><b data-ar="الشاملة" data-en="Premium"></b><strong>$1,000</strong><span data-ar="هوية ومطبوعات" data-en="Identity & print"></span></div>
+</div>
+<div class="stamp" data-ar="✓ تم التوقيع إلكترونيًا من العميل" data-en="✓ Signed electronically by the client"></div>
+</div>
+</div>
+</header>
+
+<div class="trust site-only"><div class="container trust-row">
+<span data-ar="ثلاث باقات تلقائيًا" data-en="Three automatic packages"></span>
+<span data-ar="حساب سحابي من أي جهاز" data-en="Cloud account on any device"></span>
+<span data-ar="توقيع العميل بالإصبع" data-en="Client signs with a finger"></span>
+<span data-ar="تتبع تلقائي لفتح العرض" data-en="Automatic open tracking"></span>
+</div></div>
+
+<section class="builder site-only" id="builder">
+<div class="container">
+<div class="sec-head"><span class="eyebrow" data-ar="جرّب الأداة" data-en="Try the tool"></span><h2 data-ar="أنشئ عرض السعر الآن" data-en="Create your proposal now"></h2><p data-ar="املأ البيانات، واحصل على عرض بثلاث باقات، رسالة متابعة، ورابط توقيع لعميلك." data-en="Fill in the details and get a three-package proposal, a follow-up message, and a signing link for your client."></p></div>
+
+<div class="app">
+<div class="fpanel">
+<div class="ptitle"><h3 data-ar="بيانات العرض" data-en="Proposal details"></h3><span class="badge" data-ar="حوالي دقيقتين" data-en="~2 minutes"></span></div>
+<div class="notice" id="quotaNote"></div>
+<form id="form">
+<div class="pick">
+<div class="field"><label for="savedClient" data-ar="عميل محفوظ" data-en="Saved client"></label><select id="savedClient"></select></div>
+<button type="button" class="btn btn-white btn-sm" id="clearClient" data-ar="مسح" data-en="Clear"></button>
+</div>
+<div class="grid2">
+<div class="field"><label for="provider" data-ar="اسمك أو اسم نشاطك" data-en="Your name or business"></label><input id="provider" required></div>
+<div class="field"><label for="myWa" data-ar="رقم واتساب بتاعك" data-en="Your WhatsApp number"></label><input id="myWa" inputmode="numeric" placeholder="201095180415"><div class="helper" data-ar="يظهر لعميلك ليبعتلك التأكيد." data-en="Shown to your client to send you confirmation."></div></div>
+</div>
+<div class="grid2">
+<div class="field"><label for="client" data-ar="اسم العميل" data-en="Client name"></label><input id="client" required></div>
+<div class="field"><label for="clientContact" data-ar="تواصل العميل (اختياري)" data-en="Client contact (optional)"></label><input id="clientContact"></div>
+</div>
+<div class="field"><label for="service" data-ar="الخدمة المطلوبة" data-en="Service"></label><select id="service"></select></div>
+<div class="field"><label for="problem" data-ar="ما المشكلة التي يريد العميل حلها؟" data-en="What problem does the client need to solve?"></label><textarea id="problem" required></textarea></div>
+<div class="field"><label for="deliverables" data-ar="ما المطلوب تنفيذه؟" data-en="What will you deliver?"></label><textarea id="deliverables" required></textarea></div>
+<div class="grid2">
+<div class="field"><label for="duration" data-ar="مدة المشروع" data-en="Project duration"></label><select id="duration"></select></div>
+<div class="field"><label for="currency" data-ar="العملة" data-en="Currency"></label><select id="currency">
+<option value="$">USD ($)</option><option value="€">EUR (€)</option><option value="£">GBP (£)</option><option value="ج.م">EGP</option><option value="ر.س">SAR</option><option value="د.إ">AED</option>
+</select></div>
+</div>
+<div class="field"><label for="basePrice" data-ar="سعر الباقة الأساسية" data-en="Starter package price"></label><input id="basePrice" type="number" min="10" value="400" required><div class="helper" data-ar="سنحسب باقتين أعلى بناءً على هذا السعر." data-en="Two higher packages are calculated from this price."></div></div>
+<button class="btn btn-full" type="submit" id="genBtn" data-ar="إنشاء عرض السعر" data-en="Generate proposal"></button>
+</form>
+</div>
+
+<div class="ppanel">
+<div class="ptitle"><h3 data-ar="معاينة العرض" data-en="Proposal preview"></h3><span class="badge" id="statusBadge"></span></div>
+<div class="empty" id="empty"><div><div class="empty-icon">✓</div><h3 data-ar="عرضك سيظهر هنا" data-en="Your proposal will appear here"></h3><p data-ar="أكمل البيانات واضغط إنشاء عرض السعر." data-en="Complete the form and select Generate proposal."></p></div></div>
+
+<div class="result" id="result">
+<div class="toolbar">
+<button class="btn btn-sm" type="button" id="copyBtn" data-ar="نسخ العرض" data-en="Copy"></button>
+<button class="btn btn-white btn-sm" type="button" id="printBtn" data-ar="طباعة / PDF" data-en="Print / PDF"></button>
+<button class="btn btn-wa btn-sm" type="button" id="shareBtn" data-ar="إرساله للعميل واتساب" data-en="Send to client"></button>
+<button class="btn btn-white btn-sm" type="button" id="linkBtn" data-ar="نسخ رابط التوقيع" data-en="Copy signing link"></button>
+<button class="btn btn-white btn-sm" type="button" id="newBtn" data-ar="عرض جديد" data-en="New"></button>
+</div>
+
+<article class="doc" id="doc">
+<div class="doc-head">
+<div><div class="doc-brand" id="oProvider"></div><h2 id="oTitle"></h2><small><span id="oForLabel"></span> <span id="oClient"></span></small></div>
+<div class="doc-meta"><div id="oDate"></div><div id="oValidity"></div><div id="oRef"></div></div>
+</div>
+<h4 id="hNeeds"></h4><p id="oProblem"></p>
+<h4 id="hSolution"></h4><p id="oSolution"></p>
+<h4 id="hPackages"></h4>
+<div class="doc-pk">
+<div class="dpk"><b id="nBasic"></b><strong id="pBasic"></strong><span id="sBasic"></span></div>
+<div class="dpk rec"><b id="nGrowth"></b><strong id="pGrowth"></strong><span id="sGrowth"></span></div>
+<div class="dpk"><b id="nPremium"></b><strong id="pPremium"></strong><span id="sPremium"></span></div>
+</div>
+<h4 id="hDuration"></h4><p id="oDuration"></p>
+<h4 id="hTerms"></h4><p id="oTerms"></p>
+<div class="followup"><b id="hFollowup"></b><p id="oFollowup"></p></div>
+<div class="waitbox" id="waitBox"></div>
+<div class="signed" id="signedBox"><b id="signedLabel"></b><div><img id="signImg" alt="signature"></div><div class="m" id="signMeta"></div></div>
+</article>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="dash site-only" id="dashboard">
+<div class="container">
+<div class="sec-head"><span class="eyebrow" data-ar="لوحتك" data-en="Your dashboard"></span><h2 data-ar="عملاؤك وعروضك" data-en="Your clients and proposals"></h2><p data-ar="كل عرض محفوظ على حسابك، وتقدر تفتحه من أي جهاز." data-en="Every proposal is saved to your account and opens on any device."></p></div>
+<div class="stats">
+<div class="stat"><b id="stTotal">0</b><span data-ar="إجمالي العروض" data-en="Total proposals"></span></div>
+<div class="stat"><b id="stClients">0</b><span data-ar="عميل محفوظ" data-en="Saved clients"></span></div>
+<div class="stat"><b id="stSigned">0</b><span data-ar="عرض موقّع" data-en="Signed"></span></div>
+<div class="stat"><b id="stValue">$0</b><span data-ar="قيمة الموقّعة" data-en="Signed value"></span></div>
+</div>
+<div class="toolbar"><button class="btn btn-white btn-sm" type="button" id="refreshBtn" data-ar="تحديث البيانات" data-en="Refresh"></button></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th data-ar="العميل" data-en="Client"></th><th data-ar="الخدمة" data-en="Service"></th><th data-ar="قيمة النمو" data-en="Growth value"></th><th data-ar="التاريخ" data-en="Date"></th><th data-ar="الحالة" data-en="Status"></th><th data-ar="إجراءات" data-en="Actions"></th></tr></thead>
+<tbody id="tbody"></tbody>
+</table></div>
+</div>
+</section>
+
+<section class="site-only" id="features">
+<div class="container">
+<div class="sec-head"><span class="eyebrow" data-ar="المميزات" data-en="Features"></span><h2 data-ar="من الطلب إلى التوقيع" data-en="From request to signature"></h2><p data-ar="كل اللي موجود فعلًا في الأداة دلوقتي." data-en="Everything the tool actually does right now."></p></div>
+<div class="features-grid">
+<div class="feature"><div class="feature-ic">1</div><h3 data-ar="ثلاث باقات" data-en="Three packages"></h3><p data-ar="خيارات واضحة للعميل بدل التفاوض على سعر واحد." data-en="Clear client options instead of one negotiated price."></p></div>
+<div class="feature"><div class="feature-ic">2</div><h3 data-ar="حساب سحابي" data-en="Cloud account"></h3><p data-ar="سجّل بإيميلك وافتح عملاءك وعروضك من أي موبايل أو كمبيوتر." data-en="Sign up with email and open your clients and proposals anywhere."></p></div>
+<div class="feature"><div class="feature-ic">3</div><h3 data-ar="توقيع العميل" data-en="Client e-signature"></h3><p data-ar="العميل يفتح الرابط ويوقّع بإصبعه، والتوقيع يوصلك على حسابك." data-en="Your client opens the link, signs, and the signature reaches your account."></p></div>
+<div class="feature"><div class="feature-ic">4</div><h3 data-ar="تتبع فتح العرض" data-en="Open tracking"></h3><p data-ar="أول ما العميل يفتح الرابط، الحالة تتغير لوحدها." data-en="The status updates itself the moment your client opens the link."></p></div>
+<div class="feature"><div class="feature-ic">5</div><h3 data-ar="دفتر عملاء" data-en="Client book"></h3><p data-ar="بيانات كل عميل محفوظة لملء العرض التالي بضغطة." data-en="Every client is saved to prefill your next proposal."></p></div>
+<div class="feature"><div class="feature-ic">6</div><h3 data-ar="عربي وإنجليزي" data-en="Arabic & English"></h3><p data-ar="بدّل لغة الموقع والعرض ورسائل العميل بضغطة." data-en="Switch the site, proposal and client messages in one click."></p></div>
+<div class="feature"><div class="feature-ic">7</div><h3 data-ar="PDF وواتساب" data-en="PDF & WhatsApp"></h3><p data-ar="اطبع العرض PDF أو ابعته مع رسالة متابعة جاهزة." data-en="Print as PDF or send it with a ready follow-up message."></p></div>
+<div class="feature"><div class="feature-ic">8</div><h3 data-ar="عملات متعددة" data-en="Multi-currency"></h3><p data-ar="دولار، يورو، إسترليني، جنيه، ريال ودرهم." data-en="USD, EUR, GBP, EGP, SAR and AED."></p></div>
+</div>
+</div>
+</section>
+
+<section class="pricing site-only" id="pricing">
+<div class="container">
+<div class="sec-head"><span class="eyebrow" data-ar="الأسعار" data-en="Pricing"></span><h2 data-ar="جرّب مجانًا، وفعّل اشتراكك لما تقرر" data-en="Try free, activate when you decide"></h2><p data-ar="عرض أول مجاني بالكامل. بعده تفعّل الاشتراك بتحويل بسيط، ونفعّل حسابك يدويًا خلال دقائق." data-en="Your first proposal is free. Then activate with a simple transfer and we enable your account within minutes."></p></div>
+<div class="plans">
+<div class="plan">
+<span class="plan-tag" data-ar="للتجربة" data-en="Trial"></span><h3 data-ar="مجانية" data-en="Free"></h3>
+<div class="price">$0 <small data-ar="/ للبداية" data-en="/ to start"></small></div><div class="billing" data-ar="بدون بطاقة دفع" data-en="No card required"></div>
+<ul class="benefits">
+<li data-ar="عرض واحد كامل للتجربة" data-en="One full proposal to try"></li>
+<li data-ar="ثلاث باقات وتوقيع إلكتروني" data-en="Three packages & e-signature"></li>
+<li data-ar="تصدير PDF ورسالة متابعة" data-en="PDF export & follow-up message"></li>
+<li data-ar="حساب سحابي من أي جهاز" data-en="Cloud account on any device"></li>
+</ul>
+<a href="#builder" class="btn btn-white btn-full" data-ar="ابدأ التجربة" data-en="Start trial"></a>
+</div>
+<div class="plan best">
+<span class="plan-tag" data-ar="الأكثر مناسبة" data-en="Most popular"></span><h3 data-ar="الاحترافية" data-en="Professional"></h3>
+<div class="price">$19 <small data-ar="/ شهريًا" data-en="/ month"></small></div><div class="billing" data-ar="أو 144$ سنويًا · أو 49$ مدى الحياة للمئة الأوائل" data-en="Or $144/yr · or $49 lifetime for the first 100"></div>
+<ul class="benefits">
+<li data-ar="عروض غير محدودة" data-en="Unlimited proposals"></li>
+<li data-ar="دفتر عملاء كامل" data-en="Full client book"></li>
+<li data-ar="توقيع العميل من الرابط" data-en="Client signing link"></li>
+<li data-ar="تتبع تلقائي لفتح العرض" data-en="Automatic open tracking"></li>
+<li data-ar="عربي وإنجليزي وعملات متعددة" data-en="Arabic, English & multi-currency"></li>
+<li data-ar="دعم مباشر على واتساب" data-en="Direct WhatsApp support"></li>
+</ul>
+<a href="https://wa.me/201095180415?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9" target="_blank" rel="noopener" class="btn btn-full" data-ar="فعّل عبر واتساب" data-en="Activate via WhatsApp"></a>
+</div>
+</div>
+<div class="howpay">
+<b data-ar="إزاي التفعيل؟" data-en="How activation works"></b>
+<ol>
+<li data-ar="سجّل حسابك في الموقع بإيميلك." data-en="Create your account with your email."></li>
+<li data-ar="كلّمنا على واتساب وابعت نفس الإيميل." data-en="Message us on WhatsApp with the same email."></li>
+<li data-ar="حوّل قيمة الاشتراك بالطريقة اللي نتفق عليها." data-en="Transfer the amount using the method we agree on."></li>
+<li data-ar="نفعّل حسابك، وتسجّل خروج ودخول فتلاقي العروض غير محدودة." data-en="We enable your account; sign out and in to get unlimited proposals."></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="site-only" id="about">
+<div class="container">
+<div class="sec-head"><span class="eyebrow" data-ar="عن المؤسس" data-en="About the founder"></span><h2 data-ar="مين وراء عرضك جاهز؟" data-en="Who is behind Proposal Ready?"></h2></div>
+<div class="founder">
+<img src="https://i.ibb.co/Ng3W0hTz/IMG-20260212-160935-edit-270201594775873.jpg" alt="Ahmed Refaat">
+<div>
+<h3 data-ar="أحمد رفعت" data-en="Ahmed Refaat"></h3>
+<div class="founder-role" data-ar="مؤسس «عرضك جاهز» · مهتم بريادة الأعمال والمنتجات الرقمية" data-en="Founder of Proposal Ready · Interested in entrepreneurship and digital products"></div>
+<p data-ar="بنيت «عرضك جاهز» لمساعدة المستقلين وأصحاب الأعمال الصغيرة على إنشاء عروض أسعار احترافية، تنظيم عملائهم، والوصول إلى موافقة واضحة في وقت أقل. المشروع أول خطوة في رحلتي لبناء منتجات رقمية تحل مشكلات حقيقية." data-en="I built Proposal Ready to help freelancers and small businesses create professional proposals, organise their clients, and reach clear approvals faster. It is the first step in my journey to build digital products that solve real problems."></p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="site-only" id="faq">
+<div class="container">
+<div class="sec-head"><span class="eyebrow" data-ar="أسئلة شائعة" data-en="FAQ"></span><h2 data-ar="قبل ما تبدأ" data-en="Before you start"></h2></div>
+<div class="faq">
+<details><summary data-ar="أين تُحفظ بياناتي؟" data-en="Where is my data stored?"></summary><p data-ar="على قاعدة بيانات سحابية مؤمّنة. كل مستخدم يرى بياناته فقط، ويمكنك فتح حسابك من أي جهاز بنفس الإيميل وكلمة السر." data-en="In a secured cloud database. Each user sees only their own data, and you can open your account from any device with the same email and password."></p></details>
+<details><summary data-ar="كيف أفعّل الاشتراك؟" data-en="How do I activate a plan?"></summary><p data-ar="سجّل حسابك، ثم راسلنا على واتساب بنفس الإيميل. بعد التحويل نفعّل حسابك يدويًا وتصبح العروض غير محدودة. لا يمكن لأي مستخدم تفعيل نفسه." data-en="Create your account, then message us on WhatsApp with the same email. After the transfer we enable your account and proposals become unlimited. No user can self-activate."></p></details>
+<details><summary data-ar="هل العميل يحتاج حسابًا ليوقّع؟" data-en="Does my client need an account to sign?"></summary><p data-ar="لا. يفتح الرابط من موبايله، يراجع العرض، ويوقّع بإصبعه مباشرة. التوقيع يُحفظ في حسابك وتتغير حالة العرض إلى «موقّع»." data-en="No. They open the link on their phone, review the proposal and sign with a finger. The signature is saved to your account and the status becomes Signed."></p></details>
+<details><summary data-ar="هل التوقيع الإلكتروني ملزم قانونيًا؟" data-en="Is the e-signature legally binding?"></summary><p data-ar="هو إثبات موافقة عملي مناسب لمعظم مشاريع الفريلانس، لكنه ليس بديلًا عن عقد موثّق في المشاريع الكبيرة." data-en="It is practical proof of approval suitable for most freelance work, but not a replacement for a notarised contract on large projects."></p></details>
+<details><summary data-ar="هل الأسعار في العرض نهائية؟" data-en="Are the proposal prices final?"></summary><p data-ar="لا. الباقات مبنية على السعر الأساسي الذي تدخله، عدّلها حسب هامش ربحك ونطاق العمل." data-en="No. Packages are based on the starter price you enter; adjust them to your margin and scope."></p></details>
+</div>
+</div>
+</section>
+
+<section class="site-only">
+<div class="container">
+<div class="contact-box">
+<h2 data-ar="عندك سؤال أو تريد التفعيل؟" data-en="Have a question or want to activate?"></h2>
+<p data-ar="تواصل مباشرة مع أحمد عبر واتساب." data-en="Contact Ahmed directly on WhatsApp."></p>
+<a href="https://wa.me/201095180415" target="_blank" rel="noopener" class="btn btn-wa" data-ar="فتح واتساب" data-en="Open WhatsApp"></a>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="site-only">
+<div class="container footer-row">
+<div class="logo"><span class="logo-mark">✓</span><span id="footerBrand">عرضك جاهز</span></div>
+<div data-ar="© 2026 عرضك جاهز. نسخة تجريبية." data-en="© 2026 Proposal Ready. Beta."></div>
+</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal site-only" id="authModal">
+<div class="modal-box">
+<button class="close-x" id="closeAuth">✕</button>
+<h3 id="authTitle"></h3>
+<p class="lead" id="authLead"></p>
+<form id="authForm">
+<div class="field" id="nameField"><label for="aName" data-ar="اسمك" data-en="Your name"></label><input id="aName"></div>
+<div class="field"><label for="aEmail" data-ar="الإيميل" data-en="Email"></label><input id="aEmail" type="email" required autocomplete="email"></div>
+<div class="field"><label for="aPass" data-ar="كلمة السر" data-en="Password"></label><input id="aPass" type="password" required minlength="6" autocomplete="current-password"></div>
+<button class="btn btn-full" type="submit" id="authSubmit"></button>
+</form>
+<div class="switch" id="authSwitch"></div>
+</div>
+</div>
+
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+const SUPABASE_URL = "https://gxuirrdfwxkiazpwwwkm.supabase.co";
+const SUPABASE_KEY = "sb_publishable_AAOMKBG9sX-YULlVaujn-A_iyToT3_Z";
+const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const $ = id => document.getElementById(id);
+
+const T = {
+ar:{brand:"عرضك جاهز",title:"عرضك جاهز | عروض أسعار احترافية",
+services:["تصميم الهوية البصرية","تصميم الجرافيك والسوشيال ميديا","تصميم وتطوير موقع إلكتروني","البرمجة وتطوير التطبيقات","إدارة المحتوى والتواصل الاجتماعي","كتابة المحتوى التسويقي","إدارة الحملات الإعلانية","مونتاج الفيديو والموشن جرافيك","الترجمة والتدقيق اللغوي","الاستشارات والتدريب","خدمة أخرى"],
+durations:["أسبوع واحد","أسبوعان","شهر واحد","شهران","3 أشهر","6 أشهر"],
+newClient:"— عميل جديد —",preparedFor:"مقدم إلى",validity:"صالح لمدة 14 يومًا",
+needs:"فهمنا لاحتياجكم",solution:"الحل المقترح",packages:"باقات التنفيذ",
+basic:"الباقة الأساسية",growth:"باقة النمو ★",premium:"الباقة الشاملة",
+durationH:"مدة التنفيذ",terms:"شروط التعاقد",
+termsText:"تُدفع نسبة 50% عند الموافقة والباقي عند التسليم النهائي. أي طلب خارج نطاق العمل المذكور يُسعّر بصورة منفصلة ويُتفق عليه كتابيًا.",
+followup:"رسالة متابعة جاهزة:",sign:"التوقيع الإلكتروني",
+signHelp:"وقّع بإصبعك داخل المساحة البيضاء، ثم اضغط اعتماد العرض.",
+signHere:"وقّع هنا بإصبعك",approve:"اعتماد العرض",clearSign:"مسح التوقيع",
+signedLabel:"✓ تم اعتماد العرض إلكترونيًا",
+basicScope:"تنفيذ المتطلبات الأساسية مع مراجعة واحدة ودعم أساسي.",
+growthScope:"تنفيذ موسع مع مراجعتين، أولوية تسليم، وتقرير ختامي.",
+premiumScope:"تنفيذ شامل مع دعم موسع، مراجعات إضافية، ومتابعة دورية.",
+problemText:(c,p)=>"بناءً على المعلومات المتاحة، يحتاج "+c+" إلى معالجة التحدي التالي: "+p,
+solutionText:(s,d,dl)=>"نقترح تنفيذ "+s+" خلال "+d+". يشمل نطاق العمل: "+dl+"، مع الاتفاق على جدول تنفيذ واضح قبل البداية.",
+durationText:d=>d+" من تاريخ اعتماد العرض واستلام الدفعة الأولى.",
+followupText:(s,b,g,pr)=>"مرحبًا، أرسلت لحضرتك عرض "+s+" ويتضمن ثلاث باقات: الأساسية "+b+"، النمو "+g+"، والشاملة "+pr+". أرشّح باقة النمو لأنها أفضل توازن بين النطاق والتكلفة. تقدر تراجع العرض وتوقّع عليه إلكترونيًا من الرابط.",
+titleText:s=>"عرض "+s,
+statuses:{draft:"مسودة",sent:"مُرسل",opened:"فتحه العميل",signed:"موقّع"},
+signedBy:(c,d,r)=>"وقّع: "+c+" · "+d+" · مرجع "+r,
+confirmMsg:r=>"تم اعتماد العرض "+r+" والموافقة على التنفيذ. برجاء إرسال خطوات البدء.",
+cvBanner:p=>"عرض سعر مقدم لك من <b>"+p+"</b>. راجع التفاصيل ثم وقّع إلكترونيًا في آخر الصفحة.",
+cvSigned:p=>"عرض سعر من <b>"+p+"</b>، تم توقيعه بالفعل. شكرًا لك.",
+cvMissing:"الرابط غير صحيح أو العرض لم يعد متاحًا.",
+confirmWaBtn:"تأكيد الموافقة واتساب",
+autosave:"يحفظ تلقائيًا",
+waiting:"<b>في انتظار توقيع العميل.</b> ابعتله رابط التوقيع من الأزرار فوق. أول ما يفتحه هتتغير الحالة لوحدها، وأول ما يوقّع اضغط «تحديث البيانات» وهتلاقي التوقيع هنا.",
+loading:"جارٍ التحميل…",
+noData:"لسه مفيش عروض. أنشئ أول عرض من الأعلى.",
+open:"فتح",link:"الرابط",del:"حذف",delConfirm:"حذف العرض نهائيًا؟",
+quotaGuest:"سجّل حسابك مجانًا عشان تنشئ عرضك الأول وتحفظ عملاءك.",
+quotaFree:n=>"التجربة المجانية: "+n+" عرض متبقٍ. فعّل الاشتراك للعروض غير المحدودة.",
+quotaOut:"انتهت تجربتك المجانية. فعّل الاشتراك عبر واتساب لإنشاء عروض غير محدودة.",
+quotaPro:"باقتك: عروض غير محدودة ✓",
+planFree:"مجانية",planPro:"احترافية ✓",planLifetime:"مدى الحياة ✓",
+authSignup:"إنشاء حساب",authLogin:"تسجيل الدخول",authSignupBtn:"إنشاء الحساب",authLoginBtn:"دخول",
+authLead:"حسابك محفوظ على السحابة، وتقدر تفتح عملاءك وعروضك من أي جهاز.",
+haveAcc:"عندك حساب؟",login:"سجّل دخولك",noAcc:"ليس لديك حساب؟",signup:"أنشئ واحدًا",
+t:{need:"أكمل البيانات المطلوبة أولًا",gen:"تم إنشاء العرض وحفظه",copied:"تم نسخ العرض",copyFail:"حدد النص وانسخه يدويًا",signFirst:"وقّع داخل المساحة البيضاء أولًا",signedT:"تم اعتماد العرض بالتوقيع",clientLoaded:"تم تحميل بيانات العميل",linkCopied:"تم نسخ رابط التوقيع",deleted:"تم الحذف",welcome:n=>"أهلًا "+n,created:"تم إنشاء حسابك",loggedOut:"تم تسجيل الخروج",nameReq:"اكتب اسمك",newP:"جاهز لعرض جديد",needLogin:"سجّل دخولك الأول",refreshed:"تم تحديث البيانات",confirmEmail:"افتح إيميلك وأكّد الحساب ثم سجّل دخولك",saving:"جارٍ الحفظ…",err:"حصل خطأ، حاول تاني"}},
+en:{brand:"Proposal Ready",title:"Proposal Ready | Professional Client Proposals",
+services:["Brand identity design","Graphic & social media design","Website design & development","Software & app development","Social media management","Marketing copywriting","Paid advertising management","Video editing & motion graphics","Translation & proofreading","Consulting & training","Other service"],
+durations:["One week","Two weeks","One month","Two months","3 months","6 months"],
+newClient:"— New client —",preparedFor:"Prepared for",validity:"Valid for 14 days",
+needs:"Understanding your needs",solution:"Proposed solution",packages:"Service packages",
+basic:"Starter package",growth:"Growth package ★",premium:"Premium package",
+durationH:"Project duration",terms:"Payment terms",
+termsText:"A 50% deposit is due on approval and the balance on final delivery. Work outside the stated scope is quoted separately and agreed in writing.",
+followup:"Ready follow-up message:",sign:"Electronic signature",
+signHelp:"Sign inside the white area, then select Approve proposal.",
+signHere:"Sign here with your finger",approve:"Approve proposal",clearSign:"Clear signature",
+signedLabel:"✓ Proposal approved electronically",
+basicScope:"Core deliverables with one revision and basic support.",
+growthScope:"Expanded delivery with two revisions, priority turnaround and a final report.",
+premiumScope:"Complete delivery with extended support, extra revisions and regular follow-up.",
+problemText:(c,p)=>"Based on the available information, "+c+" needs support with the following challenge: "+p,
+solutionText:(s,d,dl)=>"We propose delivering "+s+" within "+d+". The scope includes: "+dl+". A clear delivery schedule will be agreed before work begins.",
+durationText:d=>d+" from proposal approval and receipt of the initial payment.",
+followupText:(s,b,g,pr)=>"Hello, I have sent the "+s+" proposal with three packages: Starter "+b+", Growth "+g+", Premium "+pr+". I recommend the Growth package for the best balance of scope and cost. You can review and sign it electronically from the link.",
+titleText:s=>s+" Proposal",
+statuses:{draft:"Draft",sent:"Sent",opened:"Opened",signed:"Signed"},
+signedBy:(c,d,r)=>"Signed: "+c+" · "+d+" · ref "+r,
+confirmMsg:r=>"Proposal "+r+" approved and accepted. Please send the next steps to begin.",
+cvBanner:p=>"A proposal prepared for you by <b>"+p+"</b>. Review the details and sign at the bottom of the page.",
+cvSigned:p=>"Proposal from <b>"+p+"</b>, already signed. Thank you.",
+cvMissing:"This link is invalid or the proposal is no longer available.",
+confirmWaBtn:"Confirm via WhatsApp",
+autosave:"Auto-saved",
+waiting:"<b>Waiting for your client's signature.</b> Send them the signing link from the buttons above. The status updates when they open it; once they sign, select Refresh to see the signature here.",
+loading:"Loading…",
+noData:"No proposals yet. Create your first one above.",
+open:"Open",link:"Link",del:"Delete",delConfirm:"Delete this proposal permanently?",
+quotaGuest:"Create your free account to generate your first proposal and save your clients.",
+quotaFree:n=>"Free trial: "+n+" proposal left. Activate for unlimited proposals.",
+quotaOut:"Your free trial is over. Activate via WhatsApp for unlimited proposals.",
+quotaPro:"Your plan: unlimited proposals ✓",
+planFree:"Free",planPro:"Pro ✓",planLifetime:"Lifetime ✓",
+authSignup:"Create account",authLogin:"Sign in",authSignupBtn:"Create account",authLoginBtn:"Sign in",
+authLead:"Your account lives in the cloud, so your clients and proposals open on any device.",
+haveAcc:"Have an account?",login:"Sign in",noAcc:"No account?",signup:"Create one",
+t:{need:"Complete the required fields first",gen:"Proposal created and saved",copied:"Proposal copied",copyFail:"Select the text and copy manually",signFirst:"Please sign inside the white area first",signedT:"Proposal approved with signature",clientLoaded:"Client details loaded",linkCopied:"Signing link copied",deleted:"Deleted",welcome:n=>"Welcome "+n,created:"Account created",loggedOut:"Signed out",nameReq:"Enter your name",newP:"Ready for a new proposal",needLogin:"Please sign in first",refreshed:"Data refreshed",confirmEmail:"Check your email to confirm, then sign in",saving:"Saving…",err:"Something went wrong, try again"}}
+};
+
+let lang = localStorage.getItem("pr_lang") || "ar";
+let authMode = "signup";
+let user = null, profile = null;
+let clients = [], proposals = [], current = null;
+let clientMode = false, clientData = null, clientToken = null;
+
+const t = () => T[lang];
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function toast(m){ const el=$("toast"); el.textContent=m; el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),2600); }
+function money(n,c){ const v=new Intl.NumberFormat("en-US",{maximumFractionDigits:0}).format(Number(n)); return ["$","€","£"].includes(c)?c+v:v+" "+c; }
+function fdate(d){ return new Intl.DateTimeFormat(lang==="ar"?"ar-EG":"en-GB",{year:"numeric",month:"long",day:"numeric"}).format(new Date(d)); }
+function fdatetime(d){ return new Intl.DateTimeFormat(lang==="ar"?"ar-EG":"en-GB",{dateStyle:"long",timeStyle:"short"}).format(new Date(d)); }
+
+/* ===== Language ===== */
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";
+  document.title = t().title;
+  $("brandName").textContent = t().brand;
+  $("footerBrand").textContent = t().brand;
+  $("langBtn").textContent = lang==="ar" ? "English" : "العربية";
+  document.querySelectorAll("[data-ar]").forEach(el => { el.textContent = el.dataset[lang]; });
+  fillSelects();
+  paintAuthLabels(); paintQuota(); paintUser(); paintClients(); paintTable();
+  $("statusBadge").textContent = current ? t().statuses[current.status] : t().autosave;
+  if(current) showCurrent(false);
+  if(clientMode && clientData) renderClientView();
+}
+function fillSelects(){
+  const sv=$("service"), du=$("duration");
+  const si = sv.selectedIndex < 0 ? 0 : sv.selectedIndex;
+  const di = du.selectedIndex < 0 ? 1 : du.selectedIndex;
+  sv.innerHTML = t().services.map(s=>"<option>"+s+"</option>").join("");
+  du.innerHTML = t().durations.map(d=>"<option>"+d+"</option>").join("");
+  sv.selectedIndex = Math.min(si, sv.options.length-1);
+  du.selectedIndex = Math.min(di, du.options.length-1);
+}
+$("langBtn").onclick = () => { lang = lang==="ar"?"en":"ar"; localStorage.setItem("pr_lang",lang); applyLang(); };
+
+/* ===== Auth ===== */
+function paintAuthLabels(){
+  const signup = authMode==="signup";
+  $("authTitle").textContent = signup ? t().authSignup : t().authLogin;
+  $("authSubmit").textContent = signup ? t().authSignupBtn : t().authLoginBtn;
+  $("authLead").textContent = t().authLead;
+  $("nameField").style.display = signup ? "block" : "none";
+  $("authSwitch").innerHTML = signup
+    ? t().haveAcc+' <button type="button" id="switchMode">'+t().login+'</button>'
+    : t().noAcc+' <button type="button" id="switchMode">'+t().signup+'</button>';
+  $("switchMode").onclick = () => { authMode = signup ? "login" : "signup"; paintAuthLabels(); };
+}
+function planLabel(){
+  if(!profile) return "";
+  if(profile.plan === "pro") return t().planPro;
+  if(profile.plan === "lifetime") return t().planLifetime;
+  return t().planFree;
+}
+function paintUser(){
+  if(user){
+    $("authBtn").classList.add("hidden");
+    $("userChip").classList.remove("hidden");
+    const nm = (profile && profile.name) || user.email.split("@")[0];
+    $("userName").textContent = nm + " ";
+    $("planTag").textContent = planLabel();
+    $("userInitial").textContent = nm.trim().charAt(0) || "م";
+    if(!$("provider").value) $("provider").value = nm;
+    if(!$("myWa").value && profile && profile.wa) $("myWa").value = profile.wa;
+  } else {
+    $("authBtn").classList.remove("hidden");
+    $("userChip").classList.add("hidden");
+  }
+}
+function openAuth(){ authMode="signup"; paintAuthLabels(); $("authModal").classList.add("show"); }
+$("authBtn").onclick = openAuth;
+$("closeAuth").onclick = () => $("authModal").classList.remove("show");
+$("authModal").onclick = e => { if(e.target.id==="authModal") $("authModal").classList.remove("show"); };
+
+$("authForm").onsubmit = async e => {
+  e.preventDefault();
+  const email = $("aEmail").value.trim().toLowerCase();
+  const pass = $("aPass").value;
+  const name = $("aName").value.trim();
+  if(authMode === "signup" && !name){ toast(t().t.nameReq); return; }
+  $("authSubmit").disabled = true;
+  try{
+    if(authMode === "signup"){
+      const { data, error } = await sb.auth.signUp({ email, password: pass, options:{ data:{ name } } });
+      if(error) throw error;
+      if(!data.session){ toast(t().t.confirmEmail); authMode="login"; paintAuthLabels(); return; }
+      toast(t().t.created);
+    } else {
+      const { error } = await sb.auth.signInWithPassword({ email, password: pass });
+      if(error) throw error;
+    }
+    $("authModal").classList.remove("show");
+    $("authForm").reset();
+    await loadSession();
+    if(profile) toast(t().t.welcome(profile.name || email.split("@")[0]));
+  } catch(err){
+    toast(err.message || t().t.err);
+  } finally {
+    $("authSubmit").disabled = false;
+  }
+};
+function resetUI(){
+  user = null; profile = null; clients = []; proposals = []; current = null;
+  $("result").classList.remove("show"); $("empty").classList.remove("hidden");
+  $("statusBadge").textContent = t().autosave;
+  paintUser(); paintQuota(); paintClients(); paintTable();
+}
+$("logoutBtn").onclick = async () => { await sb.auth.signOut(); resetUI(); toast(t().t.loggedOut); };
+
+async function loadSession(){
+  const { data } = await sb.auth.getSession();
+  user = data.session ? data.session.user : null;
+  if(user){
+    const { data: p } = await sb.from("profiles").select("*").eq("id", user.id).maybeSingle();
+    profile = p || { name:"", plan:"free", used:0 };
+    await Promise.all([loadClients(), loadProposals()]);
+  } else {
+    profile = null; clients = []; proposals = [];
+  }
+  paintUser(); paintQuota(); paintClients(); paintTable();
+}
+
+/* ===== Quota ===== */
+function isPro(){ return !!profile && (profile.plan === "pro" || profile.plan === "lifetime"); }
+function remaining(){ return profile ? Math.max(0, 1 - (profile.used || 0)) : 1; }
+function paintQuota(){
+  const el = $("quotaNote");
+  el.classList.remove("locked");
+  if(!user){ el.textContent = t().quotaGuest; return; }
+  if(isPro()){ el.textContent = t().quotaPro; return; }
+  if(remaining() <= 0){ el.textContent = t().quotaOut; el.classList.add("locked"); return; }
+  el.textContent = t().quotaFree(remaining());
+}
+
+/* ===== Clients ===== */
+async function loadClients(){
+  const { data } = await sb.from("clients").select("*").order("name");
+  clients = data || [];
+}
+function paintClients(){
+  const sel = $("savedClient");
+  sel.innerHTML = '<option value="">'+t().newClient+'</option>';
+  clients.forEach((c,i)=>{
+    const o = document.createElement("option");
+    o.value = i; o.textContent = c.name + (c.contact ? " · "+c.contact : "");
+    sel.appendChild(o);
+  });
+}
+$("savedClient").onchange = e => {
+  const c = clients[e.target.value]; if(!c) return;
+  $("client").value = c.name; $("clientContact").value = c.contact || "";
+  toast(t().t.clientLoaded);
+};
+$("clearClient").onclick = () => { $("savedClient").value=""; $("client").value=""; $("clientContact").value=""; };
+
+/* ===== Proposals ===== */
+async function loadProposals(){
+  const { data } = await sb.from("proposals").select("*").order("created_at",{ascending:false});
+  proposals = data || [];
+}
+
+async function build(e){
+  e.preventDefault();
+  if(!user){ toast(t().t.needLogin); openAuth(); return; }
+  if(!isPro() && remaining() <= 0){ toast(t().quotaOut); $("pricing").scrollIntoView({behavior:"smooth"}); return; }
+
+  const v = id => $(id).value.trim();
+  const provider = v("provider"), clientName = v("client");
+  const problem = v("problem"), deliverables = v("deliverables");
+  const base = Number($("basePrice").value);
+  const wa = v("myWa").replace(/\D/g,"");
+  const contact = v("clientContact");
+  if(!provider || !clientName || !problem || !deliverables || !base){ toast(t().t.need); return; }
+
+  const step = base >= 1000 ? 50 : 10;
+  const growth = Math.round(base*1.65/step)*step;
+  const premium = Math.round(base*2.5/step)*step;
+
+  $("genBtn").disabled = true;
+  $("genBtn").textContent = t().t.saving;
+  try{
+    const row = {
+      user_id: user.id,
+      ref: "PR-" + Date.now().toString().slice(-6),
+      provider, wa: wa || null,
+      client_name: clientName, client_contact: contact || null,
+      service_index: $("service").selectedIndex,
+      duration_index: $("duration").selectedIndex,
+      problem, deliverables,
+      cur: $("currency").value,
+      base, growth, premium,
+      lang, status: "draft"
+    };
+    const { data, error } = await sb.from("proposals").insert(row).select().single();
+    if(error){
+      if((error.message||"").indexOf("FREE_LIMIT_REACHED") > -1){
+        if(profile) profile.used = 1;
+        toast(t().quotaOut); paintQuota(); $("pricing").scrollIntoView({behavior:"smooth"}); return;
+      }
+      throw error;
+    }
+    await sb.from("clients").upsert({ user_id:user.id, name:clientName, contact: contact || null }, { onConflict:"user_id,name" });
+    if(wa && profile.wa !== wa){
+      await sb.from("profiles").update({ wa }).eq("id", user.id);
+      profile.wa = wa;
+    }
+    current = data;
+    proposals.unshift(data);
+    profile.used = (profile.used || 0) + 1;
+    await loadClients();
+    showCurrent(true);
+    paintQuota(); paintClients(); paintTable();
+    toast(t().t.gen);
+  } catch(err){
+    toast(err.message || t().t.err);
+  } finally {
+    $("genBtn").disabled = false;
+    $("genBtn").textContent = $("genBtn").dataset[lang];
+  }
+}
+
+function showCurrent(scroll){
+  renderDoc(current, true);
+  $("empty").classList.add("hidden");
+  $("result").classList.add("show");
+  $("statusBadge").textContent = t().statuses[current.status];
+  if(current.signature){
+    $("signImg").src = current.signature;
+    $("signMeta").textContent = t().signedBy(current.client_name, fdatetime(current.signed_at), current.ref);
+    $("signedLabel").textContent = t().signedLabel;
+    $("signedBox").classList.add("show");
+    $("waitBox").classList.add("hidden");
+  } else {
+    $("signedBox").classList.remove("show");
+    $("waitBox").classList.remove("hidden");
+    $("waitBox").innerHTML = t().waiting;
+  }
+  if(scroll) $("result").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function renderDoc(p, isOwner){
+  const L = t();
+  const svc = L.services[p.service_index] || L.services[0];
+  const dur = L.durations[p.duration_index] || L.durations[1];
+  const set = (a, b, val) => { const el = $(isOwner ? a : b); if(el) el.textContent = val; };
+  set("oProvider","cProvider", p.provider);
+  set("oTitle","cTitle", L.titleText(svc));
+  set("oForLabel","cForLabel", L.preparedFor);
+  set("oClient","cClient", p.client_name);
+  set("oDate","cDate", fdate(p.created_at || new Date()));
+  set("oValidity","cValidity", L.validity);
+  set("oRef","cRef", p.ref);
+  set("hNeeds","cHNeeds", L.needs);
+  set("hSolution","cHSolution", L.solution);
+  set("hPackages","cHPackages", L.packages);
+  set("hDuration","cHDuration", L.durationH);
+  set("hTerms","cHTerms", L.terms);
+  set("oProblem","cProblem", L.problemText(p.client_name, p.problem));
+  set("oSolution","cSolution", L.solutionText(svc, dur, p.deliverables));
+  set("oDuration","cDuration", L.durationText(dur));
+  set("oTerms","cTerms", L.termsText);
+  set("nBasic","cNBasic", L.basic);
+  set("nGrowth","cNGrowth", L.growth);
+  set("nPremium","cNPremium", L.premium);
+  set("pBasic","cPBasic", money(p.base, p.cur));
+  set("pGrowth","cPGrowth", money(p.growth, p.cur));
+  set("pPremium","cPPremium", money(p.premium, p.cur));
+  set("sBasic","cSBasic", L.basicScope);
+  set("sGrowth","cSGrowth", L.growthScope);
+  set("sPremium","cSPremium", L.premiumScope);
+  if(isOwner){
+    $("hFollowup").textContent = L.followup;
+    $("oFollowup").textContent = L.followupText(svc, money(p.base,p.cur), money(p.growth,p.cur), money(p.premium,p.cur));
+  }
+}
+
+/* ===== Toolbar ===== */
+function signLink(p){ return location.origin + location.pathname + "#p=" + p.token; }
+async function copyLink(p){
+  const url = signLink(p);
+  try { await navigator.clipboard.writeText(url); toast(t().t.linkCopied); }
+  catch(err){ prompt("link:", url); }
+}
+async function markSent(p){
+  if(!p || p.status !== "draft") return;
+  await sb.from("proposals").update({ status:"sent" }).eq("id", p.id);
+  p.status = "sent";
+  const i = proposals.findIndex(x => x.id === p.id);
+  if(i > -1) proposals[i].status = "sent";
+  if(current && current.id === p.id){ current.status = "sent"; $("statusBadge").textContent = t().statuses.sent; }
+  paintTable();
+}
+$("copyBtn").onclick = async () => {
+  try { await navigator.clipboard.writeText($("doc").innerText); toast(t().t.copied); }
+  catch(err){ toast(t().t.copyFail); }
+};
+$("printBtn").onclick = () => window.print();
+$("linkBtn").onclick = async () => { if(!current) return; await copyLink(current); await markSent(current); };
+$("shareBtn").onclick = async () => {
+  if(!current) return;
+  const msg =$("oFollowup").textContent + "\n\n" + signLink(current);
+  window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
+  await markSent(current);
+};
+$("newBtn").onclick = () => {
+  $("form").reset(); $("basePrice").value = 400; $("currency").value = "$";
+  fillSelects();
+  if(profile){ $("provider").value = profile.name || ""; if(profile.wa) $("myWa").value = profile.wa; }
+  current = null;
+  $("result").classList.remove("show"); $("empty").classList.remove("hidden");
+  $("statusBadge").textContent = t().autosave;
+  toast(t().t.newP);
+};
+$("refreshBtn").onclick = async () => {
+  if(!user){ toast(t().t.needLogin); return; }
+  const id = current ? current.id : null;
+  await loadSession();
+  if(id){
+    const fresh = proposals.find(p => p.id === id);
+    if(fresh){ current = fresh; showCurrent(false); }
+  }
+  toast(t().t.refreshed);
+};
+
+/* ===== Table ===== */
+function paintTable(){
+  const tb = $("tbody");
+  if(!proposals.length){
+    tb.innerHTML = '<tr><td colspan="6"><div class="no-data">' + t().noData + '</div></td></tr>';
+  } else {
+    tb.innerHTML = proposals.map(p =>
+      '<tr>' +
+      '<td><b>' + esc(p.client_name) + '</b><div style="color:var(--muted);font-size:10px">' + esc(p.ref) + '</div></td>' +
+      '<td>' + esc(t().services[p.service_index] || "") + '</td>' +
+      '<td style="direction:ltr;text-align:start">' + money(p.growth, p.cur) + '</td>' +
+      '<td>' + fdate(p.created_at) + '</td>' +
+      '<td><span class="pill ' + p.status + '">' + t().statuses[p.status] + '</span></td>' +
+      '<td><div class="row-actions">' +
+      '<button class="mini" data-act="open" data-id="' + p.id + '">' + t().open + '</button>' +
+      '<button class="mini" data-act="link" data-id="' + p.id + '">' + t().link + '</button>' +
+      '<button class="mini" data-act="del" data-id="' + p.id + '">' + t().del + '</button>' +
+      '</div></td></tr>'
+    ).join("");
+  }
+  const signed = proposals.filter(p => p.status === "signed");
+  $("stTotal").textContent = proposals.length;
+  $("stClients").textContent = clients.length;
+  $("stSigned").textContent = signed.length;
+  const byCur = {};
+  signed.forEach(p => { byCur[p.cur] = (byCur[p.cur] || 0) + Number(p.growth); });
+  const k = Object.keys(byCur);
+  $("stValue").textContent = k.length ? money(byCur[k[0]], k[0]) : "$0";
+}
+$("tbody").onclick = async e => {
+  const b = e.target.closest("button"); if(!b) return;
+  const id = b.dataset.id, act = b.dataset.act;
+  const i = proposals.findIndex(p => p.id === id); if(i === -1) return;
+  if(act === "open"){
+    current = proposals[i];
+    showCurrent(false);
+    $("builder").scrollIntoView({behavior:"smooth"});
+  }
+  if(act === "link"){
+    await copyLink(proposals[i]);
+    await markSent(proposals[i]);
+  }
+  if(act === "del"){
+    if(!confirm(t().delConfirm)) return;
+    const { error } = await sb.from("proposals").delete().eq("id", id);
+    if(error){ toast(error.message || t().t.err); return; }
+    proposals.splice(i, 1);
+    if(current && current.id === id){
+      current = null;
+      $("result").classList.remove("show"); $("empty").classList.remove("hidden");
+      $("statusBadge").textContent = t().autosave;
+    }
+    paintTable();
+    toast(t().t.deleted);
+  }
+};
+
+/* ===== Signature pad ===== */
+const pad = $("pad"), ctx = pad.getContext("2d");
+let drawing = false, dirty = false, lastW = 0;
+function styleCtx(){
+  ctx.lineWidth = 2.4; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#17231d";
+}
+function fitPad(){
+  const r = pad.getBoundingClientRect();
+  if(!r.width) return;
+  const dpr = window.devicePixelRatio || 1;
+  pad.width = Math.round(r.width * dpr);
+  pad.height = Math.round(r.height * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  styleCtx();
+  dirty = false;
+  lastW = r.width;
+  $("padHint").classList.remove("hidden");
+}
+function pos(e){ const r = pad.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+pad.addEventListener("pointerdown", e => {
+  e.preventDefault();
+  drawing = true;
+  const p = pos(e);
+  ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + 0.1, p.y + 0.1); ctx.stroke();
+  dirty = true;
+  $("padHint").classList.add("hidden");
+  try { pad.setPointerCapture(e.pointerId); } catch(err){}
+});
+pad.addEventListener("pointermove", e => {
+  if(!drawing) return;
+  e.preventDefault();
+  const p = pos(e);
+  ctx.lineTo(p.x, p.y); ctx.stroke();
+});
+["pointerup","pointercancel","pointerleave"].forEach(ev => pad.addEventListener(ev, () => { drawing = false; }));
+$("clearPadBtn").onclick = () => {
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, pad.width, pad.height);
+  ctx.restore();
+  styleCtx();
+  dirty = false;
+  $("padHint").classList.remove("hidden");
+};
+window.addEventListener("resize", () => {
+  const w = pad.getBoundingClientRect().width;
+  if(w && Math.abs(w - lastW) > 2 && !dirty) fitPad();
+});
+
+$("signBtn").onclick = async () => {
+  if(!dirty){ toast(t().t.signFirst); return; }
+  const r = pad.getBoundingClientRect();
+  const out = document.createElement("canvas");
+  out.width = Math.round(r.width); out.height = Math.round(r.height);
+  const oc = out.getContext("2d");
+  oc.fillStyle = "#fff"; oc.fillRect(0, 0, out.width, out.height);
+  oc.drawImage(pad, 0, 0, out.width, out.height);
+  const sig = out.toDataURL("image/jpeg", 0.75);
+  $("signBtn").disabled = true;
+  const { data, error } = await sb.rpc("sign_proposal", { p_token: clientToken, p_signature: sig });
+  $("signBtn").disabled = false;
+  if(error || !data){ toast((error && error.message) || t().t.err); return; }
+  clientData.signed = true;
+  showClientSigned(sig, new Date());
+  toast(t().t.signedT);
+};
+$("cConfirmWa").onclick = () => {
+  if(!clientData) return;
+  const num = String(clientData.wa || "").replace(/\D/g, "");
+  window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(t().confirmMsg(clientData.ref)), "_blank");
+};
+
+/* ===== Client page ===== */
+function renderClientView(){
+  const p = clientData;
+  renderDoc({
+    provider: p.provider, client_name: p.client,
+    service_index: p.serviceIndex, duration_index: p.durationIndex,
+    problem: p.problem, deliverables: p.deliverables,
+    cur: p.cur, base: p.base, growth: p.growth, premium: p.premium,
+    ref: p.ref, created_at: p.date
+  }, false);
+  $("cHSign").textContent = t().sign;
+  $("cSignHelp").textContent = t().signHelp;
+  $("padHint").textContent = t().signHere;
+  $("signBtn").textContent = t().approve;
+  $("clearPadBtn").textContent = t().clearSign;
+  $("cSignedLabel").textContent = t().signedLabel;
+  $("cConfirmWa").textContent = t().confirmWaBtn;
+  $("cvBanner").innerHTML = p.signed ? t().cvSigned(esc(p.provider)) : t().cvBanner(esc(p.provider));
+  document.title = t().titleText(t().services[p.serviceIndex] || "") + " · " + p.client;
+}
+function showClientSigned(sig, when){
+  $("cSignArea").classList.add("hidden");
+  if(sig){ $("cSignImg").src = sig; $("cSignImg").classList.remove("hidden"); }
+  else { $("cSignImg").classList.add("hidden"); }
+  $("cSignMeta").textContent = when
+    ? t().signedBy(clientData.client, fdatetime(when), clientData.ref)
+    : clientData.ref;
+  $("cSignedBox").classList.add("show");
+  $("cvBanner").innerHTML = t().cvSigned(esc(clientData.provider));
+}
+async function startClientView(){
+  const h = location.hash;
+  if(h.indexOf("#p=") !== 0) return false;
+  clientToken = h.slice(3).trim();
+  clientMode = true;
+  document.body.classList.add("client-mode");
+  $("clientView").classList.remove("hidden");
+  $("cvBanner").textContent = t().loading;
+  $("cvDoc").classList.add("hidden");
+  const { data, error } = await sb.rpc("get_proposal", { p_token: clientToken });
+  if(error || !data){
+    $("cvBanner").textContent = t().cvMissing;
+    return true;
+  }
+  clientData = data;
+  if(data.lang && T[data.lang]) lang = data.lang;
+  $("cvDoc").classList.remove("hidden");
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  renderClientView();
+  if(data.signed) showClientSigned(null, null);
+  requestAnimationFrame(fitPad);
+  setTimeout(fitPad, 350);
+  return true;
+}
+
+/* ===== Init ===== */
+$("menuBtn").onclick = () => $("navLinks").classList.toggle("open");
+document.querySelectorAll("#navLinks a").forEach(a => { a.onclick = () => $("navLinks").classList.remove("open"); });
+$("form").onsubmit = build;
+window.addEventListener("hashchange", () => { if(location.hash.indexOf("#p=") === 0) location.reload(); });
+
+applyLang();
+(async () => {
+  const isClient = await startClientView();
+  if(isClient) return;
+  await loadSession();
+  sb.auth.onAuthStateChange(event => { if(event === "SIGNED_OUT") resetUI(); });
+})();
+</script>
+</body>
+</html>
