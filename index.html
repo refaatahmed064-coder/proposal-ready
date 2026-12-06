@@ -1123,5 +1123,31 @@ applyLang();
   sb.auth.onAuthStateChange(event => { if(event === "SIGNED_OUT") resetUI(); });
 })();
 </script>
+  <style>
+@media(max-width:600px){
+.nav-inner{gap:6px}
+.logo{gap:7px;font-size:14px}
+.logo-mark{width:32px;height:32px;border-radius:10px}
+.nav-actions{gap:5px}
+.lang-btn{min-width:0;min-height:36px;padding:5px 9px;font-size:11px}
+#authBtn{padding:6px 10px}
+.chip{padding:3px 5px;gap:4px}
+.chip #userName,.chip .plan-tagline{display:none}
+.chip .mini{padding:4px 7px}
+.menu-btn{width:38px;height:38px}
+}
+body{overflow-x:clip}
+</style>
+<script>
+(function(){
+  var menu = document.getElementById("navLinks");
+  var btn = document.getElementById("menuBtn");
+  document.addEventListener("pointerdown", function(e){
+    if(!menu.classList.contains("open")) return;
+    if(menu.contains(e.target) || btn.contains(e.target)) return;
+    menu.classList.remove("open");
+  });
+})();
+</script>
 </body>
 </html>
