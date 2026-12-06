@@ -650,8 +650,18 @@ function paintAuthLabels(){
 }
 function planLabel(){
   if(!profile) return "";
-  if(profile.plan === "pro") return t().planPro;
-  if(profile.plan === "lifetime") return t().planLifetime;
+
+  if(profile.plan === "lifetime"){
+    return t().planLifetime;
+  }
+
+  if(profile.plan === "pro" && isPro()){
+    const expiry = fdate(profile.plan_expires_at);
+    return lang === "ar"
+      ? "احترافية · تنتهي " + expiry
+      : "Pro · expires " + expiry;
+  }
+
   return t().planFree;
 }
 function paintUser(){
@@ -723,7 +733,12 @@ async function loadSession(){
 }
 
 /* ===== Quota ===== */
-function isPro(){ return !!profile && (profile.plan === "pro" || profile.plan === "lifetime"); }
+function isPro(){
+  if(!profile) return false;
+  if(profile.plan === "lifetime") return true;
+  if(profile.plan !== "pro" || !profile.plan_expires_at) return false;
+  return new Date(profile.plan_expires_at).getTime() > Date.now();
+}
 function remaining(){ return profile ? Math.max(0, 1 - (profile.used || 0)) : 1; }
 function paintQuota(){
   const el = $("quotaNote");
