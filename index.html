@@ -1812,5 +1812,414 @@ analyticsSb.auth.onAuthStateChange(function(){
 });
 </script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="b97310a2-2273-4370-9fbc-f9deef56a80a"></script>
+  <style>
+#prHelpBubble{
+  position:fixed;
+  right:16px;
+  bottom:86px;
+  width:58px;
+  height:58px;
+  border:0;
+  border-radius:50%;
+  background:#176b4d;
+  color:#fff;
+  box-shadow:0 14px 35px rgba(0,0,0,.24);
+  z-index:99980;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  touch-action:none;
+  user-select:none;
+}
+#prHelpBubble svg{width:29px;height:29px}
+#prHelpBubble.dragging{
+  opacity:.86;
+  transform:scale(1.06);
+}
+#prHelpPanel{
+  position:fixed;
+  right:16px;
+  bottom:154px;
+  width:min(360px,calc(100vw - 24px));
+  max-height:min(620px,calc(100vh - 120px));
+  background:#fff;
+  border:1px solid #dfe9e3;
+  border-radius:22px;
+  box-shadow:0 24px 70px rgba(0,0,0,.24);
+  z-index:99979;
+  display:none;
+  overflow:hidden;
+  direction:rtl;
+}
+#prHelpPanel.open{display:flex;flex-direction:column}
+.prh-head{
+  padding:14px 15px;
+  background:#176b4d;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.prh-head strong{font-size:14px}
+.prh-head span{display:block;margin-top:2px;font-size:10px;opacity:.82}
+.prh-close{
+  width:34px;
+  height:34px;
+  border:1px solid rgba(255,255,255,.28);
+  border-radius:11px;
+  background:rgba(255,255,255,.12);
+  color:#fff;
+  font-size:22px;
+  cursor:pointer;
+}
+.prh-body{
+  padding:13px;
+  overflow:auto;
+  background:#f7fbf8;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+.prh-msg{
+  max-width:86%;
+  padding:10px 12px;
+  border-radius:15px;
+  font-size:12px;
+  line-height:1.75;
+  white-space:pre-line;
+}
+.prh-bot{
+  align-self:flex-start;
+  background:#fff;
+  border:1px solid #e0e9e4;
+  color:#1c2b24;
+}
+.prh-user{
+  align-self:flex-end;
+  background:#dff568;
+  color:#173e30;
+  font-weight:700;
+}
+.prh-quick{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  padding:0 13px 11px;
+  background:#f7fbf8;
+}
+.prh-quick button{
+  border:1px solid #dbe6df;
+  background:#fff;
+  color:#176b4d;
+  border-radius:999px;
+  padding:7px 10px;
+  font-size:11px;
+  font-weight:700;
+  cursor:pointer;
+}
+.prh-form{
+  display:flex;
+  gap:8px;
+  padding:11px;
+  border-top:1px solid #e3ece7;
+  background:#fff;
+}
+#prHelpInput{
+  flex:1;
+  min-width:0;
+  border:1px solid #dce7e1;
+  border-radius:13px;
+  padding:10px 11px;
+  font-size:13px;
+  outline:none;
+}
+#prHelpSend{
+  border:0;
+  border-radius:13px;
+  background:#176b4d;
+  color:#fff;
+  padding:0 14px;
+  font-weight:800;
+  cursor:pointer;
+}
+.prh-note{
+  padding:0 13px 12px;
+  background:#fff;
+  color:#7b8982;
+  font-size:10px;
+  line-height:1.6;
+}
+@media(max-width:560px){
+  #prHelpBubble{right:12px;bottom:78px;width:56px;height:56px}
+  #prHelpPanel{right:12px;bottom:144px}
+}
+</style>
+
+<script>
+(function(){
+  if(location.hash.indexOf("#p=") === 0) return;
+  if(document.getElementById("prHelpBubble")) return;
+
+  var WA = "201095180415";
+
+  function currentLang(){
+    return document.documentElement.lang === "en" || localStorage.getItem("pr_lang") === "en" ? "en" : "ar";
+  }
+
+  function clean(s){
+    return String(s || "")
+      .toLowerCase()
+      .replace(/[أإآ]/g,"ا")
+      .replace(/ة/g,"ه")
+      .replace(/ى/g,"ي")
+      .replace(/[^\u0600-\u06FFa-z0-9$ ]/g," ")
+      .replace(/\s+/g," ")
+      .trim();
+  }
+
+  function hasAny(text, words){
+    return words.some(function(w){ return text.indexOf(w) > -1; });
+  }
+
+  function answer(q){
+    var l = currentLang();
+    var s = clean(q);
+
+    var ar = {
+      start: "أهلًا 👋\nأنا مساعد عرضك جاهز. اسألني عن الأسعار، الاشتراك، التوقيع، إنشاء العرض، الدفع أو اللغة.",
+      unknown: "مش متأكد من الإجابة دي.\nالأفضل تتواصل مع أحمد على واتساب، وهيجاوبك مباشرة:\nhttps://wa.me/" + WA,
+      price: "الأسعار الحالية:\n\n• تجربة مجانية: عرض واحد كامل.\n• احترافية: 19$ شهريًا.\n• سنوي: 144$ سنويًا بدل 228$.\n• عرض التأسيس: 49$ مدى الحياة لأول 20 مقعد فقط.\n\nالدفع حاليًا يدوي عبر واتساب.",
+      free: "التجربة المجانية تعطيك عرضًا واحدًا كاملًا. بعده الأداة تقفل إنشاء عروض جديدة، لكن بياناتك القديمة لا تُحذف.",
+      pay: "الدفع حاليًا يدوي. اضغط زر الاشتراك، وسيفتح واتساب برسالة جاهزة. بعد التحويل، أرسل نفس الإيميل الذي سجلت به، وسيتم تفعيل حسابك.",
+      activate: "بعد تأكيد الدفع، يتم تفعيل الحساب يدويًا من لوحة الإدارة. بعدها سجّل خروج ودخول، أو اضغط تحديث البيانات، وستظهر الباقة الجديدة.",
+      sign: "رابط التوقيع يفتح صفحة خاصة للعميل. عندما يفتح العميل الرابط تتغير الحالة إلى «فتحه العميل». وبعد التوقيع تتغير إلى «موقّع».",
+      pdf: "نعم، يمكنك طباعة أو حفظ العرض كـ PDF من زر الطباعة في المتصفح.",
+      whatsapp: "نعم، يمكنك إرسال العرض أو رسالة المتابعة عبر واتساب من داخل الأداة.",
+      language: "نعم، الموقع يعمل بالعربية والإنجليزية. زر اللغة يغيّر الموقع والأداة ورسائل العميل.",
+      data: "بياناتك محفوظة في حسابك السحابي. كل مستخدم يرى بياناته هو فقط. روابط العملاء مخصصة للعرض الذي ترسله لهم.",
+      client: "نعم، يوجد دفتر عملاء يحفظ أسماء العملاء وعروضهم وحالاتهم: مسودة، مُرسل، فتحه العميل، موقّع.",
+      currencies: "العملات المتاحة: دولار، يورو، جنيه إسترليني، جنيه مصري، ريال سعودي، درهم إماراتي.",
+      support: "للتواصل مع أحمد مباشرة على واتساب:\nhttps://wa.me/" + WA
+    };
+
+    var en = {
+      start: "Hi 👋\nI’m the Proposal Ready assistant. Ask me about pricing, subscription, signing, payment, PDF, WhatsApp, or language.",
+      unknown: "I’m not sure about that.\nPlease contact Ahmed on WhatsApp:\nhttps://wa.me/" + WA,
+      price: "Current pricing:\n\n• Free trial: one full proposal.\n• Professional: $19/month.\n• Yearly: $144/year instead of $228.\n• Founding offer: $49 lifetime for the first 20 seats only.\n\nPayment is currently handled manually through WhatsApp.",
+      free: "The free plan gives you one full proposal. After that, creating new proposals is locked, but your old data is not deleted.",
+      pay: "Payment is manual for now. Click the subscription button, WhatsApp will open with a ready message. After payment, send the same email you used to sign up and your account will be activated.",
+      activate: "After payment is confirmed, your account is activated manually. Then sign out and in again, or refresh your data.",
+      sign: "The signing link opens a client-only page. When the client opens it, the status becomes “opened”. After signing, it becomes “signed”.",
+      pdf: "Yes, you can print or save the proposal as a PDF from your browser’s print button.",
+      whatsapp: "Yes, you can send the proposal or follow-up message through WhatsApp from inside the tool.",
+      language: "Yes, the site works in Arabic and English. The language button changes the site, tool, client page, and messages.",
+      data: "Your data is saved in your cloud account. Each user can only see their own data. Client links are tied to the proposal you send.",
+      client: "Yes, there is a client book that saves clients, proposals, and statuses: draft, sent, opened, signed.",
+      currencies: "Available currencies: USD, EUR, GBP, EGP, SAR, AED.",
+      support: "Contact Ahmed directly on WhatsApp:\nhttps://wa.me/" + WA
+    };
+
+    var r = l === "en" ? en : ar;
+
+    if(hasAny(s, ["سعر","اسعار","اشتراك","شهري","سنوي","مدي","مدى","lifetime","price","pricing","monthly","yearly","annual","subscription"])) return r.price;
+    if(hasAny(s, ["مجاني","تجربه","تجربة","free","trial"])) return r.free;
+    if(hasAny(s, ["دفع","ادفع","تحويل","فودافون","انستا","instapay","payment","pay","transfer","vodafone"])) return r.pay;
+    if(hasAny(s, ["تفعيل","يتفعل","فعل","activate","activation"])) return r.activate;
+    if(hasAny(s, ["توقيع","وقع","امضاء","signature","sign","signed"])) return r.sign;
+    if(hasAny(s, ["pdf","بي دي اف","طباعة","طباعه","print"])) return r.pdf;
+    if(hasAny(s, ["واتساب","whatsapp","wa.me","رساله","رسالة"])) return r.whatsapp;
+    if(hasAny(s, ["انجليزي","english","لغة","لغه","language","عربي","arabic"])) return r.language;
+    if(hasAny(s, ["بيانات","داتا","امان","حماية","خصوصية","data","security","privacy","safe"])) return r.data;
+    if(hasAny(s, ["عميل","عملاء","دفتر","client","clients","customer"])) return r.client;
+    if(hasAny(s, ["عملة","عملات","دولار","جنيه","ريال","درهم","currency","currencies","egp","usd","sar","aed"])) return r.currencies;
+    if(hasAny(s, ["تواصل","دعم","احمد","مساعدة","support","contact","help"])) return r.support;
+
+    return r.unknown;
+  }
+
+  function icon(){
+    return '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9.5A6.5 6.5 0 0 1 11.5 3h1A6.5 6.5 0 0 1 19 9.5v1A6.5 6.5 0 0 1 12.5 17H11l-4.2 3.2c-.7.5-1.8.1-1.8-.8V9.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 10h6M9 13h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  }
+
+  var bubble = document.createElement("button");
+  bubble.id = "prHelpBubble";
+  bubble.type = "button";
+  bubble.setAttribute("aria-label","مساعد عرضك جاهز");
+  bubble.innerHTML = icon();
+
+  var panel = document.createElement("div");
+  panel.id = "prHelpPanel";
+  panel.innerHTML =
+    '<div class="prh-head">' +
+      '<div><strong id="prhTitle">مساعد عرضك جاهز</strong><span id="prhSub">اسأل عن الأسعار أو التوقيع أو الاشتراك</span></div>' +
+      '<button type="button" class="prh-close" id="prhClose">×</button>' +
+    '</div>' +
+    '<div class="prh-body" id="prhBody"></div>' +
+    '<div class="prh-quick" id="prhQuick"></div>' +
+    '<form class="prh-form" id="prhForm">' +
+      '<input id="prHelpInput" autocomplete="off" placeholder="اكتب سؤالك هنا...">' +
+      '<button id="prHelpSend" type="submit">إرسال</button>' +
+    '</form>' +
+    '<div class="prh-note" id="prhNote">هذا مساعد بإجابات جاهزة. لو لم يجد إجابة دقيقة سيحوّلك لواتساب.</div>';
+
+  document.body.appendChild(panel);
+  document.body.appendChild(bubble);
+
+  var body = document.getElementById("prhBody");
+  var input = document.getElementById("prHelpInput");
+  var quick = document.getElementById("prhQuick");
+
+  function translate(){
+    var l = currentLang();
+    document.getElementById("prhTitle").textContent = l === "en" ? "Proposal Ready Assistant" : "مساعد عرضك جاهز";
+    document.getElementById("prhSub").textContent = l === "en" ? "Ask about pricing, signing, or subscription" : "اسأل عن الأسعار أو التوقيع أو الاشتراك";
+    input.placeholder = l === "en" ? "Type your question..." : "اكتب سؤالك هنا...";
+    document.getElementById("prHelpSend").textContent = l === "en" ? "Send" : "إرسال";
+    document.getElementById("prhNote").textContent = l === "en"
+      ? "This is a preset-answer assistant. If it cannot answer, it will direct you to WhatsApp."
+      : "هذا مساعد بإجابات جاهزة. لو لم يجد إجابة دقيقة سيحوّلك لواتساب.";
+
+    var qs = l === "en"
+      ? ["Pricing", "How does signing work?", "How do I pay?", "Is my data safe?"]
+      : ["الأسعار", "التوقيع بيشتغل إزاي؟", "أدفع إزاي؟", "هل بياناتي آمنة؟"];
+
+    quick.innerHTML = "";
+    qs.forEach(function(q){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = q;
+      b.onclick = function(){ ask(q); };
+      quick.appendChild(b);
+    });
+
+    panel.style.direction = l === "en" ? "ltr" : "rtl";
+  }
+
+  function addMsg(text, who){
+    var m = document.createElement("div");
+    m.className = "prh-msg " + (who === "user" ? "prh-user" : "prh-bot");
+    m.textContent = text;
+    body.appendChild(m);
+    body.scrollTop = body.scrollHeight;
+  }
+
+  function ask(q){
+    q = String(q || "").trim();
+    if(!q) return;
+    addMsg(q, "user");
+    input.value = "";
+    setTimeout(function(){ addMsg(answer(q), "bot"); }, 160);
+  }
+
+  function openPanel(){
+    translate();
+    panel.classList.add("open");
+    if(!body.dataset.started){
+      addMsg(answer(""), "bot");
+      body.dataset.started = "1";
+    }
+    setTimeout(function(){ input.focus(); }, 80);
+  }
+
+  function closePanel(){
+    panel.classList.remove("open");
+  }
+
+  document.getElementById("prhClose").onclick = closePanel;
+
+  document.getElementById("prhForm").onsubmit = function(e){
+    e.preventDefault();
+    ask(input.value);
+  };
+
+  document.addEventListener("click", function(e){
+    if(e.target.closest("#langBtn") || e.target.closest(".lang-btn")){
+      setTimeout(translate, 250);
+    }
+  });
+
+  var saved = {};
+  try{ saved = JSON.parse(localStorage.getItem("pr_help_pos") || "{}"); }catch(e){}
+  if(saved.left != null && saved.top != null){
+    bubble.style.left = saved.left + "px";
+    bubble.style.top = saved.top + "px";
+    bubble.style.right = "auto";
+    bubble.style.bottom = "auto";
+  }
+
+  var pressTimer = null;
+  var dragging = false;
+  var longPress = false;
+  var offsetX = 0;
+  var offsetY = 0;
+  var startX = 0;
+  var startY = 0;
+
+  bubble.addEventListener("pointerdown", function(e){
+    startX = e.clientX;
+    startY = e.clientY;
+    dragging = false;
+    longPress = false;
+
+    pressTimer = setTimeout(function(){
+      longPress = true;
+      dragging = true;
+      bubble.classList.add("dragging");
+      var rect = bubble.getBoundingClientRect();
+      offsetX = startX - rect.left;
+      offsetY = startY - rect.top;
+      bubble.setPointerCapture(e.pointerId);
+    }, 450);
+  });
+
+  bubble.addEventListener("pointermove", function(e){
+    if(!dragging) return;
+
+    var x = e.clientX - offsetX;
+    var y = e.clientY - offsetY;
+    var maxX = window.innerWidth - bubble.offsetWidth - 6;
+    var maxY = window.innerHeight - bubble.offsetHeight - 6;
+
+    x = Math.max(6, Math.min(maxX, x));
+    y = Math.max(6, Math.min(maxY, y));
+
+    bubble.style.left = x + "px";
+    bubble.style.top = y + "px";
+    bubble.style.right = "auto";
+    bubble.style.bottom = "auto";
+  });
+
+  bubble.addEventListener("pointerup", function(e){
+    clearTimeout(pressTimer);
+
+    if(dragging){
+      bubble.classList.remove("dragging");
+      localStorage.setItem("pr_help_pos", JSON.stringify({
+        left: parseInt(bubble.style.left, 10) || 16,
+        top: parseInt(bubble.style.top, 10) || 100
+      }));
+      dragging = false;
+      return;
+    }
+
+    var moved = Math.abs(e.clientX - startX) + Math.abs(e.clientY - startY);
+
+    if(!longPress && moved < 8){
+      if(panel.classList.contains("open")) closePanel();
+      else openPanel();
+    }
+  });
+
+  bubble.addEventListener("pointercancel", function(){
+    clearTimeout(pressTimer);
+    dragging = false;
+    bubble.classList.remove("dragging");
+  });
+
+  translate();
+})();
+</script>
 </body>
 </html>
