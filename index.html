@@ -1276,5 +1276,110 @@ body{overflow-x:clip}
   .catch(function(){ if(line) line.style.display = ""; });
 })();
 </script>
+  <style>
+#adminPanel{background:#f2f6f3;border-top:1px solid var(--line)}
+#adminPanel .box{max-width:620px;margin:auto;padding:24px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:var(--sh)}
+#adminPanel .info{margin:14px 0;padding:14px;border-radius:13px;background:var(--soft);font-size:12px;display:none}
+#adminPanel .info b{color:var(--green)}
+#adminPanel .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;display:none}
+#adminPanel .msg{margin-top:12px;padding:11px 13px;border-radius:11px;font-size:12px;font-weight:700;display:none}
+#adminPanel .msg.ok{background:#e6f6ec;color:#1a7a44}
+#adminPanel .msg.bad{background:#fdeae5;color:var(--red)}
+#adminPanel .seats{margin-top:14px;color:var(--muted);font-size:11px;text-align:center}
+#adminPanel .row{display:flex;gap:8px;align-items:flex-end}
+#adminPanel .row .field{flex:1;margin:0}
+</style>
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+const sbA = createClient("https://gxuirrdfwxkiazpwwwkm.supabase.co","sb_publishable_AAOMKBG9sX-YULlVaujn-A_iyToT3_Z");
+if(location.hash.indexOf("#p=") !== 0){
+  const g = id => document.getElementById(id);
+  const sec = document.createElement("section");
+  sec.id = "adminPanel";
+  sec.className = "site-only";
+  sec.style.display = "none";
+  sec.innerHTML = [
+    '<div class="container">',
+    '<div class="sec-head"><span class="eyebrow">لوحة الإدارة</span><h2>تفعيل اشتراك عميل</h2><p>اكتب إيميل العميل زي ما بعتهولك بالظبط.</p></div>',
+    '<div class="box">',
+    '<div class="row"><div class="field"><label for="adEmail">إيميل العميل</label><input id="adEmail" type="email" placeholder="client@gmail.com"></div>',
+    '<button class="btn" type="button" id="adFind">بحث</button></div>',
+    '<div class="info" id="adInfo"></div>',
+    '<div class="acts" id="adActs">',
+    '<button class="btn btn-sm" type="button" data-a="monthly">تفعيل شهري +30 يوم</button>',
+    '<button class="btn btn-sm" type="button" data-a="yearly">تفعيل سنوي +سنة</button>',
+    '<button class="btn btn-lime btn-sm" type="button" data-a="lifetime">مدى الحياة 49$</button>',
+    '<button class="btn btn-white btn-sm" type="button" data-a="free">إلغاء الاشتراك</button>',
+    '</div>',
+    '<div class="msg" id="adMsg"></div>',
+    '<div class="seats" id="adSeats"></div>',
+    '</div></div>'
+  ].join("");
+  document.querySelector("footer").before(sec);
+
+  const fd = d => d ? new Date(d).toLocaleDateString("ar-EG",{year:"numeric",month:"long",day:"numeric"}) : "—";
+  const planAr = p => p === "lifetime" ? "مدى الحياة" : p === "pro" ? "احترافية" : "مجانية";
+  function say(txt, ok){
+    const m = g("adMsg");
+    m.textContent = txt;
+    m.className = "msg " + (ok ? "ok" : "bad");
+    m.style.display = "block";
+  }
+  function paintInfo(c){
+    g("adInfo").innerHTML = "<b>" + c.email + "</b><br>الاسم: " + (c.name || "—") +
+      "<br>الباقة الحالية: <b>" + planAr(c.plan) + "</b>" +
+      (c.plan === "pro" ? "<br>تنتهي: <b>" + fd(c.plan_expires_at) + "</b>" : "") +
+      "<br>عروض أنشأها: " + c.used;
+    g("adInfo").style.display = "block";
+    g("adActs").style.display = "grid";
+  }
+  async function seats(){
+    const { data } = await sbA.rpc("seats_left");
+    if(data !== null && data !== undefined) g("adSeats").textContent = "مقاعد مدى الحياة المتبقية: " + data + " من 20";
+  }
+  g("adFind").onclick = async () => {
+    const email = g("adEmail").value.trim();
+    g("adInfo").style.display = "none";
+    g("adActs").style.display = "none";
+    g("adMsg").style.display = "none";
+    if(!email){ say("اكتب الإيميل الأول", false); return; }
+    const { data, error } = await sbA.rpc("admin_customer_lookup", { p_email: email });
+    if(error){ say("خطأ: " + error.message, false); return; }
+    if(!data){ say("مفيش حساب بالإيميل ده. اتأكد إن العميل سجّل في الموقع.", false); return; }
+    paintInfo(data);
+  };
+  g("adActs").onclick = async e => {
+    const b = e.target.closest("button"); if(!b) return;
+    const a = b.dataset.a;
+    const email = g("adEmail").value.trim();
+    const names = { monthly:"شهري", yearly:"سنوي", lifetime:"مدى الحياة", free:"إلغاء الاشتراك" };
+    if(!confirm("تأكيد " + names[a] + " للإيميل: " + email + "؟")) return;
+    b.disabled = true;
+    const { data, error } = await sbA.rpc("admin_set_subscription", { p_email: email, p_action: a });
+    b.disabled = false;
+    if(error){
+      const m = error.message || "";
+      if(m.indexOf("LIFETIME_SOLD_OUT") > -1) say("المقاعد الـ20 خلصت. فعّله شهري أو سنوي.", false);
+      else if(m.indexOf("USER_NOT_FOUND") > -1) say("الإيميل ده مش مسجّل في الموقع.", false);
+      else if(m.indexOf("ADMIN_ONLY") > -1) say("الحساب ده مش مدير.", false);
+      else say("خطأ: " + m, false);
+      return;
+    }
+    say("تم ✓ الباقة بقت: " + planAr(data.plan) + (data.plan_expires_at ? " · تنتهي " + fd(data.plan_expires_at) : "") + " — قول للعميل يسجّل خروج ودخول.", true);
+    g("adSeats").textContent = "مقاعد مدى الحياة المتبقية: " + data.seats_left + " من 20";
+    const r = await sbA.rpc("admin_customer_lookup", { p_email: email });
+    if(r.data) paintInfo(r.data);
+  };
+  async function check(){
+    const { data: s } = await sbA.auth.getSession();
+    if(!s.session){ sec.style.display = "none"; return; }
+    const { data } = await sbA.rpc("is_admin");
+    sec.style.display = data === true ? "block" : "none";
+    if(data === true) seats();
+  }
+  check();
+  sbA.auth.onAuthStateChange(() => setTimeout(check, 400));
+}
+              </script>
 </body>
 </html>
