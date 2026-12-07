@@ -1408,5 +1408,53 @@ if(location.hash.indexOf("#p=") !== 0){
   });
 })();
 </script>
+<script>
+(function(){
+  function removeProblemField(){
+    /* تغيير اسم الخانة وتثبيت الترجمة */
+    var providerLabel = document.querySelector('label[for="provider"]');
+    if(providerLabel){
+      providerLabel.dataset.ar = "اسم نشاطك";
+      providerLabel.dataset.en = "Business name";
+      providerLabel.textContent =
+        document.documentElement.lang === "en"
+        ? "Business name"
+        : "اسم نشاطك";
+    }
+
+    /* إخفاء خانة المشكلة مع منعها من تعطيل إنشاء العرض */
+    var problem = document.getElementById("problem");
+    if(problem){
+      problem.required = false;
+      problem.value = "—";
+
+      var problemField = problem.closest(".field");
+      if(problemField) problemField.style.display = "none";
+    }
+
+    /* حذف قسم المشكلة من عرض صاحب الحساب */
+    var ownerHeading = document.getElementById("hNeeds");
+    var ownerText = document.getElementById("oProblem");
+    if(ownerHeading) ownerHeading.style.display = "none";
+    if(ownerText) ownerText.style.display = "none";
+
+    /* حذف قسم المشكلة من صفحة العميل */
+    var clientHeading = document.getElementById("cHNeeds");
+    var clientText = document.getElementById("cProblem");
+    if(clientHeading) clientHeading.style.display = "none";
+    if(clientText) clientText.style.display = "none";
+  }
+
+  removeProblemField();
+
+  /* إعادة تنفيذ التعديل بعد تغيير اللغة */
+  document.addEventListener("click", function(e){
+    if(e.target.closest("#langBtn")){
+      setTimeout(removeProblemField, 100);
+      setTimeout(removeProblemField, 400);
+    }
+  });
+})();
+</script>
 </body>
 </html>
