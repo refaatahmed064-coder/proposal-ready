@@ -1381,5 +1381,32 @@ if(location.hash.indexOf("#p=") !== 0){
   sbA.auth.onAuthStateChange(() => setTimeout(check, 400));
 }
               </script>
+  <script>
+(function(){
+  function run(){
+    // 1) تغيير تسمية خانة الاسم لـ "اسم نشاطك"
+    document.querySelectorAll("label").forEach(function(l){
+      var txt = l.textContent.trim();
+      if(txt === "اسمك أو اسم نشاطك"){ l.textContent = "اسم نشاطك"; }
+      if(txt === "Your name or business"){ l.textContent = "Business name"; }
+    });
+
+    // 2) حذف خانة "ما المشكلة التي يريد العميل حلها؟"
+    document.querySelectorAll("label").forEach(function(l){
+      var txt = l.textContent.trim();
+      if(txt === "ما المشكلة التي يريد العميل حلها؟" ||
+         txt === "What problem does the client want solved?"){
+        var field = l.closest(".field") || l.parentElement;
+        if(field) field.style.display = "none";
+      }
+    });
+  }
+  run();
+  // إعادة التطبيق لو الموقع أعاد بناء الحقول بعد تغيير اللغة
+  document.addEventListener("click", function(e){
+    if(e.target.closest(".lang-btn")) setTimeout(run, 300);
+  });
+})();
+</script>
 </body>
 </html>
