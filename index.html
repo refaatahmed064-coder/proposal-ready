@@ -1456,5 +1456,360 @@ if(location.hash.indexOf("#p=") !== 0){
   });
 })();
 </script>
+  <style>
+#analyticsOpen{
+  width:100%;
+  border:0;
+  background:transparent;
+  color:inherit;
+  font:inherit;
+  text-align:inherit;
+  cursor:pointer;
+  padding:inherit
+}
+#analyticsModal{
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:14px;
+  background:rgba(7,25,18,.68);
+  backdrop-filter:blur(5px)
+}
+#analyticsModal.open{display:flex}
+#analyticsModal .an-card{
+  width:min(680px,100%);
+  max-height:90vh;
+  overflow:auto;
+  background:#fff;
+  border-radius:22px;
+  padding:20px;
+  box-shadow:0 24px 70px rgba(0,0,0,.25)
+}
+#analyticsModal .an-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:16px
+}
+#analyticsModal .an-head h2{
+  margin:0 0 4px;
+  color:#176b4d;
+  font-size:21px
+}
+#analyticsModal .an-head p{
+  margin:0;
+  color:#68766f;
+  font-size:11px
+}
+#analyticsModal .an-close{
+  width:38px;
+  height:38px;
+  flex:0 0 38px;
+  border:1px solid #dde7e1;
+  border-radius:12px;
+  background:#fff;
+  font-size:23px;
+  cursor:pointer
+}
+.an-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px
+}
+.an-stat{
+  padding:14px 10px;
+  border:1px solid #e0e9e4;
+  border-radius:15px;
+  background:#f8fbf9;
+  text-align:center
+}
+.an-stat strong{
+  display:block;
+  color:#176b4d;
+  font-size:23px;
+  line-height:1.2
+}
+.an-stat span{
+  display:block;
+  margin-top:5px;
+  color:#68766f;
+  font-size:10px
+}
+.an-conversion{
+  margin-top:12px;
+  padding:14px;
+  border-radius:15px;
+  background:#dff568;
+  color:#173e30;
+  text-align:center
+}
+.an-conversion strong{
+  display:block;
+  font-size:28px
+}
+.an-conversion span{font-size:11px}
+.an-chart{
+  margin-top:16px;
+  padding:15px;
+  border:1px solid #e0e9e4;
+  border-radius:16px
+}
+.an-chart h3{
+  margin:0 0 14px;
+  font-size:14px;
+  color:#173e30
+}
+.an-bars{
+  min-height:150px;
+  display:flex;
+  align-items:flex-end;
+  gap:8px
+}
+.an-day{
+  flex:1;
+  min-width:0;
+  text-align:center
+}
+.an-bar-wrap{
+  height:110px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center
+}
+.an-bar{
+  width:70%;
+  min-height:4px;
+  border-radius:8px 8px 3px 3px;
+  background:#176b4d;
+  position:relative
+}
+.an-bar b{
+  position:absolute;
+  top:-20px;
+  left:50%;
+  transform:translateX(-50%);
+  color:#176b4d;
+  font-size:10px
+}
+.an-day small{
+  display:block;
+  margin-top:6px;
+  color:#68766f;
+  font-size:9px
+}
+.an-note{
+  margin:13px 0 0;
+  color:#68766f;
+  font-size:10px;
+  line-height:1.7
+}
+.an-loading{
+  padding:28px 10px;
+  color:#68766f;
+  text-align:center
+}
+@media(max-width:540px){
+  .an-grid{grid-template-columns:repeat(2,1fr)}
+  #analyticsModal .an-card{padding:16px}
+}
+</style>
+
+<div id="analyticsModal" aria-hidden="true">
+  <div class="an-card" role="dialog" aria-modal="true" aria-labelledby="anTitle">
+    <div class="an-head">
+      <div>
+        <h2 id="anTitle">تحليلات عرضك جاهز</h2>
+        <p>هذه اللوحة تظهر لحساب المدير فقط.</p>
+      </div>
+      <button type="button" class="an-close" id="analyticsClose" aria-label="إغلاق">×</button>
+    </div>
+
+    <div id="analyticsContent" class="an-loading">
+      جاري تحميل الأرقام...
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+const analyticsSb = createClient(
+  "https://gxuirrdfwxkiazpwwwkm.supabase.co",
+  "sb_publishable_AAOMKBG9sX-YULlVaujn-A_iyToT3_Z"
+);
+
+const aGet = id => document.getElementById(id);
+
+function analyticsVisitorId(){
+  let id = localStorage.getItem("pr_visitor_id");
+
+  if(!id){
+    if(window.crypto && crypto.randomUUID){
+      id = crypto.randomUUID();
+    }else{
+      id = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(
+        /[xy]/g,
+        function(c){
+          const r = Math.random() * 16 | 0;
+          const v = c === "x" ? r : (r & 3 | 8);
+          return v.toString(16);
+        }
+      );
+    }
+
+    localStorage.setItem("pr_visitor_id", id);
+  }
+
+  return id;
+}
+
+async function recordAnalyticsVisit(){
+  if(location.hash.indexOf("#p=") === 0) return;
+
+  try{
+    await analyticsSb.rpc("record_site_visit", {
+      p_visitor_id: analyticsVisitorId()
+    });
+  }catch(e){}
+}
+
+function analyticsDateLabel(value){
+  const d = new Date(value + "T12:00:00");
+  return d.toLocaleDateString("ar-EG", {
+    weekday:"short"
+  });
+}
+
+function analyticsNumber(value){
+  return Number(value || 0).toLocaleString("ar-EG");
+}
+
+function renderAnalytics(data){
+  const days = Array.isArray(data.last_7_days)
+    ? data.last_7_days
+    : [];
+
+  let max = 1;
+
+  days.forEach(function(day){
+    max = Math.max(max, Number(day.visitors || 0));
+  });
+
+  const bars = days.map(function(day){
+    const visitors = Number(day.visitors || 0);
+    const height = Math.max(
+      visitors > 0 ? 8 : 4,
+      Math.round((visitors / max) * 100)
+    );
+
+    return [
+      '<div class="an-day">',
+        '<div class="an-bar-wrap">',
+          '<div class="an-bar" style="height:', height, '%">',
+            '<b>', analyticsNumber(visitors), '</b>',
+          '</div>',
+        '</div>',
+        '<small>', analyticsDateLabel(day.date), '</small>',
+      '</div>'
+    ].join("");
+  }).join("");
+
+  aGet("analyticsContent").className = "";
+  aGet("analyticsContent").innerHTML = [
+    '<div class="an-grid">',
+      '<div class="an-stat"><strong>', analyticsNumber(data.today_visitors), '</strong><span>زوار اليوم</span></div>',
+      '<div class="an-stat"><strong>', analyticsNumber(data.total_visitors), '</strong><span>إجمالي الزوار الفريدين</span></div>',
+      '<div class="an-stat"><strong>', analyticsNumber(data.today_views), '</strong><span>مرات الفتح اليوم</span></div>',
+      '<div class="an-stat"><strong>', analyticsNumber(data.total_views), '</strong><span>إجمالي مرات الفتح</span></div>',
+      '<div class="an-stat"><strong>', analyticsNumber(data.today_registered), '</strong><span>سجّلوا اليوم</span></div>',
+      '<div class="an-stat"><strong>', analyticsNumber(data.registered_users), '</strong><span>إجمالي الحسابات</span></div>',
+    '</div>',
+
+    '<div class="an-conversion">',
+      '<strong>', Number(data.conversion_rate || 0).toLocaleString("ar-EG"), '%</strong>',
+      '<span>نسبة التسجيل من إجمالي الزوار</span>',
+    '</div>',
+
+    '<div class="an-chart">',
+      '<h3>الزوار خلال آخر 7 أيام</h3>',
+      '<div class="an-bars">', bars, '</div>',
+    '</div>',
+
+    '<p class="an-note">',
+      'الزائر الفريد يُحسب حسب المتصفح. نفس الشخص قد يُحسب مرة أخرى إذا استخدم جهازًا آخر أو مسح بيانات المتصفح.',
+    '</p>'
+  ].join("");
+}
+
+async function loadAnalytics(){
+  const content = aGet("analyticsContent");
+
+  content.className = "an-loading";
+  content.textContent = "جاري تحميل الأرقام...";
+
+  const result = await analyticsSb.rpc("admin_analytics_summary");
+
+  if(result.error){
+    content.textContent = "تعذر تحميل التحليلات: " + result.error.message;
+    return;
+  }
+
+  renderAnalytics(result.data || {});
+}
+
+async function analyticsAdminCheck(){
+  const sessionResult = await analyticsSb.auth.getSession();
+  const session = sessionResult.data.session;
+
+  if(!session) return;
+
+  const result = await analyticsSb.rpc("is_admin");
+
+  if(result.data !== true) return;
+
+  const nav = document.getElementById("navLinks");
+
+  if(!nav || document.getElementById("analyticsOpen")) return;
+
+  const link = document.createElement("a");
+  link.href = "#";
+  link.id = "analyticsOpen";
+  link.textContent = "التحليلات";
+
+  link.addEventListener("click", function(e){
+    e.preventDefault();
+
+    aGet("analyticsModal").classList.add("open");
+    aGet("analyticsModal").setAttribute("aria-hidden", "false");
+    nav.classList.remove("open");
+
+    loadAnalytics();
+  });
+
+  nav.appendChild(link);
+}
+
+function closeAnalytics(){
+  aGet("analyticsModal").classList.remove("open");
+  aGet("analyticsModal").setAttribute("aria-hidden", "true");
+}
+
+aGet("analyticsClose").addEventListener("click", closeAnalytics);
+
+aGet("analyticsModal").addEventListener("click", function(e){
+  if(e.target === this) closeAnalytics();
+});
+
+recordAnalyticsVisit();
+analyticsAdminCheck();
+
+analyticsSb.auth.onAuthStateChange(function(){
+  setTimeout(analyticsAdminCheck, 400);
+});
+</script>
 </body>
 </html>
