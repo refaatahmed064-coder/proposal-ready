@@ -2484,5 +2484,220 @@ analyticsSb.auth.onAuthStateChange(function(){
   });
 })();
   </script>
+  <style>
+#demoBtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:50px;padding:0 18px;margin-inline-start:8px;border:1px solid #cfe0d5;border-radius:14px;background:#fff;color:#176b4d;font-weight:800;font-size:15px;cursor:pointer;text-decoration:none}
+#demoBtn:hover{background:#f3f8f4}
+#demoWrap{position:fixed;inset:0;z-index:99990;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(7,25,18,.72);backdrop-filter:blur(5px)}
+#demoWrap.open{display:flex}
+.dm-card{width:min(640px,100%);max-height:92vh;display:flex;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 26px 70px rgba(0,0,0,.3)}
+.dm-top{padding:13px 15px;background:#176b4d;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dm-top strong{font-size:14px;display:block}
+.dm-top span{font-size:10px;opacity:.85}
+.dm-x{width:34px;height:34px;flex:0 0 34px;border:1px solid rgba(255,255,255,.3);border-radius:11px;background:rgba(255,255,255,.12);color:#fff;font-size:21px;cursor:pointer}
+.dm-body{padding:16px;overflow:auto;background:#f7fbf8}
+.dm-steps{display:flex;gap:6px;margin-bottom:12px}
+.dm-steps div{flex:1;height:4px;border-radius:99px;background:#dde7e1}
+.dm-steps div.on{background:#176b4d}
+.dm-tag{display:inline-block;margin-bottom:10px;padding:5px 10px;border-radius:999px;background:#fff6cf;color:#6b4e07;font-size:10px;font-weight:800}
+.dm-sheet{background:#fff;border:1px solid #e0e9e4;border-radius:16px;padding:16px}
+.dm-sheet h4{margin:0 0 3px;font-size:16px;color:#173e30}
+.dm-meta{margin:0 0 13px;color:#68766f;font-size:11px}
+.dm-sec{margin:13px 0 5px;font-size:12px;font-weight:800;color:#176b4d}
+.dm-txt{margin:0;color:#3b4a43;font-size:12px;line-height:1.85}
+.dm-pk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.dm-p{padding:12px 8px;border:1px solid #e0e9e4;border-radius:13px;text-align:center;background:#fafdfb;cursor:pointer}
+.dm-p.on{border-color:#176b4d;background:#176b4d;color:#fff}
+.dm-p b{display:block;font-size:11px}
+.dm-p strong{display:block;margin-top:5px;font-size:17px;direction:ltr}
+.dm-p small{display:block;margin-top:3px;font-size:9px;opacity:.75}
+.dm-sign{margin-top:14px;padding:14px;border:1px dashed #b9cec2;border-radius:14px;background:#fafdfb;text-align:center}
+.dm-sign p{margin:0 0 9px;color:#68766f;font-size:11px}
+.dm-pad{height:84px;border:1px solid #e3ece7;border-radius:11px;background:#fff;display:flex;align-items:center;justify-content:center}
+.dm-pad svg{width:200px;height:62px}
+.dm-pad path{fill:none;stroke:#173e30;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:620;stroke-dashoffset:620}
+.dm-pad.go path{animation:dmDraw 1.5s ease forwards}
+@keyframes dmDraw{to{stroke-dashoffset:0}}
+.dm-ok{margin-top:11px;padding:12px;border-radius:13px;background:#e6f6ec;color:#1a7a44;font-size:12px;font-weight:800;display:none}
+.dm-ok.show{display:block}
+.dm-foot{padding:12px 15px;border-top:1px solid #e3ece7;background:#fff;display:flex;gap:8px;flex-wrap:wrap}
+.dm-foot button{flex:1;min-width:140px;min-height:48px;border:0;border-radius:13px;font-weight:800;font-size:14px;cursor:pointer}
+.dm-main{background:#176b4d;color:#fff}
+.dm-alt{background:#dff568;color:#173e30}
+.dm-alt:disabled{opacity:.5;cursor:default}
+.dm-note{margin:10px 0 0;color:#8a938d;font-size:10px;text-align:center;line-height:1.7}
+@media(max-width:520px){.dm-pk{grid-template-columns:1fr}.dm-body{padding:13px}}
+</style>
+
+<div id="demoWrap" aria-hidden="true">
+  <div class="dm-card" role="dialog" aria-modal="true">
+    <div class="dm-top">
+      <div><strong id="dmTitle"></strong><span id="dmSub"></span></div>
+      <button type="button" class="dm-x" id="dmX">×</button>
+    </div>
+    <div class="dm-body">
+      <div class="dm-steps"><div class="on"></div><div id="dmStep2"></div><div id="dmStep3"></div></div>
+      <span class="dm-tag" id="dmTag"></span>
+      <div class="dm-sheet" id="dmSheet"></div>
+      <p class="dm-note" id="dmNote"></p>
+    </div>
+    <div class="dm-foot">
+      <button type="button" class="dm-alt" id="dmSign"></button>
+      <button type="button" class="dm-main" id="dmStart"></button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  if(location.hash.indexOf("#p=") === 0) return;
+  if(document.getElementById("demoBtn")) return;
+
+  function L(){ return document.documentElement.lang === "en" || localStorage.getItem("pr_lang") === "en" ? "en" : "ar"; }
+  var g = function(id){ return document.getElementById(id); };
+  var wrap = g("demoWrap"), picked = "growth", signed = false;
+
+  var T = {
+    ar:{
+      btn:"شوف مثال", title:"مثال توضيحي", sub:"شوف شكل العرض اللي العميل هيستلمه",
+      tag:"بيانات تجريبية، مش عميل حقيقي",
+      provider:"أحمد رفعت", client:"شركة النور", service:"إدارة السوشيال ميديا",
+      meta:"مرجع PR-100204 · صالح 14 يوم",
+      hScope:"نطاق العمل",
+      scope:"إعداد خطة محتوى شهرية، تصميم 12 منشور، إدارة صفحتي فيسبوك وإنستجرام، والرد على رسائل العملاء",
+      hPk:"اختر الباقة المناسبة",
+      basic:"الأساسية", growth:"النمو", premium:"الشاملة",
+      bD:"8 منشورات", gD:"12 منشور + تقرير", pD:"20 منشور + إعلانات",
+      hSign:"توقيع العميل",
+      signHint:"العميل بيوقّع بصباعه من موبايله، من غير طباعة ولا مقابلة",
+      sign:"جرّب توقّع كعميل", signedBtn:"تم التوقيع ✓",
+      ok:"تم اعتماد العرض إلكترونيًا ✓ الباقة: ",
+      start:"ابدأ عرضك مجانًا ←",
+      note:"المثال ده بياخد أقل من دقيقة لما تعمله بنفسك.",
+      noteDone:"كده شوفت الرحلة كلها: عرض، 3 باقات، اختيار، وتوقيع. وفي حسابك هتعرف إمتى العميل فتح ووقّع."
+    },
+    en:{
+      btn:"See an example", title:"Live example", sub:"See exactly what your client receives",
+      tag:"Sample data, not a real client",
+      provider:"Ahmed Refaat", client:"Al Noor Company", service:"Social media management",
+      meta:"Ref PR-100204 · Valid 14 days",
+      hScope:"Scope of work",
+      scope:"Monthly content plan, 12 designed posts, managing Facebook and Instagram pages, and replying to customer messages",
+      hPk:"Choose a package",
+      basic:"Basic", growth:"Growth", premium:"Premium",
+      bD:"8 posts", gD:"12 posts + report", pD:"20 posts + ads",
+      hSign:"Client signature",
+      signHint:"Your client signs with a finger on their phone, no printing or meeting",
+      sign:"Try signing as the client", signedBtn:"Signed ✓",
+      ok:"Proposal approved electronically ✓ Package: ",
+      start:"Start your free proposal →",
+      note:"This takes less than a minute when you do it yourself.",
+      noteDone:"You just saw the full journey: proposal, 3 packages, choice, and signature. In your account you will know when the client opened and signed."
+    }
+  };
+
+  var PRICES = { basic:400, growth:660, premium:1000 };
+  var SIG = "M10 42 C 25 5, 45 70, 65 30 S 100 8, 120 42 S 160 60, 190 22";
+
+  function render(){
+    var t = T[L()];
+    wrap.setAttribute("dir", L() === "en" ? "ltr" : "rtl");
+    g("dmTitle").textContent = t.title;
+    g("dmSub").textContent = t.sub;
+    g("dmTag").textContent = t.tag;
+    g("dmStart").textContent = t.start;
+    g("dmSign").textContent = signed ? t.signedBtn : t.sign;
+    g("dmSign").disabled = signed;
+    g("dmNote").textContent = signed ? t.noteDone : t.note;
+
+    function p(key, name, desc){
+      return '<div class="dm-p' + (picked === key ? ' on' : '') + '" data-k="' + key + '"><b>' + name + '</b><strong>$' + PRICES[key].toLocaleString("en") + '</strong><small>' + desc + '</small></div>';
+    }
+
+    g("dmSheet").innerHTML =
+      '<h4>' + t.service + '</h4>' +
+      '<p class="dm-meta">' + t.provider + ' ← ' + t.client + ' · ' + t.meta + '</p>' +
+      '<div class="dm-sec">' + t.hScope + '</div>' +
+      '<p class="dm-txt">' + t.scope + '</p>' +
+      '<div class="dm-sec">' + t.hPk + '</div>' +
+      '<div class="dm-pk">' + p("basic", t.basic, t.bD) + p("growth", t.growth, t.gD) + p("premium", t.premium, t.pD) + '</div>' +
+      '<div class="dm-sign"><div class="dm-sec" style="margin-top:0">' + t.hSign + '</div><p>' + t.signHint + '</p>' +
+      '<div class="dm-pad' + (signed ? ' go' : '') + '" id="dmPad"><svg viewBox="0 0 200 62"><path d="' + SIG + '"/></svg></div>' +
+      '<div class="dm-ok' + (signed ? ' show' : '') + '" id="dmOk">' + t.ok + t[picked] + ' ($' + PRICES[picked].toLocaleString("en") + ')</div></div>';
+
+    g("dmSheet").querySelectorAll(".dm-p").forEach(function(el){
+      el.onclick = function(){
+        if(signed) return;
+        picked = el.dataset.k;
+        g("dmStep2").classList.add("on");
+        render();
+      };
+    });
+  }
+
+  function open(){
+    signed = false; picked = "growth";
+    g("dmStep2").classList.remove("on");
+    g("dmStep3").classList.remove("on");
+    render();
+    wrap.classList.add("open");
+    wrap.setAttribute("aria-hidden", "false");
+    try{ if(window.umami) umami.track("demo_open"); }catch(e){}
+  }
+  function close(){
+    wrap.classList.remove("open");
+    wrap.setAttribute("aria-hidden", "true");
+  }
+
+  g("dmX").onclick = close;
+  wrap.addEventListener("click", function(e){ if(e.target === wrap) close(); });
+
+  g("dmSign").onclick = function(){
+    if(signed) return;
+    g("dmStep2").classList.add("on");
+    g("dmPad").classList.add("go");
+    g("dmSign").disabled = true;
+    setTimeout(function(){
+      signed = true;
+      g("dmStep3").classList.add("on");
+      render();
+      try{ if(window.umami) umami.track("demo_signed"); }catch(e){}
+    }, 1500);
+  };
+
+  g("dmStart").onclick = function(){
+    close();
+    try{ if(window.umami) umami.track("demo_to_builder"); }catch(e){}
+    var b = document.getElementById("builder") || document.querySelector(".builder");
+    if(b) b.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  function addButton(){
+    if(document.getElementById("demoBtn")) return;
+    var anchor = document.querySelector(".hero a[href='#builder']") ||
+                 document.querySelector("header a[href='#builder'], section a[href='#builder']") ||
+                 document.querySelector("a[href='#builder']");
+    if(!anchor) return;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.id = "demoBtn";
+    b.textContent = T[L()].btn;
+    b.onclick = open;
+    anchor.insertAdjacentElement("afterend", b);
+  }
+
+  addButton();
+
+  document.addEventListener("click", function(e){
+    if(e.target.closest("#langBtn") || e.target.closest(".lang-btn")){
+      setTimeout(function(){
+        var b = g("demoBtn"); if(b) b.textContent = T[L()].btn;
+        if(wrap.classList.contains("open")) render();
+      }, 250);
+    }
+  });
+
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") close(); });
+})();
+</script>
 </body>
 </html>
