@@ -2221,5 +2221,268 @@ analyticsSb.auth.onAuthStateChange(function(){
   translate();
 })();
 </script>
+  <style>
+#pcalc{padding:64px 0;background:linear-gradient(180deg,#f3f8f4,#edf3ee)}
+#pcalc .pc-head{max-width:720px;margin:0 auto 30px;text-align:center}
+#pcalc .pc-head .eyebrow{display:inline-block;margin-bottom:12px;padding:6px 12px;border:1px solid #cfe0d5;border-radius:999px;color:#176b4d;background:#fff;font-size:12px;font-weight:700}
+#pcalc .pc-head h2{margin:0 0 10px;font-size:clamp(24px,4vw,36px)}
+#pcalc .pc-head p{margin:0;color:#637069}
+#pcalc .pc-wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:18px;max-width:1000px;margin:auto;align-items:start}
+#pcalc .pc-card{background:#fff;border:1px solid #d7e0d9;border-radius:22px;padding:22px;box-shadow:0 18px 50px rgba(20,52,38,.1)}
+#pcalc .pc-card h3{margin:0 0 4px;font-size:17px}
+#pcalc .pc-card .sub{margin:0 0 16px;color:#637069;font-size:12px}
+#pcalc label{display:block;margin-bottom:5px;font-size:12px;font-weight:700}
+#pcalc .fld{margin-bottom:13px}
+#pcalc input,#pcalc select{width:100%;padding:11px 13px;border:1px solid #dfe5df;border-radius:11px;background:#fff;color:#17231d;outline:none}
+#pcalc input:focus,#pcalc select:focus{border-color:#176b4d;box-shadow:0 0 0 3px rgba(23,107,77,.1)}
+#pcalc .two{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+#pcalc .hint{margin-top:5px;color:#8a938d;font-size:10px}
+#pcalc .pc-res{background:#0d4f38;color:#fff;border:0}
+#pcalc .pc-res h3{color:#fff}
+#pcalc .pc-res .sub{color:#bfe0cf}
+#pcalc .big{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+#pcalc .big .bx{flex:1;min-width:130px;padding:15px;border-radius:15px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+#pcalc .big .bx span{display:block;color:#bfe0cf;font-size:11px}
+#pcalc .big .bx strong{display:block;margin-top:5px;font-size:26px;direction:ltr;text-align:start}
+#pcalc .big .bx.lime{background:#dff568;border-color:#dff568}
+#pcalc .big .bx.lime span{color:#3c5a1e}
+#pcalc .big .bx.lime strong{color:#173e30}
+#pcalc .pk{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:16px}
+#pcalc .pk .p{padding:13px 10px;border-radius:13px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);text-align:center}
+#pcalc .pk .p.rec{background:#176b4d;border-color:#dff568}
+#pcalc .pk .p b{display:block;color:#bfe0cf;font-size:11px}
+#pcalc .pk .p.rec b{color:#dff568}
+#pcalc .pk .p strong{display:block;margin-top:6px;font-size:19px;direction:ltr}
+#pcalc .pk .p small{display:block;margin-top:4px;color:#9fc4b2;font-size:9px}
+#pcalc .pc-cta{width:100%;min-height:50px;border:0;border-radius:14px;background:#dff568;color:#173e30;font-weight:800;font-size:15px;cursor:pointer}
+#pcalc .pc-cta:hover{background:#d3ea56}
+#pcalc .pc-note{margin:12px 0 0;color:#bfe0cf;font-size:10px;text-align:center;line-height:1.7}
+#pcalc .pc-placeholder{color:#bfe0cf;font-size:13px;text-align:center;padding:30px 10px}
+@media(max-width:820px){#pcalc .pc-wrap{grid-template-columns:1fr}}
+@media(max-width:420px){#pcalc .big .bx{min-width:100%}}
+</style>
+
+<section id="pcalc">
+  <div class="container">
+    <div class="pc-head">
+      <span class="eyebrow" data-ar="أداة مجانية" data-en="Free tool"></span>
+      <h2 data-ar="احسب سعر شغلك الصح في دقيقة" data-en="Price your work right in one minute"></h2>
+      <p data-ar="اكتب دخلك المطلوب وساعات شغلك، واحصل على سعر الساعة وسعر المشروع و3 باقات جاهزة تبعتها للعميل." data-en="Enter your target income and work hours, and get your hourly rate, project price, and 3 ready packages to send your client."></p>
+    </div>
+
+    <div class="pc-wrap">
+      <div class="pc-card">
+        <h3 data-ar="بياناتك" data-en="Your numbers"></h3>
+        <p class="sub" data-ar="كل الأرقام تقديرية، عدّلها زي ما تحب." data-en="All numbers are estimates, adjust as you like."></p>
+
+        <div class="fld">
+          <label for="pcIncome" data-ar="الدخل الشهري اللي عايزه" data-en="Target monthly income"></label>
+          <input id="pcIncome" type="number" inputmode="numeric" min="0" value="15000">
+        </div>
+
+        <div class="two">
+          <div class="fld">
+            <label for="pcHours" data-ar="ساعات الشغل في الأسبوع" data-en="Work hours / week"></label>
+            <input id="pcHours" type="number" inputmode="numeric" min="1" value="25">
+          </div>
+          <div class="fld">
+            <label for="pcExpenses" data-ar="مصاريف شهرية" data-en="Monthly expenses"></label>
+            <input id="pcExpenses" type="number" inputmode="numeric" min="0" value="2000">
+          </div>
+        </div>
+
+        <div class="two">
+          <div class="fld">
+            <label for="pcMargin" data-ar="هامش ربح %" data-en="Profit margin %"></label>
+            <input id="pcMargin" type="number" inputmode="numeric" min="0" value="20">
+          </div>
+          <div class="fld">
+            <label for="pcProjHours" data-ar="ساعات المشروع التقديرية" data-en="Estimated project hours"></label>
+            <input id="pcProjHours" type="number" inputmode="numeric" min="1" value="40">
+          </div>
+        </div>
+
+        <div class="fld">
+          <label for="pcCur" data-ar="العملة" data-en="Currency"></label>
+          <select id="pcCur">
+            <option value="$">دولار $</option>
+            <option value="€">يورو €</option>
+            <option value="£">إسترليني £</option>
+            <option value="ج.م">جنيه مصري ج.م</option>
+            <option value="ر.س">ريال سعودي ر.س</option>
+            <option value="د.إ">درهم د.إ</option>
+          </select>
+        </div>
+        <p class="hint" data-ar="4.33 أسبوع في الشهر تقريبًا. السعر بيتحدّث تلقائيًا." data-en="About 4.33 weeks per month. Price updates automatically."></p>
+      </div>
+
+      <div class="pc-card pc-res">
+        <h3 data-ar="النتيجة المقترحة" data-en="Suggested result"></h3>
+        <p class="sub" data-ar="بنفس معادلة الباقات في الأداة." data-en="Same package formula used in the tool."></p>
+        <div id="pcOut">
+          <div class="pc-placeholder" data-ar="اكتب أرقامك على الشمال." data-en="Enter your numbers on the left."></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  if(location.hash.indexOf("#p=") === 0) return;
+
+  function lang(){
+    return document.documentElement.lang === "en" || localStorage.getItem("pr_lang") === "en" ? "en" : "ar";
+  }
+
+  function translate(root){
+    var l = lang();
+    (root || document).querySelectorAll("#pcalc [data-ar]").forEach(function(el){
+      el.textContent = el.dataset[l];
+    });
+    var sec = document.getElementById("pcalc");
+    if(sec) sec.setAttribute("dir", l === "en" ? "ltr" : "rtl");
+  }
+
+  function num(id){
+    var v = parseFloat(document.getElementById(id).value);
+    return isNaN(v) ? 0 : v;
+  }
+
+  function step(base){ return base >= 1000 ? 50 : 10; }
+  function pkg(base, f){ var s = step(base); return Math.round(base * f / s) * s; }
+  function nice(n){ return Math.round(n).toLocaleString(lang() === "en" ? "en" : "ar-EG"); }
+
+  var lastBase = 0, lastCur = "$";
+
+  function calc(){
+    var income = num("pcIncome");
+    var hours = num("pcHours");
+    var expenses = num("pcExpenses");
+    var margin = num("pcMargin");
+    var projHours = num("pcProjHours");
+    var cur = document.getElementById("pcCur").value;
+    var l = lang();
+
+    var out = document.getElementById("pcOut");
+
+    if(hours <= 0 || projHours <= 0){
+      out.innerHTML = '<div class="pc-placeholder">' +
+        (l === "en" ? "Enter work hours and project hours." : "اكتب ساعات الشغل وساعات المشروع.") + '</div>';
+      return;
+    }
+
+    var billable = hours * 4.33;
+    var hourly = ((income + expenses) / billable) * (1 + margin / 100);
+    var base = Math.max(10, hourly * projHours);
+    base = Math.round(base / step(base)) * step(base);
+
+    lastBase = base;
+    lastCur = cur;
+
+    var growth = pkg(base, 1.65);
+    var premium = pkg(base, 2.5);
+
+    var tHourly = l === "en" ? "Hourly rate" : "سعر الساعة";
+    var tProject = l === "en" ? "Suggested project price" : "سعر المشروع المقترح";
+    var tBasic = l === "en" ? "Basic" : "الأساسية";
+    var tGrowth = l === "en" ? "Growth" : "النمو";
+    var tPremium = l === "en" ? "Premium" : "الشاملة";
+    var tRec = l === "en" ? "Recommended" : "المقترحة";
+    var tCta = l === "en" ? "Turn this into a proposal →" : "حوّل السعر ده لعرض سعر ←";
+    var tNote = l === "en"
+      ? "These are estimates to guide you, not fixed prices. Adjust by scope and value."
+      : "دي أرقام استرشادية مش أسعار نهائية. عدّلها حسب نطاق العمل وقيمته.";
+
+    out.innerHTML =
+      '<div class="big">' +
+        '<div class="bx"><span>' + tHourly + '</span><strong>' + cur + " " + nice(hourly) + '</strong></div>' +
+        '<div class="bx lime"><span>' + tProject + '</span><strong>' + cur + " " + nice(base) + '</strong></div>' +
+      '</div>' +
+      '<div class="pk">' +
+        '<div class="p"><b>' + tBasic + '</b><strong>' + cur + " " + nice(base) + '</strong></div>' +
+        '<div class="p rec"><b>' + tGrowth + " · " + tRec + '</b><strong>' + cur + " " + nice(growth) + '</strong></div>' +
+        '<div class="p"><b>' + tPremium + '</b><strong>' + cur + " " + nice(premium) + '</strong></div>' +
+      '</div>' +
+      '<button type="button" class="pc-cta" id="pcGo">' + tCta + '</button>' +
+      '<p class="pc-note">' + tNote + '</p>';
+
+    document.getElementById("pcGo").onclick = goToBuilder;
+  }
+
+  function goToBuilder(){
+    try{ if(window.umami) umami.track("calc_to_proposal"); }catch(e){}
+
+    localStorage.setItem("pr_calc_base", String(lastBase));
+
+    var builder = document.getElementById("builder") || document.querySelector(".builder");
+    if(builder) builder.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    // محاولة ملء خانة السعر في نموذج العرض
+    setTimeout(function(){
+      var scope = builder || document;
+      var filled = false;
+      scope.querySelectorAll("label").forEach(function(lbl){
+        if(filled) return;
+        if(/سعر|price/i.test(lbl.textContent)){
+          var inp = (lbl.parentElement && lbl.parentElement.querySelector("input")) ||
+                    (lbl.getAttribute("for") && document.getElementById(lbl.getAttribute("for")));
+          if(inp && (inp.type === "number" || inp.type === "text")){
+            inp.value = lastBase;
+            inp.dispatchEvent(new Event("input", { bubbles: true }));
+            inp.dispatchEvent(new Event("change", { bubbles: true }));
+            inp.focus();
+            filled = true;
+          }
+        }
+      });
+
+      if(!filled){
+        var msg = lang() === "en"
+          ? "Your price is " + lastCur + " " + lastBase + ". Enter it in the price field."
+          : "سعرك هو " + lastCur + " " + lastBase + "، اكتبه في خانة السعر.";
+        try{ navigator.clipboard.writeText(String(lastBase)); }catch(e){}
+        alert(msg);
+      }
+    }, 650);
+  }
+
+  // إدخال رابط في القائمة العلوية
+  function addNavLink(){
+    var nav = document.getElementById("navLinks");
+    if(!nav || document.getElementById("pcNav")) return;
+    var a = document.createElement("a");
+    a.id = "pcNav";
+    a.href = "#pcalc";
+    a.dataset.ar = "حاسبة التسعير";
+    a.dataset.en = "Pricing calculator";
+    a.textContent = lang() === "en" ? "Pricing calculator" : "حاسبة التسعير";
+    a.addEventListener("click", function(){ nav.classList.remove("open"); });
+    nav.insertBefore(a, nav.firstChild);
+  }
+
+  // نقل القسم ليظهر قبل أداة إنشاء العرض
+  var sec = document.getElementById("pcalc");
+  var builder = document.getElementById("builder") || document.querySelector(".builder");
+  if(sec && builder && builder.parentNode){
+    builder.parentNode.insertBefore(sec, builder);
+  }
+
+  ["pcIncome","pcHours","pcExpenses","pcMargin","pcProjHours","pcCur"].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el){ el.addEventListener("input", calc); el.addEventListener("change", calc); }
+  });
+
+  translate();
+  addNavLink();
+  calc();
+
+  document.addEventListener("click", function(e){
+    if(e.target.closest("#langBtn") || e.target.closest(".lang-btn")){
+      setTimeout(function(){ translate(); addNavLink(); calc(); }, 250);
+    }
+  });
+})();
+  </script>
 </body>
 </html>
