@@ -2656,7 +2656,213 @@ analyticsSb.auth.onAuthStateChange(function(){
     g("dmStep2").classList.add("on");
     g("dmPad").classList.add("go");
     g("dmSign").disabled = true;
-    setTimeout(function(){
+    setTimeout(function(){<style>
+#tplBar{position:sticky;top:70px;z-index:40;padding:9px 0;background:rgba(237,243,238,.97);backdrop-filter:blur(8px);border-bottom:1px solid #d7e0d9;display:none}
+#tplBar .container{display:flex;align-items:center;gap:9px;overflow-x:auto;scrollbar-width:none}
+#tplBar .container::-webkit-scrollbar{display:none}
+#tplBar .tpl-label{flex:0 0 auto;font-size:11px;font-weight:800;color:#176b4d;padding-inline-end:4px}
+.tpl-btn{flex:0 0 auto;padding:7px 12px;border:1px solid #d0dbd2;border-radius:999px;background:#fff;color:#17231d;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tpl-btn:hover,.tpl-btn.on{background:#176b4d;border-color:#176b4d;color:#fff}
+#tplFill{margin:0 0 10px;padding:10px 13px;border-radius:11px;background:#fff6cf;font-size:11px;font-weight:700;display:none}
+</style>
+
+<div id="tplBar">
+  <div class="container">
+    <span class="tpl-label" id="tplLabel">قوالب جاهزة:</span>
+    <button type="button" class="tpl-btn" data-t="social">سوشيال ميديا</button>
+    <button type="button" class="tpl-btn" data-t="design">تصميم جرافيك</button>
+    <button type="button" class="tpl-btn" data-t="website">تصميم مواقع</button>
+    <button type="button" class="tpl-btn" data-t="video">مونتاج وفيديو</button>
+    <button type="button" class="tpl-btn" data-t="photo">تصوير</button>
+    <button type="button" class="tpl-btn" data-t="copy">كتابة محتوى</button>
+    <button type="button" class="tpl-btn" data-t="ads">إدارة إعلانات</button>
+    <button type="button" class="tpl-btn" data-t="consult">استشارات</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  if(location.hash.indexOf("#p=") === 0) return;
+
+  function L(){ return document.documentElement.lang === "en" || localStorage.getItem("pr_lang") === "en" ? "en" : "ar"; }
+
+  var TPLS = {
+    social:{
+      ar:{ service:"إدارة صفحات التواصل الاجتماعي", scope:"إعداد خطة محتوى شهرية، تصميم {count} منشور، إدارة صفحتي فيسبوك وإنستجرام، الرد على تعليقات ورسائل الجمهور، وتقرير أداء شهري.", duration:"شهر", price:1500,
+        btn:"سوشيال ميديا", fill:"تم ملء النموذج بقالب إدارة السوشيال ميديا. عدّل السعر ونطاق العمل حسب العميل." },
+      en:{ service:"Social media management", scope:"Monthly content plan, {count} designed posts, managing Facebook and Instagram, replying to comments and messages, and a monthly performance report.", duration:"1 month", price:400,
+        btn:"Social media", fill:"Template filled. Adjust the price and scope to match your client." }
+    },
+    design:{
+      ar:{ service:"تصميم هوية بصرية", scope:"تصميم شعار احترافي (3 اقتراحات أولية)، دليل الهوية البصرية، ألوان وخطوط رسمية، قوالب منشورات السوشيال ميديا، وملفات التسليم بجودة طباعة وشاشة.", duration:"أسبوعان", price:2000,
+        btn:"تصميم جرافيك", fill:"تم ملء النموذج بقالب تصميم الهوية. عدّل حسب حجم المشروع." },
+      en:{ service:"Brand identity design", scope:"Professional logo design (3 initial concepts), brand guidelines, official colors and fonts, social media post templates, and delivery files in print and screen quality.", duration:"2 weeks", price:600,
+        btn:"Graphic design", fill:"Template filled. Adjust the price and scope to match your client." }
+    },
+    website:{
+      ar:{ service:"تصميم وتطوير موقع إلكتروني", scope:"تصميم موقع من {pages} صفحات متجاوب مع الموبايل، لوحة تحكم لإدارة المحتوى، تحسين السرعة والأداء، ربط النماذج والبريد الإلكتروني، واختبار كامل قبل التسليم.", duration:"3 أسابيع", price:5000,
+        btn:"تصميم مواقع", fill:"تم ملء النموذج بقالب تصميم المواقع. عدّل عدد الصفحات والسعر." },
+      en:{ service:"Website design and development", scope:"A {pages}-page mobile-responsive website, content management dashboard, performance optimization, form and email integration, and full testing before delivery.", duration:"3 weeks", price:1200,
+        btn:"Website design", fill:"Template filled. Adjust the number of pages and price." }
+    },
+    video:{
+      ar:{ service:"مونتاج وإنتاج فيديو", scope:"مونتاج {count} فيديو شهريًا، إضافة موسيقى ومؤثرات صوتية، تصحيح الألوان، تصميم intro وoutro، وتسليم ملفات بجودة مناسبة لكل منصة.", duration:"شهر", price:2500,
+        btn:"مونتاج وفيديو", fill:"تم ملء النموذج بقالب المونتاج. عدّل عدد الفيديوهات والسعر." },
+      en:{ service:"Video editing and production", scope:"Editing {count} videos per month, adding music and sound effects, color grading, intro and outro design, and delivering files in the right quality for each platform.", duration:"1 month", price:600,
+        btn:"Video editing", fill:"Template filled. Adjust the video count and price." }
+    },
+    photo:{
+      ar:{ service:"تصوير فوتوغرافي", scope:"جلسة تصوير مدتها {hours} ساعات، {count} صورة معدّلة احترافيًا، تسليم الملفات خلال 5 أيام عمل بجودة طباعة وشاشة.", duration:"5 أيام", price:1800,
+        btn:"تصوير", fill:"تم ملء النموذج بقالب التصوير. عدّل المدة وعدد الصور." },
+      en:{ service:"Photography", scope:"A {hours}-hour shoot, {count} professionally edited photos, delivered within 5 business days in print and screen quality.", duration:"5 days", price:400,
+        btn:"Photography", fill:"Template filled. Adjust the duration and number of photos." }
+    },
+    copy:{
+      ar:{ service:"كتابة وتدقيق المحتوى", scope:"كتابة {count} مقال أو قطعة محتوى شهريًا، بحث ومراجعة، تحسين لمحركات البحث (SEO)، وتسليم الملفات جاهزة للنشر.", duration:"شهر", price:1200,
+        btn:"كتابة محتوى", fill:"تم ملء النموذج بقالب كتابة المحتوى. عدّل العدد والسعر." },
+      en:{ service:"Content writing and editing", scope:"Writing {count} articles or content pieces per month, research and review, SEO optimization, and delivering files ready to publish.", duration:"1 month", price:300,
+        btn:"Content writing", fill:"Template filled. Adjust the count and price." }
+    },
+    ads:{
+      ar:{ service:"إدارة الإعلانات المدفوعة", scope:"إعداد وإدارة حملات فيسبوك وإنستجرام وجوجل، إنشاء {count} إعلان شهريًا، تحسين مستمر للأداء، وتقرير شهري مفصّل.", duration:"شهر", price:3000,
+        btn:"إدارة إعلانات", fill:"تم ملء النموذج بقالب إدارة الإعلانات. عدّل الميزانية والسعر." },
+      en:{ service:"Paid ads management", scope:"Setting up and managing Facebook, Instagram, and Google campaigns, creating {count} ads per month, continuous performance optimization, and a detailed monthly report.", duration:"1 month", price:700,
+        btn:"Ads management", fill:"Template filled. Adjust the budget and price." }
+    },
+    consult:{
+      ar:{ service:"استشارات وتدريب", scope:"جلسة استشارية مدتها {hours} ساعة، تشخيص الوضع الحالي وتقديم توصيات عملية، خطة عمل واضحة، ومتابعة لمدة أسبوع بعد الجلسة.", duration:"أسبوع", price:800,
+        btn:"استشارات", fill:"تم ملء النموذج بقالب الاستشارات. عدّل مدة الجلسة والسعر." },
+      en:{ service:"Consulting and training", scope:"A {hours}-hour consulting session, diagnosing the current situation and offering practical recommendations, a clear action plan, and one week of follow-up after the session.", duration:"1 week", price:200,
+        btn:"Consulting", fill:"Template filled. Adjust the session length and price." }
+    }
+  };
+
+  var VARS = { count:"4", pages:"5", hours:"2" };
+
+  function fill(scope){ return scope.replace(/\{(\w+)\}/g, function(_, k){ return VARS[k] || k; }); }
+
+  function setVal(selector, val, trigger){
+    var el = document.querySelector(selector);
+    if(!el || val === undefined || val === null) return false;
+    el.value = val;
+    if(trigger !== false){
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    return true;
+  }
+
+  function applyTpl(key){
+    var l = L(), t = TPLS[key][l];
+
+    // إيجاد وملء خانة الخدمة
+    var serviceSet = setVal("#service", t.service) || setVal("[name='service']", t.service);
+
+    // لو ما لقيناش select للخدمة، دوّر على textarea أو input
+    if(!serviceSet){
+      var serviceEl = document.getElementById("service") ||
+        Array.from(document.querySelectorAll("input,textarea,select")).find(function(el){
+          var lbl = document.querySelector("label[for='" + el.id + "']");
+          return lbl && /خدمة|service/i.test(lbl.textContent);
+        });
+      if(serviceEl){ serviceEl.value = t.service; serviceEl.dispatchEvent(new Event("input",{bubbles:true})); }
+    }
+
+    // نطاق العمل / الوصف
+    var scopeEl = document.getElementById("scope") || document.getElementById("problem") ||
+      Array.from(document.querySelectorAll("textarea")).find(function(el){
+        var lbl = document.querySelector("label[for='" + el.id + "']");
+        return lbl && /نطاق|وصف|scope|description/i.test(lbl.textContent);
+      });
+    if(scopeEl){ scopeEl.value = fill(t.scope); scopeEl.dispatchEvent(new Event("input",{bubbles:true})); }
+
+    // المدة
+    var durationEl = document.getElementById("duration") ||
+      Array.from(document.querySelectorAll("input,select")).find(function(el){
+        var lbl = document.querySelector("label[for='" + el.id + "']");
+        return lbl && /مدة|duration/i.test(lbl.textContent);
+      });
+    if(durationEl){ durationEl.value = t.duration; durationEl.dispatchEvent(new Event("input",{bubbles:true})); }
+
+    // السعر
+    var priceEl = document.getElementById("price") ||
+      Array.from(document.querySelectorAll("input[type='number'],input[type='text']")).find(function(el){
+        var lbl = document.querySelector("label[for='" + el.id + "']");
+        return lbl && /سعر|price/i.test(lbl.textContent);
+      });
+    if(priceEl){ priceEl.value = t.price; priceEl.dispatchEvent(new Event("input",{bubbles:true})); }
+
+    // رسالة التأكيد
+    var fillEl = document.getElementById("tplFill");
+    if(fillEl){
+      fillEl.textContent = t.fill;
+      fillEl.style.display = "block";
+      setTimeout(function(){ fillEl.style.display = "none"; }, 4000);
+    }
+
+    // تحديد زرار القالب النشط
+    document.querySelectorAll(".tpl-btn").forEach(function(b){ b.classList.toggle("on", b.dataset.t === key); });
+
+    // تحديث نص الأزرار حسب اللغة
+    document.querySelectorAll(".tpl-btn").forEach(function(b){
+      var tl = TPLS[b.dataset.t];
+      if(tl) b.textContent = tl[l].btn;
+    });
+
+    // إخطار Umami
+    try{ if(window.umami) umami.track("template_used", { template: key }); }catch(e){}
+
+    // انزل لأعلى النموذج
+    var builder = document.getElementById("builder") || document.querySelector(".builder");
+    if(builder) builder.scrollIntoView({ behavior:"smooth", block:"start" });
+  }
+
+  // إضافة رسالة التأكيد قبل أول خانة في النموذج
+  function addFillMsg(){
+    var fpanel = document.querySelector(".fpanel");
+    if(!fpanel || document.getElementById("tplFill")) return;
+    var msg = document.createElement("div");
+    msg.id = "tplFill";
+    msg.style.display = "none";
+    fpanel.insertBefore(msg, fpanel.firstChild);
+  }
+
+  // إظهار شريط القوالب لما المستخدم يوصل لقسم العرض
+  function setupBar(){
+    var bar = document.getElementById("tplBar");
+    var builder = document.getElementById("builder") || document.querySelector(".builder");
+    if(!bar || !builder) return;
+
+    // تحديث نص الشريط حسب اللغة
+    var label = document.getElementById("tplLabel");
+    if(label) label.textContent = L() === "en" ? "Ready templates:" : "قوالب جاهزة:";
+    document.querySelectorAll(".tpl-btn").forEach(function(b){
+      var tl = TPLS[b.dataset.t];
+      if(tl) b.textContent = tl[L()].btn;
+    });
+
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        bar.style.display = e.isIntersecting ? "block" : "none";
+      });
+    }, { threshold: 0.05 });
+    obs.observe(builder);
+  }
+
+  document.querySelectorAll(".tpl-btn").forEach(function(b){
+    b.addEventListener("click", function(){ applyTpl(b.dataset.t); });
+  });
+
+  addFillMsg();
+  setupBar();
+
+  document.addEventListener("click", function(e){
+    if(e.target.closest("#langBtn") || e.target.closest(".lang-btn")){
+      setTimeout(setupBar, 300);
+    }
+  });
+})();
+</script>
       signed = true;
       g("dmStep3").classList.add("on");
       render();
@@ -2697,6 +2903,213 @@ analyticsSb.auth.onAuthStateChange(function(){
   });
 
   document.addEventListener("keydown", function(e){ if(e.key === "Escape") close(); });
+})();
+</script>
+  <style>
+#tplBar{position:sticky;top:70px;z-index:40;padding:9px 0;background:rgba(237,243,238,.97);backdrop-filter:blur(8px);border-bottom:1px solid #d7e0d9;display:none}
+#tplBar .container{display:flex;align-items:center;gap:9px;overflow-x:auto;scrollbar-width:none}
+#tplBar .container::-webkit-scrollbar{display:none}
+#tplBar .tpl-label{flex:0 0 auto;font-size:11px;font-weight:800;color:#176b4d;padding-inline-end:4px}
+.tpl-btn{flex:0 0 auto;padding:7px 12px;border:1px solid #d0dbd2;border-radius:999px;background:#fff;color:#17231d;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tpl-btn:hover,.tpl-btn.on{background:#176b4d;border-color:#176b4d;color:#fff}
+#tplFill{margin:0 0 10px;padding:10px 13px;border-radius:11px;background:#fff6cf;font-size:11px;font-weight:700;display:none}
+</style>
+
+<div id="tplBar">
+  <div class="container">
+    <span class="tpl-label" id="tplLabel">قوالب جاهزة:</span>
+    <button type="button" class="tpl-btn" data-t="social">سوشيال ميديا</button>
+    <button type="button" class="tpl-btn" data-t="design">تصميم جرافيك</button>
+    <button type="button" class="tpl-btn" data-t="website">تصميم مواقع</button>
+    <button type="button" class="tpl-btn" data-t="video">مونتاج وفيديو</button>
+    <button type="button" class="tpl-btn" data-t="photo">تصوير</button>
+    <button type="button" class="tpl-btn" data-t="copy">كتابة محتوى</button>
+    <button type="button" class="tpl-btn" data-t="ads">إدارة إعلانات</button>
+    <button type="button" class="tpl-btn" data-t="consult">استشارات</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  if(location.hash.indexOf("#p=") === 0) return;
+
+  function L(){ return document.documentElement.lang === "en" || localStorage.getItem("pr_lang") === "en" ? "en" : "ar"; }
+
+  var TPLS = {
+    social:{
+      ar:{ service:"إدارة صفحات التواصل الاجتماعي", scope:"إعداد خطة محتوى شهرية، تصميم {count} منشور، إدارة صفحتي فيسبوك وإنستجرام، الرد على تعليقات ورسائل الجمهور، وتقرير أداء شهري.", duration:"شهر", price:1500,
+        btn:"سوشيال ميديا", fill:"تم ملء النموذج بقالب إدارة السوشيال ميديا. عدّل السعر ونطاق العمل حسب العميل." },
+      en:{ service:"Social media management", scope:"Monthly content plan, {count} designed posts, managing Facebook and Instagram, replying to comments and messages, and a monthly performance report.", duration:"1 month", price:400,
+        btn:"Social media", fill:"Template filled. Adjust the price and scope to match your client." }
+    },
+    design:{
+      ar:{ service:"تصميم هوية بصرية", scope:"تصميم شعار احترافي (3 اقتراحات أولية)، دليل الهوية البصرية، ألوان وخطوط رسمية، قوالب منشورات السوشيال ميديا، وملفات التسليم بجودة طباعة وشاشة.", duration:"أسبوعان", price:2000,
+        btn:"تصميم جرافيك", fill:"تم ملء النموذج بقالب تصميم الهوية. عدّل حسب حجم المشروع." },
+      en:{ service:"Brand identity design", scope:"Professional logo design (3 initial concepts), brand guidelines, official colors and fonts, social media post templates, and delivery files in print and screen quality.", duration:"2 weeks", price:600,
+        btn:"Graphic design", fill:"Template filled. Adjust the price and scope to match your client." }
+    },
+    website:{
+      ar:{ service:"تصميم وتطوير موقع إلكتروني", scope:"تصميم موقع من {pages} صفحات متجاوب مع الموبايل، لوحة تحكم لإدارة المحتوى، تحسين السرعة والأداء، ربط النماذج والبريد الإلكتروني، واختبار كامل قبل التسليم.", duration:"3 أسابيع", price:5000,
+        btn:"تصميم مواقع", fill:"تم ملء النموذج بقالب تصميم المواقع. عدّل عدد الصفحات والسعر." },
+      en:{ service:"Website design and development", scope:"A {pages}-page mobile-responsive website, content management dashboard, performance optimization, form and email integration, and full testing before delivery.", duration:"3 weeks", price:1200,
+        btn:"Website design", fill:"Template filled. Adjust the number of pages and price." }
+    },
+    video:{
+      ar:{ service:"مونتاج وإنتاج فيديو", scope:"مونتاج {count} فيديو شهريًا، إضافة موسيقى ومؤثرات صوتية، تصحيح الألوان، تصميم intro وoutro، وتسليم ملفات بجودة مناسبة لكل منصة.", duration:"شهر", price:2500,
+        btn:"مونتاج وفيديو", fill:"تم ملء النموذج بقالب المونتاج. عدّل عدد الفيديوهات والسعر." },
+      en:{ service:"Video editing and production", scope:"Editing {count} videos per month, adding music and sound effects, color grading, intro and outro design, and delivering files in the right quality for each platform.", duration:"1 month", price:600,
+        btn:"Video editing", fill:"Template filled. Adjust the video count and price." }
+    },
+    photo:{
+      ar:{ service:"تصوير فوتوغرافي", scope:"جلسة تصوير مدتها {hours} ساعات، {count} صورة معدّلة احترافيًا، تسليم الملفات خلال 5 أيام عمل بجودة طباعة وشاشة.", duration:"5 أيام", price:1800,
+        btn:"تصوير", fill:"تم ملء النموذج بقالب التصوير. عدّل المدة وعدد الصور." },
+      en:{ service:"Photography", scope:"A {hours}-hour shoot, {count} professionally edited photos, delivered within 5 business days in print and screen quality.", duration:"5 days", price:400,
+        btn:"Photography", fill:"Template filled. Adjust the duration and number of photos." }
+    },
+    copy:{
+      ar:{ service:"كتابة وتدقيق المحتوى", scope:"كتابة {count} مقال أو قطعة محتوى شهريًا، بحث ومراجعة، تحسين لمحركات البحث (SEO)، وتسليم الملفات جاهزة للنشر.", duration:"شهر", price:1200,
+        btn:"كتابة محتوى", fill:"تم ملء النموذج بقالب كتابة المحتوى. عدّل العدد والسعر." },
+      en:{ service:"Content writing and editing", scope:"Writing {count} articles or content pieces per month, research and review, SEO optimization, and delivering files ready to publish.", duration:"1 month", price:300,
+        btn:"Content writing", fill:"Template filled. Adjust the count and price." }
+    },
+    ads:{
+      ar:{ service:"إدارة الإعلانات المدفوعة", scope:"إعداد وإدارة حملات فيسبوك وإنستجرام وجوجل، إنشاء {count} إعلان شهريًا، تحسين مستمر للأداء، وتقرير شهري مفصّل.", duration:"شهر", price:3000,
+        btn:"إدارة إعلانات", fill:"تم ملء النموذج بقالب إدارة الإعلانات. عدّل الميزانية والسعر." },
+      en:{ service:"Paid ads management", scope:"Setting up and managing Facebook, Instagram, and Google campaigns, creating {count} ads per month, continuous performance optimization, and a detailed monthly report.", duration:"1 month", price:700,
+        btn:"Ads management", fill:"Template filled. Adjust the budget and price." }
+    },
+    consult:{
+      ar:{ service:"استشارات وتدريب", scope:"جلسة استشارية مدتها {hours} ساعة، تشخيص الوضع الحالي وتقديم توصيات عملية، خطة عمل واضحة، ومتابعة لمدة أسبوع بعد الجلسة.", duration:"أسبوع", price:800,
+        btn:"استشارات", fill:"تم ملء النموذج بقالب الاستشارات. عدّل مدة الجلسة والسعر." },
+      en:{ service:"Consulting and training", scope:"A {hours}-hour consulting session, diagnosing the current situation and offering practical recommendations, a clear action plan, and one week of follow-up after the session.", duration:"1 week", price:200,
+        btn:"Consulting", fill:"Template filled. Adjust the session length and price." }
+    }
+  };
+
+  var VARS = { count:"4", pages:"5", hours:"2" };
+
+  function fill(scope){ return scope.replace(/\{(\w+)\}/g, function(_, k){ return VARS[k] || k; }); }
+
+  function setVal(selector, val, trigger){
+    var el = document.querySelector(selector);
+    if(!el || val === undefined || val === null) return false;
+    el.value = val;
+    if(trigger !== false){
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    return true;
+  }
+
+  function applyTpl(key){
+    var l = L(), t = TPLS[key][l];
+
+    // إيجاد وملء خانة الخدمة
+    var serviceSet = setVal("#service", t.service) || setVal("[name='service']", t.service);
+
+    // لو ما لقيناش select للخدمة، دوّر على textarea أو input
+    if(!serviceSet){
+      var serviceEl = document.getElementById("service") ||
+        Array.from(document.querySelectorAll("input,textarea,select")).find(function(el){
+          var lbl = document.querySelector("label[for='" + el.id + "']");
+          return lbl && /خدمة|service/i.test(lbl.textContent);
+        });
+      if(serviceEl){ serviceEl.value = t.service; serviceEl.dispatchEvent(new Event("input",{bubbles:true})); }
+    }
+
+    // نطاق العمل / الوصف
+    var scopeEl = document.getElementById("scope") || document.getElementById("problem") ||
+      Array.from(document.querySelectorAll("textarea")).find(function(el){
+        var lbl = document.querySelector("label[for='" + el.id + "']");
+        return lbl && /نطاق|وصف|scope|description/i.test(lbl.textContent);
+      });
+    if(scopeEl){ scopeEl.value = fill(t.scope); scopeEl.dispatchEvent(new Event("input",{bubbles:true})); }
+
+    // المدة
+    var durationEl = document.getElementById("duration") ||
+      Array.from(document.querySelectorAll("input,select")).find(function(el){
+        var lbl = document.querySelector("label[for='" + el.id + "']");
+        return lbl && /مدة|duration/i.test(lbl.textContent);
+      });
+    if(durationEl){ durationEl.value = t.duration; durationEl.dispatchEvent(new Event("input",{bubbles:true})); }
+
+    // السعر
+    var priceEl = document.getElementById("price") ||
+      Array.from(document.querySelectorAll("input[type='number'],input[type='text']")).find(function(el){
+        var lbl = document.querySelector("label[for='" + el.id + "']");
+        return lbl && /سعر|price/i.test(lbl.textContent);
+      });
+    if(priceEl){ priceEl.value = t.price; priceEl.dispatchEvent(new Event("input",{bubbles:true})); }
+
+    // رسالة التأكيد
+    var fillEl = document.getElementById("tplFill");
+    if(fillEl){
+      fillEl.textContent = t.fill;
+      fillEl.style.display = "block";
+      setTimeout(function(){ fillEl.style.display = "none"; }, 4000);
+    }
+
+    // تحديد زرار القالب النشط
+    document.querySelectorAll(".tpl-btn").forEach(function(b){ b.classList.toggle("on", b.dataset.t === key); });
+
+    // تحديث نص الأزرار حسب اللغة
+    document.querySelectorAll(".tpl-btn").forEach(function(b){
+      var tl = TPLS[b.dataset.t];
+      if(tl) b.textContent = tl[l].btn;
+    });
+
+    // إخطار Umami
+    try{ if(window.umami) umami.track("template_used", { template: key }); }catch(e){}
+
+    // انزل لأعلى النموذج
+    var builder = document.getElementById("builder") || document.querySelector(".builder");
+    if(builder) builder.scrollIntoView({ behavior:"smooth", block:"start" });
+  }
+
+  // إضافة رسالة التأكيد قبل أول خانة في النموذج
+  function addFillMsg(){
+    var fpanel = document.querySelector(".fpanel");
+    if(!fpanel || document.getElementById("tplFill")) return;
+    var msg = document.createElement("div");
+    msg.id = "tplFill";
+    msg.style.display = "none";
+    fpanel.insertBefore(msg, fpanel.firstChild);
+  }
+
+  // إظهار شريط القوالب لما المستخدم يوصل لقسم العرض
+  function setupBar(){
+    var bar = document.getElementById("tplBar");
+    var builder = document.getElementById("builder") || document.querySelector(".builder");
+    if(!bar || !builder) return;
+
+    // تحديث نص الشريط حسب اللغة
+    var label = document.getElementById("tplLabel");
+    if(label) label.textContent = L() === "en" ? "Ready templates:" : "قوالب جاهزة:";
+    document.querySelectorAll(".tpl-btn").forEach(function(b){
+      var tl = TPLS[b.dataset.t];
+      if(tl) b.textContent = tl[L()].btn;
+    });
+
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        bar.style.display = e.isIntersecting ? "block" : "none";
+      });
+    }, { threshold: 0.05 });
+    obs.observe(builder);
+  }
+
+  document.querySelectorAll(".tpl-btn").forEach(function(b){
+    b.addEventListener("click", function(){ applyTpl(b.dataset.t); });
+  });
+
+  addFillMsg();
+  setupBar();
+
+  document.addEventListener("click", function(e){
+    if(e.target.closest("#langBtn") || e.target.closest(".lang-btn")){
+      setTimeout(setupBar, 300);
+    }
+  });
 })();
 </script>
 </body>
