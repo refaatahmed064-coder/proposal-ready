@@ -2699,5 +2699,108 @@ analyticsSb.auth.onAuthStateChange(function(){
   document.addEventListener("keydown", function(e){ if(e.key === "Escape") close(); });
 })();
 </script>
+  <script>
+(function(){
+  if(location.hash.indexOf("#p=") !== 0) return;
+
+  function L(){ return document.documentElement.lang==="en"||localStorage.getItem("pr_lang")==="en"?"en":"ar"; }
+
+  var LABELS = {
+    ar:{ pick:"اختر هذه الباقة", chosen:"الباقة المختارة ✓", hint:"اضغط على الباقة التي تناسبك ثم وقّع.", confirmPrefix:"اعتماد باقة " },
+    en:{ pick:"Choose this package", chosen:"Selected ✓", hint:"Tap the package that suits you, then sign.", confirmPrefix:"Approve " }
+  };
+
+  function run(){
+    var pks = document.querySelectorAll(".dpk");
+    if(!pks.length) return;
+
+    var l = L();
+    var t = LABELS[l];
+    var confirmBtn = document.querySelector("#confirmBtn, button.btn-lime, .sign button.btn");
+
+    // إضافة ستايل اختيار الباقة
+    if(!document.getElementById("pkSelStyle")){
+      var st = document.createElement("style");
+      st.id = "pkSelStyle";
+      st.textContent =
+        ".dpk{cursor:pointer;transition:all .18s}" +
+        ".dpk:hover{border-color:#176b4d;transform:translateY(-2px);box-shadow:0 6px 18px rgba(23,107,77,.12)}" +
+        ".dpk.picked{border:2px solid #176b4d!important;background:#eaf7ef!important;position:relative}" +
+        ".dpk.picked::after{content:attr(data-chosen);position:absolute;top:-11px;inset-inline-start:50%;transform:translateX(-50%);padding:2px 10px;border-radius:999px;background:#176b4d;color:#fff;font-size:10px;font-weight:800;white-space:nowrap}" +
+        ".pk-hint{margin:8px 0 4px;padding:9px 12px;border-radius:10px;background:#fff6cf;font-size:11px;font-weight:700;text-align:center}" +
+        ".dpk.rec{cursor:pointer}";
+      document.head.appendChild(st);
+    }
+
+    // تلوين الباقة المقترحة افتراضيًا (.rec)
+    var defaultPk = null;
+    pks.forEach(function(pk){
+      if(pk.classList.contains("rec")) defaultPk = pk;
+    });
+
+    function selectPk(pk){
+      pks.forEach(function(p){
+        p.classList.remove("picked");
+        // إزالة زر الاختيار القديم
+        var old = p.querySelector(".pk-pick-btn");
+        if(old) old.remove();
+      });
+      pk.classList.add("picked");
+      pk.setAttribute("data-chosen", t.chosen);
+
+      // اسم الباقة
+      var nameEl = pk.querySelector("b");
+      var name = nameEl ? nameEl.textContent.replace("★","").trim() : "";
+
+      // تحديث نص زرار اعتماد العرض
+      if(confirmBtn){
+        confirmBtn.setAttribute("data-orig-text", confirmBtn.getAttribute("data-orig-text") || confirmBtn.textContent);
+        confirmBtn.textContent = t.confirmPrefix + name;
+      }
+
+      // حفظ الاختيار في localStorage لو احتجناه بعدين
+      try{ localStorage.setItem("pr_picked_pkg", name); }catch(e){}
+    }
+
+    // إضافة تلميح فوق الباقات
+    var pkGrid = document.querySelector(".doc-pk");
+    if(pkGrid && !document.getElementById("pkHint")){
+      var hint = document.createElement("div");
+      hint.className = "pk-hint"; hint.id = "pkHint";
+      hint.textContent = t.hint;
+      pkGrid.insertAdjacentElement("beforebegin", hint);
+    }
+
+    // ضغط على أي باقة
+    pks.forEach(function(pk){
+      pk.addEventListener("click", function(){ selectPk(pk); });
+    });
+
+    // تحديد .rec افتراضيًا
+    if(defaultPk && !document.querySelector(".dpk.picked")){
+      selectPk(defaultPk);
+    }
+  }
+
+  // تشغيل لما الصفحة تبني العرض
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", function(){
+      setTimeout(run, 600);
+      setTimeout(run, 1500);
+    });
+  } else {
+    setTimeout(run, 600);
+    setTimeout(run, 1500);
+  }
+
+  // مراقبة DOM لو العرض اتبنى بعد التحميل
+  var obs = new MutationObserver(function(){
+    if(document.querySelector(".dpk") && !document.querySelector(".dpk.picked")){
+      setTimeout(run, 300);
+    }
+  });
+  obs.observe(document.body, { childList:true, subtree:true });
+})();
+</script>
 </body>
 </html>
