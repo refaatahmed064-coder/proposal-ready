@@ -2816,5 +2816,14 @@ analyticsSb.auth.onAuthStateChange(function(){
       if(el && el.style.display !== "none") el.style.display = "document.body, { childList:true, subtree:true });
 })();
 </script>
+  <script>
+(function(){
+  if(location.hash.indexOf("#p=") !== 0) return;
+  var st = document.createElement("style");
+  st.id = "clientHideStyle";
+  st.textContent = "#pcalc,#pcNav,#prHelpBubble,#prHelpPanel,#analyticsModal,#analyticsOpen,#adminPanel,#demoBtn,#demoWrap{display:none!important}";
+  document.head.appendChild(st);
+})();
+</script>
 </body>
 </html>
