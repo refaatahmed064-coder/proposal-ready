@@ -2825,5 +2825,319 @@ analyticsSb.auth.onAuthStateChange(function(){
   document.head.appendChild(st);
 })();
 </script>
+  <style>
+#prFollowBoard{
+  margin:0 0 18px;
+  padding:18px;
+  border:1px solid #d7e0d9;
+  border-radius:18px;
+  background:#fff;
+  box-shadow:0 12px 35px rgba(20,52,38,.08)
+}
+#prFollowBoard .fb-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+  margin-bottom:13px
+}
+#prFollowBoard h3{
+  margin:0 0 4px;
+  color:#173e30;
+  font-size:18px
+}
+#prFollowBoard p{
+  margin:0;
+  color:#637069;
+  font-size:11px
+}
+#prFollowBoard .fb-count{
+  min-width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  border-radius:999px;
+  background:#fff6cf;
+  color:#6b4e07;
+  font-size:14px;
+  font-weight:800
+}
+#prFollowBoard .fb-list{
+  display:grid;
+  gap:9px
+}
+#prFollowBoard .fb-item{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:10px;
+  align-items:center;
+  padding:12px;
+  border:1px solid #e0e9e4;
+  border-radius:14px;
+  background:#f8fbf9
+}
+#prFollowBoard .fb-main b{
+  display:block;
+  color:#173e30;
+  font-size:13px
+}
+#prFollowBoard .fb-main span{
+  display:block;
+  margin-top:3px;
+  color:#637069;
+  font-size:10px
+}
+#prFollowBoard .fb-actions{
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  justify-content:flex-end
+}
+#prFollowBoard .fb-btn{
+  min-height:36px;
+  padding:6px 11px;
+  border:1px solid #d7e0d9;
+  border-radius:10px;
+  background:#fff;
+  color:#176b4d;
+  font-size:10px;
+  font-weight:800;
+  cursor:pointer
+}
+#prFollowBoard .fb-btn.main{
+  border-color:#176b4d;
+  background:#176b4d;
+  color:#fff
+}
+#prFollowBoard .fb-empty{
+  padding:14px;
+  border-radius:13px;
+  background:#f8fbf9;
+  color:#637069;
+  font-size:12px;
+  text-align:center
+}
+@media(max-width:640px){
+  #prFollowBoard .fb-item{
+    grid-template-columns:1fr
+  }
+  #prFollowBoard .fb-actions{
+    justify-content:stretch
+  }
+  #prFollowBoard .fb-btn{
+    flex:1
+  }
+}
+</style>
+
+<script>
+(function(){
+  if(location.hash.indexOf("#p=") === 0) return;
+  if(window.__prFollowBoardLoaded) return;
+  window.__prFollowBoardLoaded = true;
+
+  function L(){
+    return document.documentElement.lang === "en" || localStorage.getItem("pr_lang") === "en" ? "en" : "ar";
+  }
+
+  function txt(el){
+    return (el ? el.textContent : "").replace(/\s+/g, " ").trim();
+  }
+
+  function esc(s){
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function cell(row, i){
+    return row && row.children && row.children[i] ? txt(row.children[i]) : "";
+  }
+
+  function isOpenedRow(row){
+    var pill = row.querySelector(".pill");
+    var status = txt(pill || row.children[4] || row).toLowerCase();
+    var cls = pill ? pill.className : "";
+
+    if(cls.indexOf("signed") > -1) return false;
+    if(cls.indexOf("opened") > -1) return true;
+
+    if(status.indexOf("signed") > -1 || status.indexOf("موق") > -1) return false;
+
+    return (
+      status.indexOf("opened") > -1 ||
+      status.indexOf("فتحه") > -1 ||
+      status.indexOf("فتح") > -1
+    );
+  }
+
+  function getRows(){
+    return Array.from(document.querySelectorAll("table tbody tr")).filter(function(row){
+      return row.querySelectorAll("td").length >= 5 && !row.querySelector(".no-data");
+    });
+  }
+
+  function ensureBoard(){
+    var dash =
+      document.querySelector(".dash .container") ||
+      document.querySelector(".dash") ||
+      document.querySelector("#dashboard") ||
+      document.querySelector(".tbl-wrap");
+
+    if(!dash) return null;
+
+    var existing = document.getElementById("prFollowBoard");
+    if(existing) return existing;
+
+    var board = document.createElement("div");
+    board.id = "prFollowBoard";
+
+    var stats = document.querySelector(".dash .stats") || document.querySelector(".stats");
+    if(stats && stats.parentNode){
+      stats.insertAdjacentElement("afterend", board);
+    }else if(dash.firstChild){
+      dash.insertBefore(board, dash.firstChild);
+    }else{
+      dash.appendChild(board);
+    }
+
+    return board;
+  }
+
+  function makeMessage(name, service){
+    var l = L();
+
+    if(l === "en"){
+      return "Hi " + (name || "there") + ", I noticed you opened the proposal for " + (service || "the project") + ".\n\nIf anything is unclear, tell me and I’ll adjust it. If the Growth package works for you, you can sign the proposal from the same link.";
+    }
+
+    return "أهلًا " + (name || "حضرتك") + "، لاحظت إنك فتحت عرض " + (service || "المشروع") + ".\n\nلو في أي نقطة محتاجة توضيح أو تعديل، ابعتلي. ولو باقة النمو مناسبة، تقدر تعتمد العرض وتوقّع من نفس الرابط.";
+  }
+
+  function copyText(text, btn){
+    function done(){
+      var old = btn.textContent;
+      btn.textContent = L() === "en" ? "Copied ✓" : "اتنسخت ✓";
+      setTimeout(function(){ btn.textContent = old; }, 1800);
+    }
+
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){
+        fallbackCopy(text);
+        done();
+      });
+    }else{
+      fallbackCopy(text);
+      done();
+    }
+  }
+
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try{ document.execCommand("copy"); }catch(e){}
+    ta.remove();
+  }
+
+  function renderBoard(){
+    var board = ensureBoard();
+    if(!board) return;
+
+    var l = L();
+    var rows = getRows().filter(isOpenedRow);
+
+    var title = l === "en" ? "Needs follow-up" : "محتاج متابعة";
+    var sub = l === "en"
+      ? "Proposals opened by clients but not signed yet."
+      : "عروض فتحها العميل ولسه ما اتوقّعتش.";
+    var empty = l === "en"
+      ? "No opened unsigned proposals right now."
+      : "مفيش عروض مفتوحة ولسه غير موقّعة دلوقتي.";
+    var copyLabel = l === "en" ? "Copy follow-up" : "انسخ متابعة";
+    var tipLabel = l === "en" ? "Best time to follow up" : "أفضل وقت للمتابعة";
+
+    var html =
+      '<div class="fb-head">' +
+        '<div><h3>' + title + '</h3><p>' + sub + '</p></div>' +
+        '<div class="fb-count">' + rows.length + '</div>' +
+      '</div>';
+
+    if(!rows.length){
+      html += '<div class="fb-empty">' + empty + '</div>';
+      board.innerHTML = html;
+      return;
+    }
+
+    html += '<div class="fb-list">';
+
+    rows.forEach(function(row, i){
+      var name = cell(row, 0);
+      var service = cell(row, 1);
+      var value = cell(row, 2);
+      var date = cell(row, 3);
+
+      html +=
+        '<div class="fb-item">' +
+          '<div class="fb-main">' +
+            '<b>' + esc(name || (l === "en" ? "Client" : "عميل")) + '</b>' +
+            '<span>' + esc(service) + (value ? ' · ' + esc(value) : '') + (date ? ' · ' + esc(date) : '') + '</span>' +
+          '</div>' +
+          '<div class="fb-actions">' +
+            '<button type="button" class="fb-btn" data-tip="' + i + '">' + tipLabel + '</button>' +
+            '<button type="button" class="fb-btn main" data-copy="' + i + '" data-name="' + esc(name) + '" data-service="' + esc(service) + '">' + copyLabel + '</button>' +
+          '</div>' +
+        '</div>';
+    });
+
+    html += '</div>';
+    board.innerHTML = html;
+  }
+
+  document.addEventListener("click", function(e){
+    var copy = e.target.closest("[data-copy]");
+    if(copy){
+      var name = copy.getAttribute("data-name") || "";
+      var service = copy.getAttribute("data-service") || "";
+      copyText(makeMessage(name, service), copy);
+      try{ if(window.umami) umami.track("followup_message_copied"); }catch(err){}
+      return;
+    }
+
+    var tip = e.target.closest("[data-tip]");
+    if(tip){
+      alert(
+        L() === "en"
+          ? "Follow up while the proposal is still fresh. If the client opened it today, send a short message now or within 2 hours."
+          : "تابع والعميل لسه فاكر العرض. لو فتحه النهارده، ابعت رسالة قصيرة دلوقتي أو خلال ساعتين."
+      );
+    }
+  });
+
+  function scheduleRender(){
+    clearTimeout(window.__prFollowTimer);
+    window.__prFollowTimer = setTimeout(renderBoard, 350);
+  }
+
+  setTimeout(renderBoard, 800);
+  setTimeout(renderBoard, 1800);
+  setTimeout(renderBoard, 3500);
+
+  var obs = new MutationObserver(scheduleRender);
+  obs.observe(document.body, { childList:true, subtree:true });
+
+  document.addEventListener("click", function(e){
+    if(e.target.closest("#langBtn") || e.target.closest(".lang-btn")){
+      setTimeout(renderBoard, 400);
+    }
+  });
+})();
+</script>
 </body>
 </html>
