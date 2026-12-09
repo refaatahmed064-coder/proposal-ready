@@ -2802,5 +2802,19 @@ analyticsSb.auth.onAuthStateChange(function(){
   obs.observe(document.body, { childList:true, subtree:true });
 })();
 </script>
+  <script>
+(function(){
+  if(location.hash.indexOf("#p=") !== 0) return;
+  var hide = ["pcalc","analyticsModal","prHelpBubble","prHelpPanel","adminPanel"];
+  hide.forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.style.display = "none";
+  });
+  var obs = new MutationObserver(function(){
+    hide.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el && el.style.display !== "none") el.style.display = "document.body, { childList:true, subtree:true });
+})();
+</script>
 </body>
 </html>
