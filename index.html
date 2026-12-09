@@ -3151,5 +3151,299 @@ analyticsSb.auth.onAuthStateChange(function(){
   });
 })();
 </script>
+  <style>
+#sgTrigger{width:100%;min-height:50px;margin:2px 0 12px;display:flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:13px;background:linear-gradient(100deg,#176b4d,#0d4f38);color:#fff;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 10px 26px rgba(23,107,77,.28)}
+#sgTrigger:hover{filter:brightness(1.07)}
+#sgTrigger .spark{font-size:16px}
+#sgWrap{position:fixed;inset:0;z-index:99990;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(7,25,18,.72);backdrop-filter:blur(5px)}
+#sgWrap.open{display:flex}
+.sg-card{width:min(560px,100%);max-height:93vh;display:flex;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 26px 70px rgba(0,0,0,.3)}
+.sg-top{padding:16px 18px;background:linear-gradient(100deg,#176b4d,#0d4f38);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sg-top strong{font-size:15px;display:block}
+.sg-top span{font-size:11px;opacity:.85}
+.sg-x{width:34px;height:34px;flex:0 0 34px;border:1px solid rgba(255,255,255,.3);border-radius:11px;background:rgba(255,255,255,.12);color:#fff;font-size:21px;cursor:pointer}
+.sg-body{padding:17px;overflow:auto;background:#f7fbf8}
+.sg-lbl{display:block;margin:0 0 6px;font-size:12px;font-weight:800;color:#173e30}
+.sg-row{margin-bottom:14px}
+.sg-sel,.sg-num{width:100%;padding:11px 13px;border:1px solid #dce7e1;border-radius:11px;background:#fff;color:#17231d;outline:none}
+.sg-sel:focus,.sg-num:focus{border-color:#176b4d;box-shadow:0 0 0 3px rgba(23,107,77,.1)}
+.sg-chips{display:flex;gap:8px}
+.sg-chip{flex:1;padding:9px;border:1px solid #d0dbd2;border-radius:11px;background:#fff;color:#17231d;font-size:12px;font-weight:700;cursor:pointer;text-align:center}
+.sg-chip.on{background:#176b4d;border-color:#176b4d;color:#fff}
+.sg-prev{margin-top:4px;padding:13px;border:1px solid #e0e9e4;border-radius:13px;background:#fff;min-height:120px}
+.sg-prev h5{margin:0 0 4px;font-size:11px;font-weight:800;color:#176b4d}
+.sg-prev p{margin:0 0 11px;font-size:12px;line-height:1.8;color:#2b3a33;white-space:pre-line}
+.sg-foot{padding:13px 17px;border-top:1px solid #e3ece7;background:#fff;display:flex;gap:9px;flex-wrap:wrap}
+.sg-foot button{flex:1;min-width:130px;min-height:48px;border:0;border-radius:13px;font-weight:800;font-size:14px;cursor:pointer}
+.sg-gen{background:#dff568;color:#173e30}
+.sg-use{background:#176b4d;color:#fff}
+.sg-use:disabled{opacity:.45;cursor:default}
+.sg-note{margin:9px 0 0;font-size:10px;color:#8a938d;text-align:center;line-height:1.7}
+</style>
+
+<div id="sgWrap" aria-hidden="true">
+  <div class="sg-card" role="dialog" aria-modal="true">
+    <div class="sg-top">
+      <div><strong id="sgTitle"></strong><span id="sgSub"></span></div>
+      <button type="button" class="sg-x" id="sgX">×</button>
+    </div>
+    <div class="sg-body">
+      <div class="sg-row">
+        <label class="sg-lbl" id="sgSvcLbl"></label>
+        <select class="sg-sel" id="sgSvc"></select>
+      </div>
+      <div class="sg-row">
+        <label class="sg-lbl" id="sgDepthLbl"></label>
+        <div class="sg-chips" id="sgDepth">
+          <button type="button" class="sg-chip" data-d="short"></button>
+          <button type="button" class="sg-chip on" data-d="balanced"></button>
+          <button type="button" class="sg-chip" data-d="detailed"></button>
+        </div>
+      </div>
+      <div class="sg-row">
+        <label class="sg-lbl" id="sgNumLbl"></label>
+        <input type="number" class="sg-num" id="sgNum" min="1" value="12">
+      </div>
+      <div class="sg-prev" id="sgPrev"></div>
+      <p class="sg-note" id="sgNote"></p>
+    </div>
+    <div class="sg-foot">
+      <button type="button" class="sg-gen" id="sgGen"></button>
+      <button type="button" class="sg-use" id="sgUse" disabled></button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  if(location.hash.indexOf("#p=") === 0) return;
+  if(document.getElementById("sgTrigger")) return;
+
+  function L(){ return document.documentElement.lang==="en"||localStorage.getItem("pr_lang")==="en"?"en":"ar"; }
+  var g = function(id){ return document.getElementById(id); };
+  var wrap = g("sgWrap");
+  var depth = "balanced";
+  var genProblem = "", genScope = "";
+
+  // قوالب لكل خدمة بنفس ترتيب قائمة الخدمات في النموذج (0..10)
+  var TPL = [
+    { ar:{ problem:"العميل محتاج هوية بصرية احترافية وموحّدة تميّزه عن المنافسين وتبني ثقة جمهوره من أول نظرة.",
+        bullets:["تصميم شعار احترافي مع 3 اقتراحات مبدئية","لوحة الألوان والخطوط الرسمية","دليل استخدام الهوية (Brand Guidelines)","قوالب منشورات سوشيال ميديا","ملفات التسليم بجودة طباعة وشاشة"] },
+      en:{ problem:"The client needs a professional, consistent brand identity that stands out from competitors and builds trust at first glance.",
+        bullets:["Professional logo with 3 initial concepts","Official color palette and fonts","Brand guidelines document","Social media post templates","Delivery files in print and screen quality"] } },
+    { ar:{ problem:"العميل محتاج تصاميم جذّابة ومتناسقة لحساباته تزوّد التفاعل وتعكس هويته.",
+        bullets:["{n} تصميم منشور","تصميم غلاف وصورة بروفايل","قوالب ستوري وريلز","مراجعتان لكل تصميم","تسليم الملفات جاهزة للنشر"] },
+      en:{ problem:"The client needs attractive, consistent designs for their accounts that boost engagement and reflect their identity.",
+        bullets:["{n} post designs","Cover and profile picture design","Story and reel templates","Two revisions per design","Publish-ready file delivery"] } },
+    { ar:{ problem:"العميل محتاج موقعًا سريعًا ومتجاوبًا مع الموبايل يعرض خدماته ويحوّل الزوار إلى عملاء.",
+        bullets:["تصميم وتطوير موقع من {n} صفحات","متجاوب بالكامل مع الموبايل","لوحة تحكم لإدارة المحتوى","ربط نماذج التواصل والبريد","تحسين السرعة وأساسيات SEO","اختبار كامل قبل التسليم"] },
+      en:{ problem:"The client needs a fast, mobile-responsive website that showcases their services and turns visitors into customers.",
+        bullets:["Design and development of a {n}-page site","Fully mobile responsive","Content management dashboard","Contact form and email integration","Speed optimization and SEO basics","Full testing before delivery"] } },
+    { ar:{ problem:"العميل محتاج تطبيقًا أو نظامًا رقميًا يسهّل عملياته ويوفّر وقت فريقه.",
+        bullets:["تحليل المتطلبات وخطة العمل","تصميم واجهات المستخدم (UI/UX)","تطوير الوظائف الأساسية","اختبار وإصلاح الأخطاء","تسليم ودعم فني لفترة محددة"] },
+      en:{ problem:"The client needs an app or digital system that streamlines operations and saves their team time.",
+        bullets:["Requirements analysis and work plan","UI/UX interface design","Core feature development","Testing and bug fixing","Delivery and technical support for a set period"] } },
+    { ar:{ problem:"العميل محتاج إدارة احترافية لحساباته تبني حضورًا ثابتًا وتفاعلًا حقيقيًا مع جمهوره.",
+        bullets:["خطة محتوى شهرية","تصميم {n} منشور","إدارة صفحتي فيسبوك وإنستجرام","الرد على التعليقات والرسائل","تقرير أداء شهري"] },
+      en:{ problem:"The client needs professional management of their accounts that builds a steady presence and real engagement.",
+        bullets:["Monthly content plan","{n} designed posts","Managing Facebook and Instagram pages","Replying to comments and messages","Monthly performance report"] } },
+    { ar:{ problem:"العميل محتاج محتوى مكتوب مقنع يوصّل رسالته بوضوح ويحرّك جمهوره لاتخاذ قرار.",
+        bullets:["كتابة {n} قطعة محتوى","بحث ومراجعة لغوية","تحسين المحتوى لمحركات البحث","عناوين وصيغ جاهزة للنشر","مراجعتان لكل نص"] },
+      en:{ problem:"The client needs persuasive written content that delivers their message clearly and moves their audience to act.",
+        bullets:["Writing {n} content pieces","Research and language review","SEO content optimization","Publish-ready headlines and formats","Two revisions per piece"] } },
+    { ar:{ problem:"العميل محتاج حملات إعلانية مدروسة توصل لجمهوره الصح وتجيب نتائج بأقل تكلفة.",
+        bullets:["إعداد وإدارة حملات فيسبوك وإنستجرام وجوجل","تصميم {n} إعلان","استهداف دقيق للجمهور","تحسين مستمر للأداء","تقرير شهري مفصّل بالنتائج"] },
+      en:{ problem:"The client needs well-planned ad campaigns that reach the right audience and deliver results at the lowest cost.",
+        bullets:["Setup and management of Facebook, Instagram, and Google campaigns","{n} ad designs","Precise audience targeting","Continuous performance optimization","Detailed monthly results report"] } },
+    { ar:{ problem:"العميل محتاج فيديوهات احترافية تلفت الانتباه وتوصّل رسالته في ثوانٍ.",
+        bullets:["مونتاج {n} فيديو","موسيقى ومؤثرات صوتية","تصحيح الألوان","تصميم intro و outro","تسليم بجودة مناسبة لكل منصة"] },
+      en:{ problem:"The client needs professional videos that grab attention and deliver their message in seconds.",
+        bullets:["Editing {n} videos","Music and sound effects","Color grading","Intro and outro design","Platform-ready quality delivery"] } },
+    { ar:{ problem:"العميل محتاج ترجمة دقيقة واحترافية تحافظ على معنى النص وروحه.",
+        bullets:["ترجمة {n} صفحة","مراجعة وتدقيق لغوي","الحفاظ على المصطلحات المتخصصة","تسليم بصيغة جاهزة للاستخدام","مراجعة نهائية"] },
+      en:{ problem:"The client needs accurate, professional translation that preserves the text's meaning and tone.",
+        bullets:["Translating {n} pages","Review and proofreading","Keeping specialized terminology","Ready-to-use format delivery","Final review"] } },
+    { ar:{ problem:"العميل محتاج استشارة عملية تشخّص وضعه الحالي وتعطيه خطوات واضحة للتحسين.",
+        bullets:["جلسة استشارية مدتها {n} ساعة","تشخيص الوضع الحالي","توصيات عملية قابلة للتنفيذ","خطة عمل واضحة","متابعة لمدة أسبوع بعد الجلسة"] },
+      en:{ problem:"The client needs practical consulting that diagnoses their current situation and gives clear steps to improve.",
+        bullets:["A {n}-hour consulting session","Current situation diagnosis","Actionable practical recommendations","A clear action plan","One week of follow-up after the session"] } },
+    { ar:{ problem:"العميل محتاج خدمة احترافية تحقق هدفه في الوقت والجودة المتفق عليهما.",
+        bullets:["تحديد المتطلبات بدقة","تنفيذ العمل حسب المتفق عليه","مراجعتان للتعديلات","تسليم في الموعد المحدد","دعم بعد التسليم"] },
+      en:{ problem:"The client needs a professional service that achieves their goal on the agreed time and quality.",
+        bullets:["Precise requirements definition","Execution as agreed","Two revision rounds","Delivery on the agreed date","Post-delivery support"] } }
+  ];
+
+  var STR = {
+    ar:{ trigger:"اكتب المشكلة ونطاق العمل تلقائيًا", title:"المولّد الذكي", sub:"اختر الخدمة، واترك الباقي علينا",
+      svc:"الخدمة", depth:"حجم التفاصيل", short:"مختصر", balanced:"متوازن", detailed:"مفصّل",
+      num:"العدد (منشورات / صفحات / ساعات حسب الخدمة)", gen:"✨ اكتب لي", use:"ضعها في النموذج ←",
+      pProblem:"المشكلة", pScope:"نطاق العمل", note:"كلها اقتراحات تقدر تعدّلها بعد ما تنزل في النموذج.",
+      placeholder:"اضغط «اكتب لي» وهتظهر المشكلة ونطاق العمل هنا." },
+    en:{ trigger:"Auto-write the problem and scope", title:"Smart generator", sub:"Pick a service, we do the rest",
+      svc:"Service", depth:"Detail level", short:"Short", balanced:"Balanced", detailed:"Detailed",
+      num:"Count (posts / pages / hours by service)", gen:"✨ Write it for me", use:"Put it in the form →",
+      pProblem:"Problem", pScope:"Scope of work", note:"These are suggestions you can edit after inserting them.",
+      placeholder:"Press \"Write it for me\" and the problem and scope will appear here." }
+  };
+
+  function svcIndex(){
+    var sel = g("sgSvc");
+    return sel ? Math.max(0, Math.min(TPL.length-1, sel.selectedIndex)) : 0;
+  }
+
+  function build(){
+    var l = L(), s = STR[l];
+    g("sgTitle").textContent = s.title;
+    g("sgSub").textContent = s.sub;
+    g("sgSvcLbl").textContent = s.svc;
+    g("sgDepthLbl").textContent = s.depth;
+    g("sgNumLbl").textContent = s.num;
+    g("sgGen").textContent = s.gen;
+    g("sgUse").textContent = s.use;
+    g("sgNote").textContent = s.note;
+    wrap.setAttribute("dir", l==="en"?"ltr":"rtl");
+
+    // ملء قائمة الخدمة من نموذج الموقع نفسه ليفضلوا متطابقين
+    var formSvc = g("service");
+    var sgSvc = g("sgSvc");
+    if(formSvc && sgSvc){
+      sgSvc.innerHTML = formSvc.innerHTML;
+      sgSvc.selectedIndex = formSvc.selectedIndex < 0 ? 0 : formSvc.selectedIndex;
+    }
+
+    var chips = { short:s.short, balanced:s.balanced, detailed:s.detailed };
+    document.querySelectorAll("#sgDepth .sg-chip").forEach(function(c){
+      c.textContent = chips[c.dataset.d];
+      c.classList.toggle("on", c.dataset.d === depth);
+    });
+
+    if(!genProblem){
+      g("sgPrev").innerHTML = '<p style="color:#8a938d">' + s.placeholder + '</p>';
+    }
+  }
+
+  function generate(){
+    var l = L(), s = STR[l];
+    var idx = svcIndex();
+    var data = TPL[idx][l];
+    var n = parseInt(g("sgNum").value, 10);
+    if(isNaN(n) || n < 1) n = 1;
+
+    var count = depth === "short" ? 3 : depth === "balanced" ? 4 : data.bullets.length;
+    var bullets = data.bullets.slice(0, count).map(function(b){
+      return "• " + b.replace("{n}", n);
+    });
+
+    genProblem = data.problem;
+    genScope = bullets.join("\n");
+
+    g("sgPrev").innerHTML =
+      '<h5>' + s.pProblem + '</h5><p>' + genProblem + '</p>' +
+      '<h5>' + s.pScope + '</h5><p>' + genScope.replace(/</g,"&lt;") + '</p>';
+
+    g("sgUse").disabled = false;
+    try{ if(window.umami) umami.track("generator_used", { service: idx, depth: depth }); }catch(e){}
+  }
+
+  function typeInto(el, text, done){
+    if(!el){ if(done) done(); return; }
+    el.value = "";
+    var i = 0;
+    var speed = text.length > 160 ? 6 : 14;
+    (function step(){
+      el.value = text.slice(0, i);
+      el.dispatchEvent(new Event("input", { bubbles:true }));
+      i += 4;
+      if(i < text.length + 4){ setTimeout(step, speed); }
+      else {
+        el.value = text;
+        el.dispatchEvent(new Event("input", { bubbles:true }));
+        el.dispatchEvent(new Event("change", { bubbles:true }));
+        if(done) done();
+      }
+    })();
+  }
+
+  function useIt(){
+    // زامن اختيار الخدمة مع النموذج
+    var formSvc = g("service"), sgSvc = g("sgSvc");
+    if(formSvc && sgSvc){
+      formSvc.selectedIndex = sgSvc.selectedIndex;
+      formSvc.dispatchEvent(new Event("change", { bubbles:true }));
+    }
+    close();
+    var builder = document.getElementById("builder") || document.querySelector(".builder");
+    if(builder) builder.scrollIntoView({ behavior:"smooth", block:"start" });
+
+    setTimeout(function(){
+      typeInto(g("problem"), genProblem, function(){
+        typeInto(g("deliverables"), genScope);
+      });
+    }, 500);
+
+    try{ if(window.umami) umami.track("generator_applied"); }catch(e){}
+  }
+
+  function open(){
+    genProblem = ""; genScope = "";
+    g("sgUse").disabled = true;
+    build();
+    wrap.classList.add("open");
+    wrap.setAttribute("aria-hidden","false");
+    document.body.style.overflow = "hidden";
+    try{ if(window.umami) umami.track("generator_open"); }catch(e){}
+  }
+  function close(){
+    wrap.classList.remove("open");
+    wrap.setAttribute("aria-hidden","true");
+    document.body.style.overflow = "";
+  }
+
+  g("sgX").onclick = close;
+  wrap.addEventListener("click", function(e){ if(e.target === wrap) close(); });
+  g("sgGen").onclick = generate;
+  g("sgUse").onclick = useIt;
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && wrap.classList.contains("open")) close(); });
+
+  document.querySelectorAll("#sgDepth .sg-chip").forEach(function(c){
+    c.onclick = function(){
+      depth = c.dataset.d;
+      document.querySelectorAll("#sgDepth .sg-chip").forEach(function(x){ x.classList.toggle("on", x === c); });
+      if(genProblem) generate();
+    };
+  });
+
+  // زرار التشغيل جوه النموذج فوق خانة المشكلة
+  function addTrigger(){
+    if(document.getElementById("sgTrigger")) return;
+    var problemField = null;
+    var problem = g("problem");
+    if(problem){
+      problemField = problem.closest(".field") || problem.parentNode;
+    }
+    if(!problemField || !problemField.parentNode) return;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "sgTrigger";
+    btn.innerHTML = '<span class="spark">✨</span><span id="sgTrigTxt"></span>';
+    btn.onclick = open;
+    problemField.parentNode.insertBefore(btn, problemField);
+    g("sgTrigTxt").textContent = STR[L()].trigger;
+  }
+
+  setTimeout(addTrigger, 500);
+  setTimeout(addTrigger, 1500);
+
+  document.addEventListener("click", function(e){
+    if(e.target.closest("#langBtn") || e.target.closest(".lang-btn")){
+      setTimeout(function(){
+        var txt = g("sgTrigTxt");
+        if(txt) txt.textContent = STR[L()].trigger;
+        if(wrap.classList.contains("open")) build();
+      }, 300);
+    }
+  });
+})();
+</script>
 </body>
 </html>
