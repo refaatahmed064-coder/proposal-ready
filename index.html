@@ -218,6 +218,30 @@ section{padding:52px 0}.fpanel,.ppanel{padding:15px}
 }
 @media print{body *{visibility:hidden}.doc,.doc *{visibility:visible}.doc{position:absolute;inset:0;width:100%;border:0;box-shadow:none}.sign,.followup,.waitbox{display:none}.doc-pk{grid-template-columns:repeat(3,1fr)}}
 </style>
+<style>
+/* clean-up pass 2026-12-15 */
+#dashboard{display:none}
+#navDash{display:none}
+#empty{min-height:150px}
+@media(max-width:700px){
+  #empty{min-height:120px;padding:18px}
+  .tbl-wrap table,.tbl-wrap tbody,.tbl-wrap tr,.tbl-wrap td{display:block;width:100%}
+  .tbl-wrap thead{display:none}
+  .tbl-wrap tr{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px;background:#fff}
+  .tbl-wrap td{border:0;padding:5px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;text-align:start}
+  .tbl-wrap td::before{font-size:11px;font-weight:700;color:var(--muted);flex:none}
+  html[lang="ar"] .tbl-wrap td::before{content:attr(data-lar)}
+  html[lang="en"] .tbl-wrap td::before{content:attr(data-len)}
+  .tbl-wrap td[colspan]{display:block}
+  .tbl-wrap td[colspan]::before{content:none}
+}
+#prHelpBubble{width:48px;height:48px;right:12px;bottom:14px}
+#prHelpBubble svg{width:25px;height:25px}
+@media(max-width:560px){
+  #prHelpBubble{right:12px;bottom:14px;width:46px;height:46px}
+  #prHelpPanel{right:12px;bottom:70px}
+}
+</style>
 </head>
 <body>
 
@@ -231,7 +255,7 @@ section{padding:52px 0}.fpanel,.ppanel{padding:15px}
 <a href="#" class="logo"><span class="logo-mark">✓</span><span id="brandName">عرضك جاهز</span></a>
 <div class="nav-links" id="navLinks">
 <a href="#builder" data-ar="أنشئ عرضًا" data-en="Create"></a>
-<a href="#dashboard" data-ar="عملائي وعروضي" data-en="My clients"></a>
+<a href="#dashboard" id="navDash" data-ar="عملائي وعروضي" data-en="My clients"></a>
 <a href="#features" data-ar="المميزات" data-en="Features"></a>
 <a href="#pricing" data-ar="الأسعار" data-en="Pricing"></a>
 <a href="#about" data-ar="عن المؤسس" data-en="Founder"></a>
@@ -291,7 +315,7 @@ section{padding:52px 0}.fpanel,.ppanel{padding:15px}
 <div class="fake"></div><div class="fake"></div><div class="fake short"></div>
 <div class="sample-pk">
 <div class="spk"><b data-ar="الأساسية" data-en="Starter"></b><strong>$400</strong><span data-ar="شعار وألوان" data-en="Logo & colours"></span></div>
-<div class="spk on"><b data-ar="النمو" data-en="Growth"></b><strong>$650</strong><span data-ar="هوية ودليل" data-en="Identity & guide"></span></div>
+<div class="spk on"><b data-ar="النمو" data-en="Growth"></b><strong>$660</strong><span data-ar="هوية ودليل" data-en="Identity & guide"></span></div>
 <div class="spk"><b data-ar="الشاملة" data-en="Premium"></b><strong>$1,000</strong><span data-ar="هوية ومطبوعات" data-en="Identity & print"></span></div>
 </div>
 <div class="stamp" data-ar="✓ تم التوقيع إلكترونيًا من العميل" data-en="✓ Signed electronically by the client"></div>
@@ -299,12 +323,6 @@ section{padding:52px 0}.fpanel,.ppanel{padding:15px}
 </div>
 </header>
 
-<div class="trust site-only"><div class="container trust-row">
-<span data-ar="ثلاث باقات تلقائيًا" data-en="Three automatic packages"></span>
-<span data-ar="حساب سحابي من أي جهاز" data-en="Cloud account on any device"></span>
-<span data-ar="توقيع العميل بالإصبع" data-en="Client signs with a finger"></span>
-<span data-ar="تتبع تلقائي لفتح العرض" data-en="Automatic open tracking"></span>
-</div></div>
 
 <section class="builder site-only" id="builder">
 <div class="container">
@@ -416,20 +434,9 @@ section{padding:52px 0}.fpanel,.ppanel{padding:15px}
 <div class="container">
 <div class="sec-head"><span class="eyebrow" data-ar="الأسعار" data-en="Pricing"></span><h2 data-ar="جرّب مجانًا، وفعّل اشتراكك لما تقرر" data-en="Try free, activate when you decide"></h2><p data-ar="عرض أول مجاني بالكامل. بعده تفعّل الاشتراك بتحويل بسيط، ونفعّل حسابك يدويًا خلال دقائق." data-en="Your first proposal is free. Then activate with a simple transfer and we enable your account within minutes."></p></div>
 <div class="plans">
-<div class="plan">
-<span class="plan-tag" data-ar="للتجربة" data-en="Trial"></span><h3 data-ar="مجانية" data-en="Free"></h3>
-<div class="price">$0 <small data-ar="/ للبداية" data-en="/ to start"></small></div><div class="billing" data-ar="بدون بطاقة دفع" data-en="No card required"></div>
-<ul class="benefits">
-<li data-ar="عرض واحد كامل للتجربة" data-en="One full proposal to try"></li>
-<li data-ar="ثلاث باقات وتوقيع إلكتروني" data-en="Three packages & e-signature"></li>
-<li data-ar="تصدير PDF ورسالة متابعة" data-en="PDF export & follow-up message"></li>
-<li data-ar="حساب سحابي من أي جهاز" data-en="Cloud account on any device"></li>
-</ul>
-<a href="#builder" class="btn btn-white btn-full" data-ar="ابدأ التجربة" data-en="Start trial"></a>
-</div>
 <div class="plan best">
 <span class="plan-tag" data-ar="الأكثر مناسبة" data-en="Most popular"></span><h3 data-ar="الاحترافية" data-en="Professional"></h3>
-<div class="price">$19 <small data-ar="/ شهريًا" data-en="/ month"></small></div><div class="billing" data-ar="أو 144$ سنويًا · أو 49$ مدى الحياة للمئة الأوائل" data-en="Or $144/yr · or $49 lifetime for the first 100"></div>
+<div class="price">$19 <small data-ar="/ شهريًا" data-en="/ month"></small></div>
 <ul class="benefits">
 <li data-ar="عروض غير محدودة" data-en="Unlimited proposals"></li>
 <li data-ar="دفتر عملاء كامل" data-en="Full client book"></li>
@@ -441,16 +448,72 @@ section{padding:52px 0}.fpanel,.ppanel{padding:15px}
 <a href="https://wa.me/201095180415?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9" target="_blank" rel="noopener" class="btn btn-full" data-ar="فعّل عبر واتساب" data-en="Activate via WhatsApp"></a>
 </div>
 </div>
-<div class="howpay">
-<b data-ar="إزاي التفعيل؟" data-en="How activation works"></b>
-<ol>
-<li data-ar="سجّل حسابك في الموقع بإيميلك." data-en="Create your account with your email."></li>
-<li data-ar="كلّمنا على واتساب وابعت نفس الإيميل." data-en="Message us on WhatsApp with the same email."></li>
-<li data-ar="حوّل قيمة الاشتراك بالطريقة اللي نتفق عليها." data-en="Transfer the amount using the method we agree on."></li>
-<li data-ar="نفعّل حسابك، وتسجّل خروج ودخول فتلاقي العروض غير محدودة." data-en="We enable your account; sign out and in to get unlimited proposals."></li>
-</ol>
 </div>
-</div>
+</section>
+
+<section id="pcalc">
+  <div class="container">
+    <div class="pc-head">
+      <span class="eyebrow" data-ar="أداة مجانية" data-en="Free tool"></span>
+      <h2 data-ar="احسب سعر شغلك الصح في دقيقة" data-en="Price your work right in one minute"></h2>
+      <p data-ar="اكتب دخلك المطلوب وساعات شغلك، واحصل على سعر الساعة وسعر المشروع و3 باقات جاهزة تبعتها للعميل." data-en="Enter your target income and work hours, and get your hourly rate, project price, and 3 ready packages to send your client."></p>
+    </div>
+
+    <div class="pc-wrap">
+      <div class="pc-card">
+        <h3 data-ar="بياناتك" data-en="Your numbers"></h3>
+        <p class="sub" data-ar="كل الأرقام تقديرية، عدّلها زي ما تحب." data-en="All numbers are estimates, adjust as you like."></p>
+
+        <div class="fld">
+          <label for="pcIncome" data-ar="الدخل الشهري اللي عايزه" data-en="Target monthly income"></label>
+          <input id="pcIncome" type="number" inputmode="numeric" min="0" value="15000">
+        </div>
+
+        <div class="two">
+          <div class="fld">
+            <label for="pcHours" data-ar="ساعات الشغل في الأسبوع" data-en="Work hours / week"></label>
+            <input id="pcHours" type="number" inputmode="numeric" min="1" value="25">
+          </div>
+          <div class="fld">
+            <label for="pcExpenses" data-ar="مصاريف شهرية" data-en="Monthly expenses"></label>
+            <input id="pcExpenses" type="number" inputmode="numeric" min="0" value="2000">
+          </div>
+        </div>
+
+        <div class="two">
+          <div class="fld">
+            <label for="pcMargin" data-ar="هامش ربح %" data-en="Profit margin %"></label>
+            <input id="pcMargin" type="number" inputmode="numeric" min="0" value="20">
+          </div>
+          <div class="fld">
+            <label for="pcProjHours" data-ar="ساعات المشروع التقديرية" data-en="Estimated project hours"></label>
+            <input id="pcProjHours" type="number" inputmode="numeric" min="1" value="40">
+          </div>
+        </div>
+
+        <div class="fld">
+          <label for="pcCur" data-ar="العملة" data-en="Currency"></label>
+          <select id="pcCur">
+            <option value="$" data-ar="دولار $" data-en="USD $">دولار $</option>
+            <option value="€" data-ar="يورو €" data-en="EUR €">يورو €</option>
+            <option value="£" data-ar="إسترليني £" data-en="GBP £">إسترليني £</option>
+            <option value="ج.م" data-ar="جنيه مصري ج.م" data-en="EGP ج.م" selected>جنيه مصري ج.م</option>
+            <option value="ر.س" data-ar="ريال سعودي ر.س" data-en="SAR ر.س">ريال سعودي ر.س</option>
+            <option value="د.إ" data-ar="درهم د.إ" data-en="AED د.إ">درهم د.إ</option>
+          </select>
+        </div>
+        <p class="hint" data-ar="4.33 أسبوع في الشهر تقريبًا. السعر بيتحدّث تلقائيًا." data-en="About 4.33 weeks per month. Price updates automatically."></p>
+      </div>
+
+      <div class="pc-card pc-res">
+        <h3 data-ar="النتيجة المقترحة" data-en="Suggested result"></h3>
+        <p class="sub" data-ar="بنفس معادلة الباقات في الأداة." data-en="Same package formula used in the tool."></p>
+        <div id="pcOut">
+          <div class="pc-placeholder" data-ar="اكتب أرقامك على الشمال." data-en="Enter your numbers on the left."></div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="site-only" id="about">
@@ -480,21 +543,12 @@ section{padding:52px 0}.fpanel,.ppanel{padding:15px}
 </div>
 </section>
 
-<section class="site-only">
-<div class="container">
-<div class="contact-box">
-<h2 data-ar="عندك سؤال أو تريد التفعيل؟" data-en="Have a question or want to activate?"></h2>
-<p data-ar="تواصل مباشرة مع أحمد عبر واتساب." data-en="Contact Ahmed directly on WhatsApp."></p>
-<a href="https://wa.me/201095180415" target="_blank" rel="noopener" class="btn btn-wa" data-ar="فتح واتساب" data-en="Open WhatsApp"></a>
-</div>
-</div>
-</section>
 </main>
 
 <footer class="site-only">
 <div class="container footer-row">
 <div class="logo"><span class="logo-mark">✓</span><span id="footerBrand">عرضك جاهز</span></div>
-<div data-ar="© 2026 عرضك جاهز. نسخة تجريبية." data-en="© 2026 Proposal Ready. Beta."></div>
+<div data-ar="© 2026 عرضك جاهز." data-en="© 2026 Proposal Ready."></div>
 </div>
 </footer>
 
@@ -677,6 +731,9 @@ function planLabel(){
   return t().planFree;
 }
 function paintUser(){
+  var dash = document.getElementById("dashboard");
+  var navDash = document.getElementById("navDash");
+  [dash, navDash].forEach(function(el){ if(el) el.style.display = user ? "" : "none"; });
   if(user){
     $("authBtn").classList.add("hidden");
     $("userChip").classList.remove("hidden");
@@ -959,12 +1016,12 @@ function paintTable(){
   } else {
     tb.innerHTML = proposals.map(p =>
       '<tr>' +
-      '<td><b>' + esc(p.client_name) + '</b><div style="color:var(--muted);font-size:10px">' + esc(p.ref) + '</div></td>' +
-      '<td>' + esc(t().services[p.service_index] || "") + '</td>' +
-      '<td style="direction:ltr;text-align:start">' + money(p.growth, p.cur) + '</td>' +
-      '<td>' + fdate(p.created_at) + '</td>' +
-      '<td><span class="pill ' + p.status + '">' + t().statuses[p.status] + '</span></td>' +
-      '<td><div class="row-actions">' +
+      '<td data-lar="العميل" data-len="Client"><b>' + esc(p.client_name) + '</b><div style="color:var(--muted);font-size:10px">' + esc(p.ref) + '</div></td>' +
+      '<td data-lar="الخدمة" data-len="Service">' + esc(t().services[p.service_index] || "") + '</td>' +
+      '<td data-lar="قيمة النمو" data-len="Growth value" style="direction:ltr;text-align:start">' + money(p.growth, p.cur) + '</td>' +
+      '<td data-lar="التاريخ" data-len="Date">' + fdate(p.created_at) + '</td>' +
+      '<td data-lar="الحالة" data-len="Status"><span class="pill ' + p.status + '">' + t().statuses[p.status] + '</span></td>' +
+      '<td data-lar="إجراءات" data-len="Actions"><div class="row-actions">' +
       '<button class="mini" data-act="open" data-id="' + p.id + '">' + t().open + '</button>' +
       '<button class="mini" data-act="link" data-id="' + p.id + '">' + t().link + '</button>' +
       '<button class="mini" data-act="del" data-id="' + p.id + '">' + t().del + '</button>' +
@@ -1177,7 +1234,7 @@ body{overflow-x:clip}
 })();
 </script>
   <style>
-#pricing .plans{grid-template-columns:repeat(3,1fr);max-width:1040px}
+#pricing .plans{grid-template-columns:repeat(2,1fr);max-width:800px}
 @media(max-width:900px){#pricing .plans{grid-template-columns:1fr;max-width:450px}}
 .seats{margin:12px 0 0;padding:8px 10px;border-radius:10px;background:#fff6cf;font-size:11px;font-weight:700;text-align:center}
 .deadline{margin:6px 0 0;color:var(--muted);font-size:10px;text-align:center}
@@ -1199,24 +1256,10 @@ body{overflow-x:clip}
   var box = document.querySelector("#pricing .plans");
   if(!box) return;
   box.innerHTML =
-  '<div class="plan">' +
-    '<span class="plan-tag" data-ar="للتجربة" data-en="Trial"></span>' +
-    '<h3 data-ar="مجانية" data-en="Free"></h3>' +
-    '<div class="price">$0 <small data-ar="/ للبداية" data-en="/ to start"></small></div>' +
-    '<div class="billing" data-ar="بدون بطاقة دفع" data-en="No card required"></div>' +
-    '<ul class="benefits">' +
-      li("عرض واحد كامل للتجربة","One full proposal to try") +
-      li("ثلاث باقات وتوقيع إلكتروني","Three packages & e-signature") +
-      li("تصدير PDF ورسالة متابعة","PDF export & follow-up message") +
-      li("حساب سحابي من أي جهاز","Cloud account on any device") +
-    '</ul>' +
-    '<a href="#builder" class="btn btn-white btn-full" data-ar="ابدأ التجربة" data-en="Start trial"></a>' +
-  '</div>' +
   '<div class="plan best">' +
     '<span class="plan-tag" data-ar="الأكثر مناسبة" data-en="Most popular"></span>' +
     '<h3 data-ar="الاحترافية" data-en="Professional"></h3>' +
     '<div class="price">$19 <small data-ar="/ شهريًا" data-en="/ month"></small></div>' +
-    '<div class="billing" data-ar="أو 144$ سنويًا · توفّر 84$ في السنة" data-en="Or $144 a year · save $84"></div>' +
     '<ul class="benefits">' +
       li("عروض غير محدودة","Unlimited proposals") +
       li("دفتر عملاء كامل","Full client book") +
@@ -1240,7 +1283,7 @@ body{overflow-x:clip}
       li("أولوية في طلبات التطوير","Priority on feature requests") +
     '</ul>' +
     btn("", wa("أريد عرض التأسيس 49$ مدى الحياة في عرضك جاهز"), "احجز مقعدك 49$", "Claim your seat $49") +
-    '<div class="seats" data-ar="باقي ' + SEATS_LEFT + ' مقعد فقط من أصل 20" data-en="Only ' + SEATS_LEFT + ' of 20 seats left"></div>' +
+    '<div class="seats" data-ar="' + SEATS_LEFT + ' مقعد متاح من أصل 20" data-en="' + SEATS_LEFT + ' of 20 seats available"></div>' +
     '<div class="deadline" data-ar="' + DEAD_AR + '" data-en="' + DEAD_EN + '"></div>' +
   '</div>';
   var l = document.documentElement.lang === "en" ? "en" : "ar";
@@ -1277,8 +1320,8 @@ body{overflow-x:clip}
       return;
     }
     if(!box) return;
-    var ar = n === 1 ? "باقي مقعد واحد فقط من أصل " + TOTAL : "باقي " + n + " مقعد فقط من أصل " + TOTAL;
-    var en = n === 1 ? "Only 1 of " + TOTAL + " seats left" : "Only " + n + " of " + TOTAL + " seats left";
+    var ar = n === 1 ? "مقعد واحد متاح من أصل " + TOTAL : n + " مقعد متاح من أصل " + TOTAL;
+    var en = n === 1 ? "1 of " + TOTAL + " seats available" : n + " of " + TOTAL + " seats available";
     box.dataset.ar = ar;
     box.dataset.en = en;
     box.textContent = document.documentElement.lang === "en" ? en : ar;
@@ -2274,70 +2317,6 @@ analyticsSb.auth.onAuthStateChange(function(){
 @media(max-width:420px){#pcalc .big .bx{min-width:100%}}
 </style>
 
-<section id="pcalc">
-  <div class="container">
-    <div class="pc-head">
-      <span class="eyebrow" data-ar="أداة مجانية" data-en="Free tool"></span>
-      <h2 data-ar="احسب سعر شغلك الصح في دقيقة" data-en="Price your work right in one minute"></h2>
-      <p data-ar="اكتب دخلك المطلوب وساعات شغلك، واحصل على سعر الساعة وسعر المشروع و3 باقات جاهزة تبعتها للعميل." data-en="Enter your target income and work hours, and get your hourly rate, project price, and 3 ready packages to send your client."></p>
-    </div>
-
-    <div class="pc-wrap">
-      <div class="pc-card">
-        <h3 data-ar="بياناتك" data-en="Your numbers"></h3>
-        <p class="sub" data-ar="كل الأرقام تقديرية، عدّلها زي ما تحب." data-en="All numbers are estimates, adjust as you like."></p>
-
-        <div class="fld">
-          <label for="pcIncome" data-ar="الدخل الشهري اللي عايزه" data-en="Target monthly income"></label>
-          <input id="pcIncome" type="number" inputmode="numeric" min="0" value="15000">
-        </div>
-
-        <div class="two">
-          <div class="fld">
-            <label for="pcHours" data-ar="ساعات الشغل في الأسبوع" data-en="Work hours / week"></label>
-            <input id="pcHours" type="number" inputmode="numeric" min="1" value="25">
-          </div>
-          <div class="fld">
-            <label for="pcExpenses" data-ar="مصاريف شهرية" data-en="Monthly expenses"></label>
-            <input id="pcExpenses" type="number" inputmode="numeric" min="0" value="2000">
-          </div>
-        </div>
-
-        <div class="two">
-          <div class="fld">
-            <label for="pcMargin" data-ar="هامش ربح %" data-en="Profit margin %"></label>
-            <input id="pcMargin" type="number" inputmode="numeric" min="0" value="20">
-          </div>
-          <div class="fld">
-            <label for="pcProjHours" data-ar="ساعات المشروع التقديرية" data-en="Estimated project hours"></label>
-            <input id="pcProjHours" type="number" inputmode="numeric" min="1" value="40">
-          </div>
-        </div>
-
-        <div class="fld">
-          <label for="pcCur" data-ar="العملة" data-en="Currency"></label>
-          <select id="pcCur">
-            <option value="$">دولار $</option>
-            <option value="€">يورو €</option>
-            <option value="£">إسترليني £</option>
-            <option value="ج.م">جنيه مصري ج.م</option>
-            <option value="ر.س">ريال سعودي ر.س</option>
-            <option value="د.إ">درهم د.إ</option>
-          </select>
-        </div>
-        <p class="hint" data-ar="4.33 أسبوع في الشهر تقريبًا. السعر بيتحدّث تلقائيًا." data-en="About 4.33 weeks per month. Price updates automatically."></p>
-      </div>
-
-      <div class="pc-card pc-res">
-        <h3 data-ar="النتيجة المقترحة" data-en="Suggested result"></h3>
-        <p class="sub" data-ar="بنفس معادلة الباقات في الأداة." data-en="Same package formula used in the tool."></p>
-        <div id="pcOut">
-          <div class="pc-placeholder" data-ar="اكتب أرقامك على الشمال." data-en="Enter your numbers on the left."></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <script>
 (function(){
@@ -2363,7 +2342,7 @@ analyticsSb.auth.onAuthStateChange(function(){
 
   function step(base){ return base >= 1000 ? 50 : 10; }
   function pkg(base, f){ var s = step(base); return Math.round(base * f / s) * s; }
-  function nice(n){ return Math.round(n).toLocaleString(lang() === "en" ? "en" : "ar-EG"); }
+  function nice(n){ return Math.round(n).toLocaleString("en-US"); }
 
   var lastBase = 0, lastCur = "$";
 
@@ -2470,14 +2449,15 @@ analyticsSb.auth.onAuthStateChange(function(){
     a.dataset.en = "Pricing calculator";
     a.textContent = lang() === "en" ? "Pricing calculator" : "حاسبة التسعير";
     a.addEventListener("click", function(){ nav.classList.remove("open"); });
-    nav.insertBefore(a, nav.firstChild);
+    var after = nav.querySelector('a[href="#pricing"]');
+    if(after && after.parentNode){ after.parentNode.insertBefore(a, after.nextSibling); } else { nav.appendChild(a); }
   }
 
-  // نقل القسم ليظهر قبل أداة إنشاء العرض
+  // نقل الحاسبة لتظهر بعد قسم الأسعار
   var sec = document.getElementById("pcalc");
-  var builder = document.getElementById("builder") || document.querySelector(".builder");
-  if(sec && builder && builder.parentNode){
-    builder.parentNode.insertBefore(sec, builder);
+  var pricing = document.getElementById("pricing");
+  if(sec && pricing && pricing.parentNode){
+    pricing.parentNode.insertBefore(sec, pricing.nextSibling);
   }
 
   ["pcIncome","pcHours","pcExpenses","pcMargin","pcProjHours","pcCur"].forEach(function(id){
@@ -2812,20 +2792,6 @@ analyticsSb.auth.onAuthStateChange(function(){
     }
   });
   obs.observe(document.body, { childList:true, subtree:true });
-})();
-</script>
-  <script>
-(function(){
-  if(location.hash.indexOf("#p=") !== 0) return;
-  var hide = ["pcalc","analyticsModal","prHelpBubble","prHelpPanel","adminPanel"];
-  hide.forEach(function(id){
-    var el = document.getElementById(id);
-    if(el) el.style.display = "none";
-  });
-  var obs = new MutationObserver(function(){
-    hide.forEach(function(id){
-      var el = document.getElementById(id);
-      if(el && el.style.display !== "none") el.style.display = "document.body, { childList:true, subtree:true });
 })();
 </script>
   <script>
