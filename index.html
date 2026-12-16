@@ -244,6 +244,12 @@ section{padding:52px 0}.fpanel,.ppanel{padding:15px}
 </style>
 </head>
 <body>
+<script>
+/* ===== السعر الرسمي الوحيد =====
+   أي رقم بيظهر في الموقع لازم يتقرأ من هنا. لو غيّرت السعر، غيّره هنا وبس،
+   وبعدها اتأكد إن كارت السعر في قسم #pricing مطابق. */
+window.PR_PRICING = { usd: 19, yearlyUsd: 144, yearlyWas: 228, lifetimeUsd: 49, egp: 550, egpYearly: 5500, egpYearlyOn: false, lifetimeSeats: 20, deadlineAr: "31 يناير 2027" };
+</script>
 
 <div class="announcement site-only">
 <span data-ar="أول عرض مجاني بالكامل · بعده فعّل اشتراكك · " data-en="First proposal completely free · then activate · "></span>
@@ -457,6 +463,7 @@ section{padding:52px 0}.fpanel,.ppanel{padding:15px}
 (function(){
   function init(){
   var lang = localStorage.getItem("pr_lang") === "en" ? "en" : "ar";
+  var PR = window.PR_PRICING || { egp: 550 };
   var plans = document.querySelector("#pricing .plans");
   if(!plans || document.getElementById("payEg")) return;
   var wrap = document.createElement("div");
@@ -475,6 +482,7 @@ section{padding:52px 0}.fpanel,.ppanel{padding:15px}
       '<li data-ar="اكتب إيميل حسابك في خانة ملاحظات التحويل، نفس الإيميل اللي سجلت بيه." data-en="Put your account email in the transfer note, the same email you signed up with."></li>',
       '<li data-ar="ابعت صورة التحويل على واتساب، وهنفعّل حسابك في دقائق." data-en="Send the transfer screenshot on WhatsApp and we activate your account within minutes."></li>',
     '</ol>',
+    '<a class="btn btn-full" style="margin:14px 0 0" target="_blank" rel="noopener" href="https://wa.me/201095180415?text=' + encodeURIComponent((lang === "en" ? "I paid EGP " + PR.egp + " for the monthly plan. My account email: " : "حوّلت " + PR.egp + " جنيه لاشتراك شهري في عرضك جاهز. الإيميل اللي سجلت بيه: ")) + '" data-ar="حوّلت المبلغ، فعّلوا حسابي" data-en="I have paid, activate my account"></a>',
     '<div class="pe-note" data-ar="بعد التفعيل اعمل خروج ودخول تاني عشان الباقة تظهر في حسابك." data-en="After activation, sign out and back in so your plan appears."></div>',
     '<div class="pe-foot"><div data-ar="بتدفع من خارج مصر؟ استخدم باقات الدولار تحت." data-en="Paying from outside Egypt? Use the dollar plans below."></div><a href="https://wa.me/201095180415" target="_blank" rel="noopener" data-ar="محتاج مساعدة؟ كلمنا على واتساب" data-en="Need help? Message us on WhatsApp"></a></div>'
   ].join("");
@@ -612,6 +620,7 @@ section{padding:52px 0}.fpanel,.ppanel{padding:15px}
 <footer class="site-only">
 <div class="container footer-row">
 <div class="logo"><span class="logo-mark">✓</span><span id="footerBrand">عرضك جاهز</span></div>
+<div class="footer-legal"><a href="legal.html#terms" data-ar="شروط الاستخدام" data-en="Terms"></a><a href="legal.html#privacy" data-ar="الخصوصية" data-en="Privacy"></a><a href="legal.html#refund" data-ar="الاسترداد" data-en="Refunds"></a></div>
 <div data-ar="© 2026 عرضك جاهز." data-en="© 2026 Proposal Ready."></div>
 </div>
 </footer>
@@ -1312,6 +1321,7 @@ body{overflow-x:clip}
   var DEAD_AR = "ينتهي 31 يناير 2027";
   var DEAD_EN = "Ends 31 January 2027";
   var WA = "201095180415";
+  var PR = window.PR_PRICING || { usd: 19, egp: 550 };
   function wa(m){ return "https://wa.me/" + WA + "?text=" + encodeURIComponent(m); }
   function li(ar, en){ return '<li data-ar="' + ar + '" data-en="' + en + '"></li>'; }
   function btn(cls, href, ar, en){
@@ -1335,6 +1345,18 @@ body{overflow-x:clip}
     btn("", wa("أريد الاشتراك الشهري 19$ في عرضك جاهز"), "اشتراك شهري 19$", "Monthly $19") +
     btn("btn-white", wa("أريد الاشتراك السنوي 144$ في عرضك جاهز"), "اشتراك سنوي 144$", "Yearly $144") +
   '</div>' +
+  (PR.egpYearlyOn ? '<div class="plan">' +
+    '<span class="plan-tag" data-ar="لمصر" data-en="Egypt"></span>' +
+    '<h3 data-ar="الاحترافية - سنوي بالجنيه" data-en="Professional - yearly in EGP"></h3>' +
+    '<div class="price">' + PR.egpYearly + ' <small data-ar="جنيه / السنة" data-en="EGP / year"></small></div>' +
+    '<div class="billing" data-ar="بدل ' + (PR.egp * 12) + ' جنيه في السنة" data-en="Instead of EGP ' + (PR.egp * 12) + ' a year"></div>' +
+    '<ul class="benefits">' +
+      li("كل مميزات الباقة الاحترافية","Everything in Professional") +
+      li("تدفع مرة واحدة في السنة","One payment a year") +
+      li("توفير شهرين","Two months free") +
+    '</ul>' +
+    btn("", wa("أريد الاشتراك السنوي بالجنيه " + PR.egpYearly + " في عرضك جاهز"), "اشترك سنوي " + PR.egpYearly + " جنيه", "Yearly EGP " + PR.egpYearly) +
+  '</div>' : '') +
   '<div class="plan gold">' +
     '<span class="plan-tag" data-ar="عرض التأسيس" data-en="Founding offer"></span>' +
     '<h3 data-ar="مدى الحياة" data-en="Lifetime"></h3>' +
@@ -2109,7 +2131,7 @@ analyticsSb.auth.onAuthStateChange(function(){
     var ar = {
       start: "أهلًا 👋\nأنا مساعد عرضك جاهز. اسألني عن الأسعار، الاشتراك، التوقيع، إنشاء العرض، الدفع أو اللغة.",
       unknown: "مش متأكد من الإجابة دي.\nالأفضل تتواصل مع أحمد على واتساب، وهيجاوبك مباشرة:\nhttps://wa.me/" + WA,
-      price: "الأسعار الحالية:\n\n• تجربة مجانية: عرض واحد كامل.\n• احترافية: 19$ شهريًا.\n• سنوي: 144$ سنويًا بدل 228$.\n• عرض التأسيس: 49$ مدى الحياة لأول 20 مقعد فقط.\n• داخل مصر: 550 جنيه شهريًا عبر إنستاباي أو فودافون كاش.\n\nالدفع حاليًا يدوي عبر واتساب.",
+      price: "الأسعار الحالية:\n\n• تجربة مجانية: عرض واحد كامل.\n• احترافية بره مصر: " + PR.usd + " دولار شهريًا، أو " + PR.yearlyUsd + " دولار في السنة بدل " + PR.yearlyWas + ".\n• عرض التأسيس: " + PR.lifetimeUsd + " دولار مدى الحياة، لحد " + PR.lifetimeSeats + " مقعد، بينتهي " + PR.deadlineAr + ".\n• في مصر: " + PR.egp + " جنيه شهريًا عبر إنستاباي أو فودافون كاش." + (PR.egpYearlyOn ? "\n• سنوي في مصر: " + PR.egpYearly + " جنيه في السنة بدل " + (PR.egp * 12) + "." : "") + "\n\nالدفع حاليًا يدوي عبر واتساب، والدفع الأونلاين جاي قريب.",
       free: "التجربة المجانية تعطيك عرضًا واحدًا كاملًا. بعده الأداة تقفل إنشاء عروض جديدة، لكن بياناتك القديمة لا تُحذف.",
       pay: "الدفع حاليًا يدوي. اضغط زر الاشتراك، وسيفتح واتساب برسالة جاهزة. بعد التحويل، أرسل نفس الإيميل الذي سجلت به، وسيتم تفعيل حسابك.",
       activate: "بعد تأكيد الدفع، يتم تفعيل الحساب يدويًا من لوحة الإدارة. بعدها سجّل خروج ودخول، أو اضغط تحديث البيانات، وستظهر الباقة الجديدة.",
@@ -2126,7 +2148,7 @@ analyticsSb.auth.onAuthStateChange(function(){
     var en = {
       start: "Hi 👋\nI’m the Proposal Ready assistant. Ask me about pricing, subscription, signing, payment, PDF, WhatsApp, or language.",
       unknown: "I’m not sure about that.\nPlease contact Ahmed on WhatsApp:\nhttps://wa.me/" + WA,
-      price: "Current pricing:\n\n• Free trial: one full proposal.\n• Professional: $19/month.\n• Yearly: $144/year instead of $228.\n• Founding offer: $49 lifetime for the first 20 seats only.\n• In Egypt: EGP 550/month via InstaPay or Vodafone Cash.\n\nPayment is currently handled manually through WhatsApp.",
+      price: "Current pricing:\n\n• Free trial: one full proposal.\n• Professional outside Egypt: $" + PR.usd + "/month, or $" + PR.yearlyUsd + "/year instead of $" + PR.yearlyWas + ".\n• Founding offer: $" + PR.lifetimeUsd + " lifetime, limited to " + PR.lifetimeSeats + " seats, ends 31 January 2027.\n• In Egypt: EGP " + PR.egp + "/month via InstaPay or Vodafone Cash.\n\nPayment is currently handled manually through WhatsApp, and online checkout is coming.",
       free: "The free plan gives you one full proposal. After that, creating new proposals is locked, but your old data is not deleted.",
       pay: "Payment is manual for now. Click the subscription button, WhatsApp will open with a ready message. After payment, send the same email you used to sign up and your account will be activated.",
       activate: "After payment is confirmed, your account is activated manually. Then sign out and in again, or refresh your data.",
@@ -3474,6 +3496,39 @@ analyticsSb.auth.onAuthStateChange(function(){
     }
   });
 })();
+</script>
+<style>
+.footer-legal{display:flex;gap:14px;flex-wrap:wrap;font-size:12px}
+.footer-legal a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
+.footer-legal a:hover{color:var(--green);border-color:var(--green)}
+</style>
+<script>
+/* ===== Billing integration point (SWITCHED OFF) =====
+   Nothing here charges anyone while enabled is false.
+   To turn on:
+   1. Paddle: create the product, get its price id, put it in plans.pro_monthly_usd.priceId,
+      set provider ids, and add the checkout.js script tag Paddle gives you.
+   2. Paymob: get the integration id + iframe/link, put it in plans.pro_monthly_egp.integrationId.
+   3. Both need a server-side webhook that writes plan + expires_at on the user's profile row.
+      Until that webhook exists, enabling this only shows a checkout that cannot activate anyone.
+*/
+window.PR_BILLING = {
+  enabled: false,
+  plans: {
+    pro_monthly_usd: { label: 'احترافية', price: 19, currency: 'USD', provider: 'paddle', priceId: null },
+    pro_monthly_egp: { label: 'احترافية - مصر', price: 550, currency: 'EGP', provider: 'paymob', integrationId: null }
+  },
+  start: function (planKey) {
+    var plan = this.plans[planKey];
+    if (!plan) return false;
+    if (!this.enabled || !(plan.priceId || plan.integrationId)) {
+      console.warn('[billing] off or not configured:', planKey);
+      return false;
+    }
+    console.warn('[billing] provider checkout would open here:', planKey);
+    return true;
+  }
+};
 </script>
 </body>
   </html>
